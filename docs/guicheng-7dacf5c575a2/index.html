@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#303030" name="theme-color"/><meta content="桂城照明AI回答质量对比：给经理看的结果、两套系统的具体差异，以及郭利、赵明宝、郭磊的修改分工。" name="description"/>
+<title>总览 · 桂城照明AI问答复核</title><link href="data:," rel="icon"/>
+<style>
+:root {
+  --ink: #262626;
+  --muted: #666666;
+  --primary: #303030;
+  --accent: #444444;
+  --pale: #f5f5f5;
+  --line: #dedede;
+  --chart-head: #536f9d;
+  --chart-rest: #397c75;
+  --chart-before: #9aaac1;
+  --brand-mark: #367d74;
+  --surface-page: #fafafa;
+  --white: #fff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 105px; }
+body { margin: 0; color: var(--ink); background: var(--surface-page); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 16px; line-height: 1.8; -webkit-font-smoothing: antialiased; }
+button, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { color: var(--primary); text-underline-offset: 5px; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #555555; outline-offset: 5px; }
+button:disabled { cursor: wait; }
+::selection { background: #e7e7e7; }
+.page-width, .header-inner { width: min(1120px, calc(100% - 96px)); margin-inline: auto; }
+.site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.97); backdrop-filter: blur(16px); }
+.header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 13px; line-height: 1.4; white-space: nowrap; }
+.brand-sub { display: block; color: var(--muted); font-size: .8125rem; font-weight: 400; margin-top: 3px; }
+.brand-mark { width: 27px; display: grid; gap: 4px; }
+.brand-mark i { display: block; height: 5px; background: var(--brand-mark); border-radius: 1px; }
+.brand-mark i:nth-child(2) { width: 21px; background: #689991; }
+.brand-mark i:nth-child(3) { width: 14px; background: #a4bbb5; }
+nav { display: flex; gap: 31px; margin-left: auto; margin-right: 18px; }
+nav a { font-size: .9375rem; text-decoration: none; color: var(--muted); }
+nav a:hover { color: var(--primary); }
+.button { appearance: none; display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 10px 20px; background: var(--white); border: 1px solid #dedede; border-radius: 4px; color: var(--primary); font-weight: 600; text-decoration: none; line-height: 1.5; transition: background .18s; }
+.button:hover { background: #efefef; }
+.button-primary { color: var(--white); background: var(--primary); border-color: var(--primary); }
+.button-primary:hover { background: #161616; }
+.button-small { font-size: .875rem; padding: 8px 16px; min-height: 40px; }
+.hero { padding-top: 48px; padding-bottom: 0; }
+.eyebrow { font-size: .875rem; color: var(--accent); letter-spacing: .01em; margin: 0 0 18px; font-weight: 600; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2 { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: -.02em; font-weight: 600; }
+h1 { font-size: clamp(2.25rem, 3.2vw, 3rem); line-height: 1.4; margin-bottom: 22px; }
+.hero-lead { font-size: 1.125rem; color: #666666; margin-bottom: 26px; line-height: 1.85; max-width: 890px; }
+.hero-lead strong { color: var(--primary); font-weight: 600; }
+.hero-bottom { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-bottom: 28px; }
+.hero-bottom p { margin: 0; font-size: .875rem; color: var(--muted); }
+.takeaway { display: flex; gap: 24px; align-items: flex-start; padding: 20px 24px; background: var(--pale); border: 1px solid var(--line); border-left:0; border-radius: 0 4px 4px 0; }
+.takeaway-label { font-size: .875rem; font-weight: 700; white-space: nowrap; padding-top: 2px; color: var(--accent); }
+.takeaway p { margin: 0; font-size: 1rem; line-height: 1.8; }
+.section { padding-top: 56px; padding-bottom: 56px; }
+.section-heading { margin-bottom: 28px; }
+.section-heading .eyebrow { margin-bottom: 15px; }
+h2 { font-size: clamp(1.625rem, 2.2vw, 2rem); line-height: 1.5; margin-bottom: 18px; }
+h3 { font-size: 1.125rem; line-height: 1.65; font-weight: 650; margin-bottom: 12px; letter-spacing: -.015em; }
+.section-heading > p:last-child, .section-heading > div > p:last-child { color: var(--muted); margin-bottom: 0; }
+.case-panel { background: var(--white); padding: 26px 30px 22px; border: 1px solid var(--line); border-radius: 6px; }
+.panel-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; margin-bottom: 27px; }
+.segmented { display: inline-flex; background: #efefef; padding: 4px; border-radius: 7px; gap: 4px; }
+.segmented button { border: 0; background: transparent; color: var(--muted); padding: 10px 17px; border-radius: 5px; font-size: .875rem; line-height: 1.5; }
+.segmented button.selected { color: var(--white); background: var(--primary); }
+.chart-unit { margin: 0; color: var(--muted); font-size: .8125rem; }
+.chart-legend { display: flex; gap: 26px; margin-bottom: 24px; font-size: .875rem; }
+.chart-legend > span { display: flex; align-items: center; gap: 9px; }
+.legend-key { height: 11px; width: 11px; display: inline-block; border-radius: 2px; }
+.head-key { background: var(--chart-head); }
+.rest-key { background: var(--chart-rest); }
+.cohort-chart { display: grid; gap: 22px; padding-bottom: 29px; }
+.chart-row { display: grid; grid-template-columns: 162px 1fr; gap: 18px; align-items: center; }
+.period { line-height: 1.55; }
+.period strong { display: block; font-size: .875rem; font-weight: 600; }
+.period span { color: var(--muted); font-size: .8125rem; }
+.bar-space { border-right: 1px solid var(--line); min-width: 0; }
+.stacked-bar { display: flex; height: 48px; width: 100%; overflow: hidden; border-radius: 4px 0 0 4px; }
+.segment { display: flex; align-items: center; justify-content: center; min-width: 0; transition: width .32s ease; }
+.segment span { color: white; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.head-segment { background: var(--chart-head); }
+.rest-segment { background: var(--chart-rest); }
+.rest-segment span { color: var(--white); }
+.case-results { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding: 25px 0; border-block: 1px solid var(--line); }
+.case-results p { font-size: .875rem; color: var(--muted); margin-bottom: 8px; }
+.case-results strong { display: block; font-size: 1.55rem; line-height: 1.5; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.result-join { font-size: .9375rem; margin-inline: 9px; font-weight: 400; }
+.result-unit { font-size: .9375rem; margin-left: 5px; }
+.case-results > div > span { font-size: .875rem; color: var(--muted); display: block; margin-top: 5px; }
+.rest-result { border-left: 1px solid var(--line); padding-left: 30px; }
+.rest-result strong { color: var(--accent); }
+.chart-note { font-size: .8125rem; line-height: 1.8; color: var(--muted); margin: 16px 0 0; }
+.plain-details { margin-top: 14px; font-size: .875rem; }
+summary { cursor: pointer; color: var(--primary); padding: 9px 0; }
+.meaning { display: flex; gap: 25px; padding: 27px 0 0; }
+.meaning > span { font-size: .875rem; color: var(--accent); font-weight: 600; white-space: nowrap; margin-top: 3px; }
+.meaning p { margin: 0; color: var(--muted); }
+.meaning strong { font-weight: 600; color: var(--ink); }
+.depth-section { background: var(--pale); color: var(--ink); border-block: 1px solid var(--line); }
+.depth-section .eyebrow { color: #444444; }
+.depth-section .section-heading > p:last-child { color: #666666; }
+.depth-grid { display: grid; grid-template-columns: 1.16fr 1fr; gap: 50px; align-items: start; }
+.duration-panel { background: #ffffff; padding: 26px; border: 1px solid #dedede; border-radius: 6px; }
+.duration-head h3 { margin-bottom: 4px; }
+.duration-head > span { color: #666666; font-size: .8125rem; display: block; margin-bottom: 27px; }
+.duration-row { display: grid; grid-template-columns: 72px 1fr 75px; gap: 12px; align-items: center; margin: 20px 0; font-size: .875rem; }
+.duration-row > div { height: 22px; }
+.duration-row i { background: var(--chart-before); display: block; height: 100%; border-radius: 2px; }
+.duration-row i.duration-post { background: var(--chart-head); }
+.duration-row > strong { text-align: right; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.duration-row > strong span { font-weight: 400; font-size: .8125rem; margin-left: 4px; }
+.duration-growth { display: flex; gap: 15px; align-items: baseline; border-top: 1px solid #dedede; padding-top: 15px; margin: 26px 0 0; color: #444444; font-size: .875rem; }
+.duration-growth strong { color: #303030; font-size: 2.25rem; line-height: 1.45; letter-spacing: -.02em; }
+.duration-panel .chart-note { color: #666666; }
+.depth-explainer { padding-top: 2px; }
+.depth-explainer h3 { color: #303030; }
+.depth-explainer p { color: #666666; margin-bottom: 27px; }
+.evidence-caution { display: grid; grid-template-columns: 142px 1fr; gap: 24px; margin-top: 34px; padding-top: 26px; border-top: 1px solid #dedede; font-size: .875rem; }
+.evidence-caution strong { color: #303030; font-weight: 600; }
+.evidence-caution p { color: #666666; margin: 0; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .875rem; }
+caption { color: var(--muted); text-align: left; margin-bottom: 10px; padding-top: 16px; }
+th, td { border-bottom: 1px solid var(--line); padding: 17px 19px; vertical-align: top; }
+thead th { font-weight: 600; background: #f5f5f5; color: var(--primary); white-space: nowrap; }
+tbody th { font-weight: 500; }
+.comparison-table { border: 1px solid var(--line); border-radius: 8px; }
+.comparison-table table { min-width: 630px; }
+.comparison-table tr:last-child > * { border-bottom: 0; }
+.comparison-table th:first-child { width: 25%; }
+.finding-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 32px; }
+.finding { padding-top: 23px; border-top: 2px solid var(--line); }
+.finding-state { display: inline-block; font-size: .8125rem; line-height: 1.5; padding: 5px 9px; border-radius: 4px; margin-bottom: 17px; }
+.state-verified { background: #f4f4f4; color: #666666; border: 1px solid #dddddd; }
+.state-review { background: #f4f4f4; color: #595959; border: 1px solid #dadada; }
+.finding p { font-size: .9375rem; color: var(--muted); margin: 0; }
+.technical-details { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 8px; }
+.technical-details summary { font-weight: 600; font-size: .9375rem; padding: 15px 0; }
+.details-content { font-size: .9375rem; color: var(--muted); padding: 8px 0 10px; }
+.details-content p { margin-bottom: 16px; }
+code { background: #efefef; color: #444444; font-size: .8125rem; padding: 3px 6px; overflow-wrap: anywhere; border-radius: 3px; }
+.details-content ul { padding-left: 1.5em; margin: 0; }
+.details-content li { margin: 0 0 14px; }
+blockquote { border-left:0; padding-left: 20px; margin: 0 0 20px; }
+.task-section { background: #f5f5f5; border-block: 1px solid var(--line); }
+.task-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; }
+.task-heading .button { margin-top: 50px; white-space: nowrap; }
+.task { display: grid; grid-template-columns: 165px 1fr; gap: 28px; padding: 26px 0; border-top: 1px solid #dedede; }
+.task-label { display: flex; align-items: center; gap: 13px; font-size: .875rem; align-self: start; margin-top: 5px; }
+.priority { display: inline-flex; align-items: center; justify-content: center; width: 35px; height: 27px; border-radius: 3px; background: var(--primary); color: white; font-size: .8125rem; line-height: 1; font-weight: 600; flex: 0 0 auto; }
+.priority-p1 { background: #e7e7e7; color: #444444; }
+.task-body h3 { font-size: 1.125rem; margin: 0 0 11px; }
+.task-body > p { color: var(--muted); font-size: .9375rem; margin-bottom: 18px; }
+.acceptance { display: grid; grid-template-columns: 43px 1fr; align-items: baseline; gap: 12px; padding: 15px 19px; background: white; border-radius: 5px; border: 1px solid #dedede; font-size: .875rem; }
+.acceptance strong { font-weight: 600; color: var(--accent); }
+.acceptance p { margin: 0; }
+.acceptance-note { margin-top: 15px; padding-top: 24px; border-top: 1px solid #dedede; }
+.acceptance-note p { color: var(--muted); font-size: .9375rem; margin: 0; }
+.source-list { border-top: 1px solid var(--line); }
+.source-list article { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 25px 0; border-bottom: 1px solid var(--line); }
+.source-list h3 { font-size: 1rem; margin-bottom: 6px; }
+.source-list p { color: var(--muted); margin: 0; font-size: .875rem; }
+.source-list a, .text-button { flex: 0 0 auto; font-size: .875rem; color: var(--accent); font-weight: 500; }
+.text-button { border: 0; background: transparent; padding: 7px 0; text-decoration: underline; text-underline-offset: 5px; }
+.source-id { display: inline-block; margin-top: 9px; font-size: .75rem; }
+.report-footer { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 26px; display: flex; justify-content: space-between; gap: 24px; align-items: center; }
+.report-footer p { margin: 0; color: var(--muted); font-size: .8125rem; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 30; background: var(--primary); color: #fff; border: 1px solid #555555; border-radius: 7px; box-shadow: 0 6px 20px #0000001a; padding: 12px 24px; max-width: calc(100vw - 32px); font-size: .9375rem; }
+.toast[hidden] { display: none; }
+dialog { border: 1px solid var(--line); border-radius: 10px; padding: 28px; width: min(620px, calc(100vw - 32px)); color: var(--ink); }
+dialog::backdrop { background: #00000077; }
+dialog h2 { font-size: 1.5rem; margin-bottom: 14px; }
+dialog textarea { display: block; min-height: 190px; width: 100%; resize: vertical; font-size: .875rem; border: 1px solid #dedede; border-radius: 5px; padding: 12px; margin: 15px 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip-link { position: fixed; top: -100px; left: 16px; z-index: 100; background: white; padding: 10px 16px; border: 1px solid var(--primary); }
+.skip-link:focus { top: 10px; }
+@media (min-width: 1500px) { .hero { padding-top: 56px; } }
+@media (max-width: 900px) {
+  .page-width, .header-inner { width: calc(100% - 56px); }
+  nav { gap: 18px; margin-right: 0; }
+  .depth-grid { gap: 30px; grid-template-columns: 1fr 1fr; }
+  .duration-panel { padding: 21px; }
+  .duration-row { grid-template-columns: 68px 1fr 60px; gap: 7px; }
+  .task { grid-template-columns: 140px 1fr; gap: 15px; }
+  .finding-grid { gap: 20px; }
+}
+@media (max-width: 650px) {
+  html { scroll-padding-top: 104px; }
+  .page-width, .header-inner { width: calc(100% - 40px); }
+  .header-inner { min-height: 76px; gap: 10px; flex-wrap: wrap; }
+  .brand { font-size: .9375rem; gap: 9px; }
+  .brand-mark { width: 21px; gap: 3px; }
+  .brand-mark i { height: 4px; }
+  .brand-mark i:nth-child(2) { width: 17px; }
+  .brand-mark i:nth-child(3) { width: 12px; }
+  .brand-sub { font-size: .75rem; }
+  nav { gap: 13px; margin: 0; }
+  nav a { font-size: .8125rem; }
+  .hero { padding-top: 32px; }
+  .eyebrow { font-size: .8125rem; margin-bottom: 19px; letter-spacing: 0; }
+  h1 { font-size: clamp(2rem, 8.2vw, 2.5rem); letter-spacing: -.02em; margin-bottom: 20px; }
+  .hero-lead { font-size: 1.0625rem; line-height: 1.9; margin-bottom: 23px; }
+  .desktop-break { display: none; }
+  .hero-bottom { align-items: flex-start; flex-direction: column; gap: 18px; padding-bottom: 27px; }
+  .hero-bottom p { font-size: .8125rem; }
+  .takeaway { padding: 19px 18px; flex-direction: column; gap: 8px; }
+  .takeaway p { font-size: .9375rem; }
+  .section { padding-block: 44px; }
+  h2 { font-size: 1.625rem; line-height: 1.5; margin-bottom: 18px; letter-spacing: -.02em; }
+  .section-heading { margin-bottom: 25px; }
+  .section-heading > p:last-child, .section-heading > div > p:last-child { font-size: .9375rem; }
+  .case-panel { background: var(--white); padding: 18px 17px; border-radius: 6px; }
+  .panel-top { gap: 12px; margin-bottom: 20px; }
+  .segmented { display: flex; width: 100%; gap: 2px; }
+  .segmented button { padding: 9px 6px; flex: 1; font-size: .8125rem; }
+  .chart-legend { gap: 15px; font-size: .8125rem; }
+  .chart-row { grid-template-columns: 1fr; gap: 9px; }
+  .period { display: flex; align-items: baseline; justify-content: space-between; gap: 9px; }
+  .period strong { font-size: .8125rem; }
+  .period span { font-size: .75rem; }
+  .stacked-bar { height: 38px; }
+  .segment span { font-size: .8125rem; }
+  .case-results { gap: 14px; padding-block: 19px; }
+  .case-results strong { font-size: 1.2rem; line-height: 1.7; }
+  .case-results p { font-size: .8125rem; }
+  .result-join { margin-inline: 4px; font-size: .8125rem; }
+  .result-unit { font-size: .8125rem; margin-left: 3px; }
+  .case-results > div > span { font-size: .75rem; }
+  .rest-result { padding-left: 14px; }
+  .chart-note { font-size: .8125rem; }
+  .meaning { flex-direction: column; gap: 8px; padding-top: 21px; font-size: .9375rem; }
+  .depth-grid { grid-template-columns: 1fr; gap: 25px; }
+  .duration-panel { padding: 23px 20px; }
+  .duration-row { grid-template-columns: 72px 1fr 76px; gap: 11px; }
+  .depth-explainer p { font-size: .9375rem; margin-bottom: 23px; }
+  .evidence-caution { grid-template-columns: 1fr; gap: 9px; margin-top: 6px; }
+  .finding-grid { grid-template-columns: 1fr; gap: 25px; margin-top: 30px; }
+  .finding { padding-top: 21px; }
+  .finding-state { margin-bottom: 12px; }
+  .task-heading { flex-direction: column; gap: 18px; }
+  .task-heading .button { margin: 0; }
+  .task { grid-template-columns: 1fr; gap: 13px; padding-block: 27px; }
+  .task-label { margin-top: 0; }
+  .task-body h3 { font-size: 1.125rem; }
+  .acceptance { grid-template-columns: 1fr; gap: 5px; padding: 15px; }
+  .source-list article { flex-direction: column; align-items: flex-start; gap: 12px; padding-block: 21px; }
+  .source-list h3 { font-size: .9375rem; }
+  .source-list a, .source-list .text-button { align-self: flex-start; }
+  .source-id { font-size: .75rem; }
+  .report-footer { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 370px) {
+  .header-inner { padding-block: 12px; row-gap: 10px; }
+  nav { width: 100%; justify-content: space-between; }
+  .case-results { grid-template-columns: 1fr; }
+  .rest-result { padding-left: 0; border-left: 0; padding-top: 16px; border-top: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .segment, .button { transition: none; } }
+@media print {
+  @page { margin: 16mm; }
+  body { font-size: 10.5pt; line-height: 1.7; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .page-width, .header-inner { width: 100%; }
+  .site-header, .button, .text-button, .segmented, .toast, dialog { display: none !important; }
+  .hero { padding-top: 0; }
+  h1 { font-size: 31pt; } h2 { font-size: 23pt; } h3 { font-size: 14pt; }
+  .section { padding-block: 24pt; }
+  .hero-bottom { padding-bottom: 18pt; }
+  .depth-section { color: var(--ink); background: #f5f5f5; padding-inline: 16pt; }
+  .depth-section .eyebrow, .depth-section .section-heading > p:last-child, .depth-explainer p, .evidence-caution p { color: var(--muted); }
+  .duration-panel { color: var(--ink); background: white; }
+  .duration-panel .chart-note, .duration-head > span, .duration-growth { color: var(--muted); }
+  .depth-explainer h3, .duration-growth strong, .evidence-caution strong { color: #303030; }
+  .finding, .task, .case-panel, .duration-panel, .source-list article { break-inside: avoid; }
+  .comparison-table table { min-width: 0; }
+  .technical-details { break-inside: avoid; }
+  .source-list a { overflow-wrap: anywhere; }
+  .report-footer { margin-top: 15pt; }
+}
+
+/* 多页报告共享导航和技术核对布局。 */
+nav a.current { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 9px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 24px; }
+.overview-findings { padding-top: 8px; }
+.finding > a { display: inline-block; margin-top: 14px; font-size: .875rem; }
+.reader-note { margin: 24px 0; padding: 20px 22px; background: var(--pale); border: 1px solid var(--line); border-radius: 5px; }
+.reader-note > strong { font-size: .9375rem; font-weight: 600; }
+.reader-note p { margin: 9px 0 0; color: var(--muted); font-size: .9375rem; }
+.reader-note blockquote { margin: 15px 0; color: var(--ink); font-size: 1rem; }
+.audit-table { margin: 23px 0; border: 1px solid var(--line); border-radius: 6px; background: white; }
+.audit-table table { min-width: 720px; }
+.audit-table th, .audit-table td { overflow-wrap: anywhere; padding: 16px 18px; }
+.audit-table tbody th { min-width: 145px; max-width: 260px; }
+.audit-table tr:last-child > * { border-bottom: 0; }
+.split-diff { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.split-diff blockquote { margin-bottom: 5px; }
+.action-toolbar { display: flex; justify-content: space-between; gap: 25px; align-items: center; margin-bottom: 23px; }
+.action-toolbar > p { margin: 0; color: var(--muted); font-size: .9375rem; }
+.action-toolbar .button { flex-shrink: 0; }
+.task-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 28px; font-size: .875rem; }
+.change-location { background: white; border-left:0; padding: 12px 16px; overflow-wrap: anywhere; }
+.task-body .task-owner { font-size: .875rem; margin-top: -5px; }
+.copy-block { border: 1px solid var(--line); background: white; padding: 16px 18px; border-radius: 5px; margin: 19px 0; }
+.copy-block > div:first-child { display: flex; gap: 20px; justify-content: space-between; align-items: baseline; }
+.copy-block h4 { font-size: .875rem; font-weight: 600; margin: 0 0 10px; }
+.copy-block pre { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .875rem; line-height: 1.9; color: #444; }
+.copy-block .text-button { padding: 0; white-space: nowrap; }
+.copy-block .chart-note { margin-top: 12px; }
+.footer-nav { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 15px 26px; }
+.footer-nav a { font-size: .8125rem; }
+.report-footer { padding-bottom: 30px; }
+.subsection-title { margin-top: 35px; }
+.method-list { padding-left: 1.3em; margin-bottom: 28px; color: var(--muted); font-size: .9375rem; }
+.method-list li { margin-bottom: 14px; }
+.next-reading { border-top: 1px solid var(--line); padding-top: 36px; }
+.next-reading p { color: var(--muted); }
+@media (max-width: 650px) {
+ html { scroll-padding-top: 123px; }
+ .header-inner { padding-block: 12px; gap: 10px; }
+ .header-inner > nav { width: 100%; justify-content: space-between; }
+ .hero-actions { gap: 10px; padding-bottom: 18px; }
+ .hero-actions .button { font-size: .875rem; padding-inline: 15px; }
+ .reader-note { padding: 17px; }
+ .split-diff { grid-template-columns: 1fr; gap: 22px; }
+ .action-toolbar { flex-direction: column; align-items: flex-start; gap: 17px; }
+ .task-links { gap: 12px 18px; }
+ .task-body .change-location { font-size: .875rem; }
+ .copy-block { padding: 15px; }
+ .copy-block > div:first-child { gap: 10px; }
+ .copy-block pre { font-size: .8125rem; }
+ .report-footer { padding-bottom: 25px; }
+ .footer-nav { width: auto; justify-content: flex-start; }
+}
+@media print {
+ .hero-actions, .task-links, .action-toolbar .button, .footer-nav { display: none; }
+ .audit-table table { min-width: 0; }
+ .audit-table { overflow: visible; }
+ .copy-block, .reader-note { break-inside: avoid; }
+ .report-footer { padding-bottom: 0; }
+}
+
+/* 单HTML报告：只显示当前选中的内容。 */
+.page-view[hidden] { display: none !important; }
+.page-view h1:focus { outline: none; }
+.owner-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.owner-grid article { padding:22px; background:white; border:1px solid var(--line); border-radius:5px; }
+.owner-grid h3 { margin-bottom:10px; }
+.owner-grid p { margin:0; color:var(--muted); }
+.ownership { padding-bottom:12px; }
+@media(max-width:768px) { .owner-grid { grid-template-columns:1fr; gap:12px; } }
+
+/* 商务报告阅读界面 */
+:root { --ink:#242424; --muted:#656565; --line:#e5e5e5; --pale:#f4f4f4; --surface-page:#f8f8f8; --accent:#434343; }
+body { line-height:1.75; }
+html { scroll-padding-top:24px; }
+.site-header { position:fixed; inset:0 auto 0 0; width:232px; height:100dvh; background:#fff; border:0; border-right:1px solid var(--line); backdrop-filter:none; z-index:30; }
+.header-inner { width:100%; height:100%; min-height:0; padding:30px 18px 24px; display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:0; }
+.brand { padding:0 12px 32px; font-size:17px; }
+.brand-sub { font-size:12px; margin-top:7px; letter-spacing:.03em; }
+header nav { display:flex; flex-direction:column; margin:0; gap:6px; width:100%; }
+header nav a { display:flex; align-items:center; gap:13px; padding:14px 15px; border:1px solid transparent; border-radius:8px; color:#5a5a5a; font-size:15px; transition:background .15s; }
+header nav a:hover { background:#f6f6f6; }
+header nav a.current { text-decoration:none; background:#f0f0f0; border-color:#e7e7e7; color:#242424; font-weight:650; }
+header nav svg { width:20px; height:20px; flex:none; }
+header nav small { display:block; font-size:12px; color:#797979; font-weight:400; margin-top:3px; }
+.sidebar-meta { margin-top:auto; padding:20px 13px 0; border-top:1px solid var(--line); }
+.sidebar-tag { font-size:12px; color:#6d6d6d; background:#f2f2f2; padding:4px 7px; border-radius:4px; }
+.sidebar-meta p { font-size:14px; line-height:1.9; margin:14px 0 8px; color:#525252; }
+.sidebar-meta small { font-size:12px; color:#828282; }
+.report-content { margin-left:232px; }
+.page-width { width:calc(100% - 72px); max-width:1120px; margin-inline:auto; }
+h1 { font-size:clamp(26px,2.5vw,36px); letter-spacing:-.035em; line-height:1.4; margin-bottom:14px; font-weight:650; }
+h2 { font-size:24px; line-height:1.5; letter-spacing:-.025em; margin-bottom:14px; }
+h3 {font-size:17px;} .hero {padding-top:32px;padding-bottom:24px;} .eyebrow {font-size:13px;margin-bottom:10px;color:#727272;font-weight:500;}
+.hero-lead {font-size:16px;line-height:1.85;max-width:920px;margin-bottom:0;}
+.hero-actions {padding-bottom:0;margin-top:20px;} .button {border-radius:6px;font-size:14px;min-height:38px;padding:8px 15px;font-weight:550;}
+.section {padding-top:32px;padding-bottom:32px;}.section-heading {margin-bottom:22px;} .section-heading .eyebrow {margin-bottom:8px;}
+.section-heading h2 br {display:none;}.section-heading p {font-size:16px;}
+.report-metrics {display:grid;grid-template-columns:repeat(3,1fr);background:white;border:1px solid var(--line);border-radius:10px;margin-bottom:4px;overflow:hidden;}
+.report-metrics article {padding:20px 24px;position:relative;}.report-metrics article+article {border-left:1px solid var(--line);}
+.report-metrics p {font-size:13px;color:#686868;margin:0 0 10px;}.report-metrics strong {font-size:28px;letter-spacing:-.04em;font-weight:650;display:block;font-variant-numeric:tabular-nums;}.report-metrics strong span {font-size:17px;margin-left:3px;}.report-metrics small {display:block;font-size:12px;color:#808080;margin-top:6px;}
+.case-panel {border-radius:10px;padding:24px;background:#fff;box-shadow:0 2px 4px #1f1f1f04;}.chart-unit {font-size:13px;}.stacked-bar {height:40px;}.case-results {padding:20px 0;}.case-results strong {font-size:25px;}.meaning {padding-top:20px;gap:20px;}
+.depth-section,.task-section {background:transparent;border:0;}.duration-panel {border-radius:10px;}.depth-grid {gap:28px;}.depth-explainer {padding:12px 0;}.evidence-caution {margin-top:20px;padding:20px;background:#f2f2f2;border:0;border-radius:8px;}
+.takeaway {border-radius:8px;border:1px solid #e1e1e1;border-left:0;background:#f4f4f4;padding:18px 22px;}.takeaway-label {color:#5b5b5b;}
+.finding-grid {gap:16px;margin-top:20px;}.finding {background:white;border:1px solid var(--line);border-radius:9px;padding:20px;}.finding-state {font-size:12px;margin-bottom:12px;}.finding h3 {font-size:17px;}.finding p {font-size:14px;line-height:1.85;}.finding>a {font-size:13px;}
+.reader-note {border-radius:8px;margin:20px 0;padding:18px 20px;background:#f2f2f2;border:0;}.reader-note p {font-size:14px;}.audit-table {border-radius:8px;margin:18px 0;}.audit-table td,.audit-table th {padding:15px 16px;font-size:14px;line-height:1.85;}thead th {background:#f0f0f0;}.audit-table tbody tr:hover {background:#fbfbfb;}
+.ownership {padding-top:6px;padding-bottom:20px;}.ownership h2 {font-size:16px;color:#5d5d5d;margin-bottom:14px;}.owner-grid {gap:12px;}.owner-grid article {padding:16px 18px;border-radius:8px;}.owner-grid h3 {font-size:16px;margin-bottom:5px;}.owner-grid>article>p {font-size:14px;line-height:1.7;min-height:48px;}.role-detail {margin-top:10px;font-size:13px;}.role-detail summary {padding:0;color:#717171;font-size:13px;}.role-detail p {padding-top:10px;font-size:14px;}.ownership .chart-note {font-size:12px;margin-top:12px;}
+#tasks {padding-top:12px;}.action-toolbar {margin-bottom:16px;}.action-toolbar>p {font-size:13px;}.task-controls {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;}.owner-filters {display:flex;gap:5px;align-items:center;flex-wrap:wrap;}.owner-filters button {font-size:14px;border:1px solid transparent;border-radius:6px;padding:7px 12px;background:transparent;color:#6c6c6c;}.owner-filters button.active {background:white;border-color:#dddddd;color:#292929;box-shadow:0 1px 2px #00000006;}.owner-filters span {font-size:12px;margin-left:7px;color:#888888;}.owner-filters a {font-size:13px;color:#656565;margin-left:12px;}.task-controls>.text-button {font-size:13px;}
+.tasks {display:grid;gap:10px;}.task {display:block;padding:0;border:1px solid var(--line);border-radius:9px;background:white;overflow:hidden;}.task[hidden] {display:none!important;}.task-summary {list-style:none;display:grid;grid-template-columns:138px 1fr 48px 12px;gap:16px;align-items:center;padding:20px;}.task-summary::-webkit-details-marker {display:none;}.task-label {margin:0;font-size:12px;gap:9px;}.priority {font-size:11px;width:28px;height:23px;}.task-summary h3 {font-size:16px;font-weight:550;margin:0;line-height:1.6;}.owner-badge {background:#f3f3f3;border:1px solid #ebebeb;color:#606060;border-radius:4px;padding:3px 5px;text-align:center;font-size:12px;white-space:nowrap;}.task-chevron {width:7px;height:7px;border-right:1.5px solid #919191;border-bottom:1.5px solid #919191;transform:rotate(45deg);transition:transform .15s;}.task-detail[open] .task-chevron {transform:rotate(225deg);}.task-detail[open] .task-summary {border-bottom:1px solid var(--line);background:#fbfbfb;}.task-body {padding:22px 24px;}.task-body>p {font-size:15px;}.change-location {background:#f5f5f5;border:0;border-radius:6px;font-size:13px!important;line-height:1.8;padding:12px 15px;}.acceptance {background:#f5f5f5;border:1px solid #e9e9e9;border-radius:6px;font-size:14px;}.copy-block {background:#fbfbfb;border-radius:6px;}.copy-block pre {font-size:13px;line-height:1.9;}.acceptance-note {margin-top:22px;padding-top:20px;}.acceptance-note h3 {font-size:16px;}.chart-note {font-size:13px;}
+.report-footer {border-top:1px solid var(--line);padding-top:22px;}.report-footer p {font-size:12px;}.footer-nav {gap:20px;}.footer-nav a {font-size:13px;}.next-reading {padding-top:24px;}#business-check {padding-top:10px;}#business-check h2 {font-size:22px;}
+@media(min-width:1600px){.page-width {max-width:1180px;}}
+@media(max-width:1100px) and (min-width:761px){.site-header{width:200px}.header-inner{padding-inline:12px}.report-content{margin-left:200px}.page-width{width:calc(100% - 48px)}.task-summary{grid-template-columns:1fr 48px 12px;gap:10px}.task-label{grid-column:1/-1}.owner-grid{grid-template-columns:1fr}.owner-grid article{display:grid;grid-template-columns:70px 1fr;gap:0 12px}.owner-grid>article>p{min-height:0}.role-detail{grid-column:2}.report-metrics article{padding:18px}.report-metrics strong{font-size:23px}.finding-grid{grid-template-columns:1fr}.depth-grid{grid-template-columns:1fr}}
+@media(max-width:760px){
+html{scroll-padding-top:108px}.site-header{position:sticky;top:0;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line)}.header-inner{padding:14px 18px 0;gap:12px}.brand{padding:0;font-size:15px}.brand-sub{display:inline;font-size:12px;margin-left:9px}.brand-mark{width:22px;gap:3px}.brand-mark i{height:4px}.brand-mark i:nth-child(2){width:18px}.brand-mark i:nth-child(3){width:12px}header nav{flex-direction:row;gap:3px;justify-content:space-between;margin:0}header nav a{font-size:14px;justify-content:center;gap:6px;padding:10px 8px;border-radius:6px 6px 0 0;flex:1;white-space:nowrap}header nav a.current{border-color:transparent;border-bottom:2px solid #3d3d3d;background:#f5f5f5}header nav svg{width:16px;height:16px}header nav small,.sidebar-meta{display:none}.report-content{margin-left:0}.page-width{width:calc(100% - 40px)}.hero{padding-top:18px;padding-bottom:22px}h1{font-size:27px}h2{font-size:22px}.hero-lead{font-size:15px}.eyebrow{font-size:12px}.section{padding-block:24px}.report-metrics{grid-template-columns:1fr}.report-metrics article{padding:14px 17px;display:grid;grid-template-columns:1fr auto;gap:4px 10px}.report-metrics article+article{border-left:0;border-top:1px solid var(--line)}.report-metrics p{font-size:12px;margin:0;align-self:center}.report-metrics strong{font-size:22px;grid-column:2;grid-row:1/3;align-self:center}.report-metrics small{font-size:11px;margin:0}.case-panel{padding:18px 16px}.chart-row{grid-template-columns:1fr;gap:9px}.period{display:flex;justify-content:space-between}.stacked-bar{height:35px}.case-results{gap:15px}.case-results strong{font-size:22px}.rest-result{padding-left:16px}.result-join{display:block;font-size:12px;margin:0}.chart-legend{font-size:12px;gap:14px}.segmented{width:100%}.segmented button{font-size:12px;padding:8px 10px;flex:1}.meaning{display:block}.meaning>span{display:block;margin-bottom:8px}.meaning p{font-size:14px}.owner-grid{grid-template-columns:1fr;gap:8px}.owner-grid article{display:grid;grid-template-columns:55px 1fr;gap:0 10px;padding:13px 15px}.owner-grid h3{font-size:15px}.owner-grid>article>p{font-size:13px;min-height:0}.role-detail{grid-column:2}.ownership{padding-block:0 20px}.task-controls{align-items:flex-start}.owner-filters{gap:4px}.owner-filters button{font-size:13px;padding:6px 9px}.owner-filters a{display:block;flex-basis:100%;margin:8px 0 4px}.task-controls>.text-button{white-space:nowrap}.task-summary{grid-template-columns:1fr 45px 10px;gap:10px;padding:16px}.task-label{grid-column:1/-1}.task-summary h3{font-size:15px}.task-body{padding:16px}.action-toolbar{gap:12px}.task-body .change-location{font-size:12px!important}.task-body>p{font-size:14px}.acceptance{font-size:13px;padding:13px}.audit-table td,.audit-table th{font-size:13px;padding:13px}.finding-grid{grid-template-columns:1fr}.takeaway{display:block}.takeaway-label{display:block;margin-bottom:8px}.takeaway p{font-size:14px}.depth-grid{grid-template-columns:1fr}.evidence-caution{grid-template-columns:1fr;gap:8px}.duration-row{grid-template-columns:65px 1fr 70px}.hero-actions .button{font-size:13px}.task-controls>.text-button{padding-top:7px}.footer-nav{margin-inline:0}}
+@media(max-width:370px){header nav svg{display:none}.brand-sub{font-size:11px}.report-metrics p{font-size:11px}.report-metrics strong{font-size:20px}.case-results{grid-template-columns:1fr}.rest-result{border-left:0;padding-left:0}.result-join{display:inline;margin:0 5px}}
+@media print{.site-header,.task-controls,.sidebar-meta{display:none!important}.report-content{margin-left:0}.page-width,.report-footer{width:100%;margin:0;max-width:none}.task{break-inside:auto}.task-summary{grid-template-columns:130px 1fr 48px 12px;break-after:avoid}.task-body{padding:15px}.task-chevron{display:none}.role-detail summary{display:none}.report-metrics{break-inside:avoid}.hero{padding-top:0}.section{padding-block:18pt}}
+
+.overview-conclusion {padding-top:0;padding-bottom:4px;}.overview-conclusion .reader-note{margin-bottom:0}.gap-list{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.gap-row{display:grid;grid-template-columns:190px 1fr 1fr;gap:28px;padding:25px 24px}.gap-row+.gap-row{border-top:1px solid var(--line)}.gap-row h3{font-size:17px;margin:0}.gap-row h4{font-size:13px;color:#7d7d7d;font-weight:500;margin:0 0 8px}.gap-row p{font-size:15px;color:var(--muted);margin:0;line-height:1.85}.gap-row a{display:inline-block;font-size:13px;margin-top:12px}.gap-name .finding-state{font-size:11px;margin-bottom:10px}.improvement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.improvement-grid article{background:white;border:1px solid var(--line);border-radius:8px;padding:22px}.improvement-grid h3{font-size:17px;margin:12px 0 10px}.improvement-grid p{font-size:15px;color:var(--muted);margin:0}.quality-list{padding-left:22px;font-size:15px;color:var(--muted);line-height:1.9}.quality-list li{margin:12px 0}.quality-list strong{color:var(--ink)}.sample-evidence>.example-section{padding-block:25px}.sample-evidence .example-inner{width:100%;margin:0}.sample-evidence{padding-inline:0}#overview-acceptance .reader-note a{display:inline-block;font-size:14px;margin-top:12px}
+@media(max-width:1100px){.gap-row{grid-template-columns:1fr 1fr;gap:15px 22px}.gap-name{grid-column:1/-1;display:flex;align-items:center;gap:12px}.gap-name .finding-state{margin:0}.improvement-grid{grid-template-columns:1fr}.improvement-grid article{padding:18px 20px}}
+@media(max-width:600px){.gap-row{grid-template-columns:1fr;padding:20px;gap:16px}.gap-name{display:block}.gap-name .finding-state{margin-bottom:8px}.gap-row p{font-size:14px}.gap-row h4{font-size:12px;margin-bottom:5px}.improvement-grid p{font-size:14px}}
+@media print{.gap-row{break-inside:avoid}.improvement-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* 中性黑白灰；正文不使用左侧竖线或彩色提示框。 */
+:root {--ink:#202020;--muted:#606060;--primary:#242424;--accent:#444;--pale:#f6f6f6;--line:#e5e5e5;--surface-page:#fff;}
+body {background:#fff;}
+.site-header {background:#f7f7f7;border-right-color:#e8e8e8;}
+header nav a {color:#606060;}
+header nav a:hover {background:#ededed;}
+header nav a.current {background:#292929;border-color:#292929;color:#fff;}
+header nav a.current small {color:#d0d0d0;}
+.sidebar-tag {background:transparent;color:#666;padding:0;}
+.sidebar-meta {border-top-color:#dedede;}
+.takeaway {display:block;border:0;border-radius:0;background:transparent;padding:24px 0;border-top:1px solid #d8d8d8;border-bottom:1px solid #d8d8d8;}
+.takeaway-label {display:block;color:#555;font-weight:500;font-size:13px;margin:0 0 10px;padding:0;}
+.takeaway p {color:#555;line-height:1.9;}
+.takeaway p>strong {display:inline-block;color:#222;font-size:20px;font-weight:600;margin-bottom:5px;}
+.reader-note {background:#f7f7f7;border:0;border-radius:6px;color:#444;}
+.reader-note>strong {color:#333;}
+blockquote {border:0;border-radius:0;padding:12px 0;margin:0 0 18px;}
+.change-location {border:0;background:#f5f5f5;}
+.state-verified,.state-review {background:#f4f4f4;color:#606060;border:1px solid #e9e9e9;}
+.acceptance {background:#f7f7f7;border-color:#e6e6e6;}
+.evidence-caution {background:#f7f7f7;}
+.owner-badge {background:#f5f5f5;color:#555;border-color:#e8e8e8;}
+.gap-list,.task,.audit-table,.owner-grid article,.improvement-grid article {border-color:#e4e4e4;box-shadow:none;}
+.task-detail[open] .task-summary {background:#fafafa;}
+.copy-block {background:#fafafa;}
+thead th {background:#f5f5f5;}
+.audit-table tbody tr:hover {background:#fafafa;}
+.button-primary {background:#242424;border-color:#242424;color:#fff;}
+.button-primary:hover {background:#000;border-color:#000;}
+@media(max-width:760px){header nav a.current {background:#292929;border-bottom-color:#292929;color:#fff;}.takeaway {padding:20px 0;}.takeaway p>strong {font-size:18px;}}
+@media print{.takeaway{border-left:0;background:transparent}.reader-note{background:#f7f7f7}}
+.footer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media print { .footer-actions { display: none; } }
+</style><meta name="robots" content="noindex, nofollow">
+</head>
+<body><a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="#/overview"><span aria-hidden="true" class="brand-mark"><i></i><i></i><i></i></span><span>桂城照明<span class="brand-sub">AI问答质量复核</span></span></a>
+<nav aria-label="报告导航"><a href="#/overview"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect></svg><span>总览<small>结论与运维价值</small></span></a><a href="#/differences"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M4 5h6v14H4zM14 5h6v14h-6zM10 12h4"></path></svg><span>系统差异<small>提示词、Skill与MCP</small></span></a><a href="#/actions"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="m3 6 2 2 3-4M11 6h10M3 13l2 2 3-4M11 13h10M3 20l2 2 3-4M11 20h10"></path></svg><span>修改清单<small>负责人和实施要求</small></span></a><a href="#/evidence"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"></path></svg><span>核查依据<small>数据、记录与限制</small></span></a></nav>
+<div class="sidebar-meta"><span class="sidebar-tag">桂城照明专题</span><p>羲和 × 蜂巢<br/>AI问答质量对比</p><small>核查日期 · 2026.12.02</small></div></div></header><div class="report-content"><main id="main"><div aria-label="总览" class="page-view" data-page="overview" id="view-overview"><section class="hero page-width"><p class="eyebrow">给郑其荣、刘梦恺两位经理 · 系统差异与优化结论</p><h1 tabindex="-1">蜂巢要补齐哪些能力，为什么？</h1><p class="hero-lead">本次对比的目标，是找出两套系统在规则、分析方法和工具执行上的差异，解释它们如何影响回答，并明确蜂巢的优化方向。</p><div class="hero-actions"><a class="button button-primary" href="#/actions">查看修改清单</a><a class="button" href="#/differences">查看差异证据</a></div></section>
+<section class="section page-width overview-conclusion"><div class="takeaway"><span class="takeaway-label">核心结论</span><p><strong>知识库已经接通，但分析方法和执行条件还没有对齐。</strong><br/>两边已连接同一个OpenViking案例服务，对应案例也能读取。当前需要继续补齐的是经验与Skill、检索流程和工具配置，并修复查询中断、结论无法读回的问题。</p></div><div class="reader-note"><strong>不能把原因简单归为“模型不够聪明”或“还没迁知识库”</strong><p>已经查到可核对的配置差异和代码问题。它们值得先修，但尚未通过逐项对照试验证明各自对回答质量的影响有多大；两边模型的实际映射也还未完全核实。</p></div></section>
+<section class="section page-width" id="overview-gaps"><div class="section-heading"><p class="eyebrow">差异 → 影响 → 优化</p><h2>已经查到什么，为什么需要改</h2><p>以下将已确认的差异与已复现的故障分开说明。对回答的影响，有证据的写事实，尚待验证的写可能性。</p></div>
+<div class="gap-list">
+<article class="gap-row"><div class="gap-name"><span class="finding-state state-verified">已确认输入差异</span><h3>分析经验没有对齐</h3></div><div><h4>两边的差别</h4><p>羲和新会话会带入长期现场经验；蜂巢本轮个人记忆为空，另有工作规范。已有方法是否进入模型的输入，两边不同。</p></div><div><h4>对回答与优化的含义</h4><p>这可能影响AI能否主动继续追查。应将经核验的分析方法写入蜂巢工作规范，历史数字仍要重新查询。</p><a href="#/differences/memory">查看提示词与记忆差异</a></div></article>
+<article class="gap-row"><div class="gap-name"><span class="finding-state state-verified">已确认版本与缺项</span><h3>Skill没有完整同步</h3></div><div><h4>两边的差别</h4><p>蜂巢的SQL查询Skill仍是旧流程，两份完整报警分析Skill尚未登记到企业库；延时分析Skill还存在时长和状态判定错误。</p></div><div><h4>对回答与优化的含义</h4><p>分析方法不一致，会带来漏查或错算风险。需要更新旧版、补齐缺项；未被本轮调用的Skill，不能直接认定为本轮差距的原因。</p><a href="#/differences/skills">查看Skill正文对比</a></div></article>
+<article class="gap-row"><div class="gap-name"><span class="finding-state state-verified">已确认检索路径差异</span><h3>接了同一知识库，也可能没用对</h3></div><div><h4>两边的差别</h4><p>蜂巢已有“先检索案例”的规则，但旧Skill流程和更宽的MCP工具清单没有对齐。历史会话选用了不同检索工具，并遗漏了关键检索词。</p></div><div><h4>对回答与优化的含义</h4><p>案例存在，不等于每次都会正确命中。需要统一查询Skill流程，并让蜂巢支持限制每个MCP提供给模型的工具。</p><a href="#/differences/mcp">查看检索配置与调用记录</a></div></article>
+<article class="gap-row"><div class="gap-name"><span class="finding-state state-verified">已确认查询中断</span><h3>查询等待时间太短</h3></div><div><h4>两边的差别</h4><p>蜂巢MCP调用5秒就超时，羲和默认等待30秒。实际记录中，羲和成功完成的一次查询超过了5秒，蜂巢有两次查询在5秒左右中断。</p></div><div><h4>对回答与优化的含义</h4><p>需要的数据没有取回来，回答就会缺少依据。应修正蜂巢的工具调用超时处理，并验证完整查询能正常返回。</p><a href="#/differences/timeouts">查看超时证据</a></div></article>
+<article class="gap-row"><div class="gap-name"><span class="finding-state state-verified">已复现代码问题</span><h3>结论保存后无法正确复用</h3></div><div><h4>两边的差别</h4><p>蜂巢新增的问数Skill在保存与读取时使用了不一致的对象检查，还没有正确区分两段历史日期。</p></div><div><h4>对回答与优化的含义</h4><p>本次已复现保存后读不回、随后撤回的情况，也发现不同日期可能共用记录编号。需要修复读写检查和日期识别。</p><a href="#/differences/readback">查看结论回读故障</a></div></article>
+</div></section>
+<section class="section page-width" id="overview-plan"><div class="section-heading"><h2>优化蜂巢，先做这三类工作</h2><p>重点是让分析方法能被稳定使用、查询结果能完整返回，而不是把某一道题的答案写得更长。</p></div><div class="improvement-grid">
+<article><span class="owner-badge">郭利</span><h3>补齐方法，统一配置</h3><p>迁入经核验的工作规范，更新和补齐Skill，统一MCP配置，修复问数Skill的结论保存与读取。</p></article>
+<article><span class="owner-badge">郭磊</span><h3>修好蜂巢执行能力</h3><p>支持按MCP限定工具清单，修正调用超时，让查询能够完成，结果能够交给模型继续分析。</p></article>
+<article><span class="owner-badge">赵明宝</span><h3>核实业务规则与记录</h3><p>核对能力层、中心端和照明网关的状态含义、采样规则、超时限制及变更记录，避免AI把推测写成原因。</p></article>
+</div><div class="hero-actions"><a class="button button-primary" href="#/actions">查看每项修改与验收要求</a></div></section>
+<section class="section page-width" id="overview-acceptance"><div class="section-heading"><h2>怎样判断回答质量真的提高了</h2><p>单个样例能发现问题，不能证明整体能力已经改善。优化后需要用不同类型的问题复核，并固定业务范围、时间、可用资料和模型配置。</p></div><ul class="quality-list"><li><strong>能主动追查：</strong>根据数据发现继续查询的方向，说明这一步对业务判断有什么用。</li><li><strong>结论有依据：</strong>查询范围和计算方法正确，区分已确认事实与待核实原因。</li><li><strong>能力能复用：</strong>更换问题或换一种问法，仍能找到合适案例并完成查询；保存的结论能正确读取。</li></ul><div class="reader-note"><strong>经理验收关注什么</strong><p>刘梦恺判断回答是否帮助运维定位问题、决定下一步；郑其荣确认优化范围与优先级。报警样例的数据和图表已归入核查依据，供需要时查证。</p><a href="#/evidence/examples">查看样例依据</a></div></section></div><div aria-label="系统差异" class="page-view" data-page="differences" hidden="" id="view-differences"><section class="hero page-width"><p class="eyebrow">给开发人员 · 已查到的具体差异</p><h1 tabindex="-1">两套系统，具体差在哪里？</h1><p class="hero-lead">已逐项核对系统提示词（AI每次回答要遵守的规则）、Skill（分析方法文档）、MCP（查询业务数据和知识库的工具）。下面分别说明实际差异、对回答的影响，以及哪些原因还没有证实。</p></section><section class="section page-width" id="model-settings"><div class="section-heading"><p class="eyebrow">模型与思考等级 · 12月2日本次复测记录</p><h2>两边使用的模型和思考等级</h2><p>思考等级是模型在回答前投入多少推理的设置。不同模型、不同服务的档位未必能直接对应。</p></div><div class="table-scroll audit-table"><table><thead><tr><th scope="col">检查项</th><th scope="col">蜂巢</th><th scope="col">羲和</th></tr></thead><tbody><tr><th scope="row">模型记录</th><td>通过OpenCodeGo使用DeepSeek V4.1 Flash，模型标识为deepseek-v4.1-flash。</td><td>记录的模型别名为DeepSeek-V4-Flash；实际网关映射到哪个模型，尚未独立核实。</td></tr><tr><th scope="row">思考等级</th><td>本次复测明确设置为high。</td><td>尚未取得可确认的思考等级设置，不能认定为high或某个默认档位。</td></tr><tr><th scope="row">上下文容量</th><td>本次记录为131,072token。</td><td>本次记录为262,144token。</td></tr></tbody></table></div><p class="chart-note">上下文容量指一轮处理可容纳的文本量，和思考等级是不同设置。现有记录不足以证明两边使用完全相同的模型和推理配置；模型因素对回答差异的影响仍待验证。</p></section>
+<section class="section page-width" id="memory">
+<div class="section-heading"><p class="eyebrow">长期现场经验与系统提示</p><h2>羲和的新会话，会带入已有的现场经验。</h2></div><div class="table-scroll audit-table"><table><thead><tr><th scope="col">检查项</th><th scope="col">羲和</th><th scope="col">蜂巢本轮</th><th scope="col">定位结果</th></tr></thead><tbody><tr><th scope="row">长期记忆</th><td>本轮上下文标记MEMORY.md已加载，约46,052token</td><td>实际系统提示中的personal_memory为空字符串，另有4份工作规范</td><td>输入存在差异；需要迁移经核验的方法与业务前提</td></tr><tr><th scope="row">OpenViking前置检索规则</th><td>常驻AGENTS.md要求find检索并读候选全文</td><td>“SQL生成查询必读规范”中已有相同要求</td><td>该项已经迁入，不能继续归为提示词缺失</td></tr><tr><th scope="row">角色与表达</th><td>SOUL.md与USER.md提供角色、技术协作和分析偏好</td><td>增加“运营经理工作规范”，含宏观优先、微观作业屏蔽</td><td>角色引导存在差异；本轮影响程度未单独验证</td></tr><tr><th scope="row">上下文容量</th><td>本轮记录为262,144token</td><td>本轮记录为131,072token，结束时约111,796token</td><td>运行容量不同；本轮未发生蜂巢上下文压缩，暂不据此断言回答提前结束</td></tr></tbody></table></div>
+<div class="reader-note"><strong>找到的一条具体经验</strong><blockquote>周日均对比必须先核月度分布与持续时长分布，再下“恶化/改观”结论；已知的通讯卡未续费、采集断档时段必须显式排除并在报告中标注。</blockquote><p>以上来自羲和现存MEMORY.md的“报警类型周日均对比与通信失败口径”章节。该文件在复测后有更新，已含12月2日复核数字。加载长期记忆的事实有本轮记录；该句话在测试前的逐字版本尚缺快照。</p></div>
+<p>迁移时应把已确认的分析方法和业务前提整理成企业工作规范，历史数字保留日期与适用范围。<a href="#/actions/memory-rule">修改清单已给出可采用的规则正文。</a></p>
+</section>
+<section class="section task-section" id="skills"><div class="page-width">
+<div class="section-heading"><p class="eyebrow">Skill正文与可用目录</p><h2>同名的查询Skill，正文仍是不同版本。</h2><p>逐份读取蜂巢本轮可用的26份Skill，并与羲和现场33份业务Skill核对。共有23份同名，其中15份正文一致，8份存在差异。</p></div><div class="table-scroll audit-table"><table><thead><tr><th scope="col">项目</th><th scope="col">羲和现场版本</th><th scope="col">蜂巢实际版本</th><th scope="col">对开发的含义</th></tr></thead><tbody><tr><th scope="row">sql-safe-query</th><td>171行，先检索OpenViking、读取全文，适用时复用；需要回退时再找静态示例</td><td>133行，步骤2仍为“先检索相似示例”，直接指向静态检索脚本</td><td>同一轮先读到常驻规则，又读到不同流程的旧Skill，入口没有对齐</td></tr><tr><th scope="row">rtu-alarm-full-analysis-report</th><td>存在，包含类型统计、5分钟自清率、未解除与长期挂起归因</td><td>当前企业Skill登记库中没有对应记录</td><td>需要导入并给照明范围与相关帐号开放</td></tr><tr><th scope="row">single-lamp-alarm-full-analysis-report</th><td>存在，包含节点对比、分时、未解除、持续挂起和二次归类</td><td>当前企业Skill登记库中没有对应记录</td><td>需要导入并配置触发条件</td></tr><tr><th scope="row">alarm-delay-tuning</th><td>按解除时间减发生时间看持续时长，先区分自行恢复与瞬态误报</td><td>旧版按相对18:00的触发偏移分桶，并把未解除状态计作恢复</td><td>需要修正嵌入示例与判断方法；本次两边均未读取它，不能列为本轮直接成因</td></tr></tbody></table></div>
+<details class="technical-details"><summary>查看SQL查询Skill里已经确认的流程差异</summary><div class="details-content split-diff">
+<div><h3>蜂巢当前正文</h3><blockquote>步骤2“先检索相似示例”<br/>在选择表和字段之前，必须先检索相似示例。<br/>随后执行本地retrieve_examples.py。</blockquote></div>
+<div><h3>羲和当前正文</h3><blockquote>步骤2“先检索OpenViking已验证案例”<br/>使用find检索，使用read读取最相关候选全文，按对象、时间和范围确认是否适用。<br/>需要回退时再执行静态示例检索。</blockquote></div>
+</div></details>
+<p class="chart-note">完整报警分析Skill在羲和本轮目录中可见，但本轮没有读取其正文。缺项是已确认的能力目录差异，其对本轮时长分析的具体影响尚未单独验证。8份差异中还包含输出路径、制图方式和夜间窗口等适配，需按业务含义处理。<a href="#/evidence/skill-audit">查看23份同名Skill核对表。</a></p>
+</div></section>
+<section class="section page-width" id="mcp">
+<div class="section-heading"><p class="eyebrow">MCP配置与实际调用</p><h2>OpenViking服务相同，提供给模型的工具不同。</h2></div><div class="table-scroll audit-table"><table><thead><tr><th scope="col">检查项</th><th scope="col">羲和</th><th scope="col">蜂巢</th><th scope="col">已观察到的行为</th></tr></thead><tbody><tr><th scope="row">案例服务地址</th><td>与蜂巢配置地址一致，比较时已核对地址摘要</td><td>已接入同一服务</td><td>两窗口案例本体已经可读</td></tr><tr><th scope="row">工具开放范围</th><td>enabledTools限定find、read、grep、write、edit五项</td><td>适配器将服务发现的全部工具映射给模型，含search和find</td><td>羲和未开放通用search；蜂巢12月1日实际选用了search</td></tr><tr><th scope="row">本题检索</th><td>原样例调用find，并读取两窗口案例全文</td><td>12月1日用search，检索词遗漏周、日均、对比；12月2日改用find/read后命中</td><td>这是有调用记录支持的入口差异</td></tr></tbody></table></div>
+<div class="reader-note"><strong>需要改的是工具选择和查询Skill的一致性</strong><p>蜂巢常驻规则已经写了优先find，旧查询Skill和更宽的工具清单仍让模型有另一条路径可走。建议同步查询Skill，并由平台支持按服务限制工具清单。在照明只读案例复用中明确开放find、read、grep。</p></div>
+</section>
+<section class="section task-section" id="timeouts"><div class="page-width">
+<div class="section-heading"><p class="eyebrow">SQL取数中断的具体原因</p><h2>蜂巢5秒截止，羲和一次有效查询用了5.437秒。</h2><p>这是运行配置差异，已有实际耗时支持。</p></div><div class="table-scroll audit-table"><table><thead><tr><th scope="col">观察项</th><th scope="col">实际值</th><th scope="col">对应证据</th></tr></thead><tbody><tr><th scope="row">蜂巢MCP截止</th><td>5,000毫秒</td><td>HivePi实际运行代码中的MCP_TIMEOUT_MS与本轮失败耗时</td></tr><tr><th scope="row">蜂巢两次巡测查询</th><td>5,003毫秒、5,002毫秒后超时</td><td>本次复测第20、21次工具调用</td></tr><tr><th scope="row">羲和MCP等待</th><td>默认30秒</td><td>MCPServerConfig及现场配置未覆盖该默认值</td></tr><tr><th scope="row">羲和本次有效巡测查询</th><td>5,437毫秒完成，返回14行</td><td>本次羲和工具起止记录，SQL服务执行5,425毫秒</td></tr></tbody></table></div>
+<p>蜂巢此前还先后出现字段不存在、字符日期与时间戳比较失败，再改用另一时间字段查询。羲和使用已成功的巡测采集时间字段完成了查询。修改时需要一起统一查询口径与调用截止时间。</p>
+<p class="chart-note">平台代码入口为<code>providers/hive-pi/src/mcp.ts</code>。5秒同时用于连接、传输请求和callTool；仅改其中一处仍可能被外层截止信号终止。<a href="#/actions/mcp-timeout">查看具体修改点。</a></p>
+</div></section>
+<section class="section page-width" id="readback">
+<div class="section-heading"><p class="eyebrow">蜂巢另有一套保存和复用回答的问数Skill。这次它保存结论时没有把设备对象检查完整，读取时又拒绝了这条记录，于是刚保存的结论被撤回。它还没有正确记住两段历史日期，换一个月份也可能得到相同的记录编号。下面是已复现的代码原因。</p><h2>为什么结论保存了，却又读不出来？</h2></div>
+<p>OpenViking保存查询案例。蜂巢的question-template-library另行管理问题分流、参数化模板和已答结论。本次保存后撤回发生在这个本地问数流程。</p><div class="table-scroll audit-table"><table><thead><tr><th scope="col">问题</th><th scope="col">代码中的直接原因</th><th scope="col">本地验证结果</th></tr></thead><tbody><tr><th scope="row">保存时放行的设备对象，读取时却被拒绝</th><td>record_conclusion.py先按传入topic检查对象，后面才自动推导topic。未传主题时，auto对象先写入alarm_count；semantic.same_object回读时拒绝auto</td><td>原始调用复现写入后撤回。只在本地诊断对照中放行这一条对象检查，同一条记录即可读回</td></tr><tr><th scope="row">没有分别记住5月和11月这两段日期</th><td>resolve.extract_slots依赖单窗口parse_window，把“前一周”识别成相对窗口；skey.build据此生成缓存标识</td><td>把5月10日改成6月10日，缓存标识仍相同</td></tr></tbody></table></div>
+<p class="chart-note">以上复现使用12月1日实际调用和当时加载的V7脚本，在本地临时数据执行。修复对象应同时覆盖真实结果对象与两段绝对日期窗口。<a href="#/actions/readback-fix">查看修改位置和目标数据结构。</a></p>
+</section></div><div aria-label="修改清单" class="page-view" data-page="actions" hidden="" id="view-actions"><section class="hero page-width"><p class="eyebrow">给郭利、赵明宝、郭磊 · 按职责实施</p><h1 tabindex="-1">修改清单</h1><p class="hero-lead">按负责人找到任务，展开查看修改位置、建议做法和验收要求。所有项目均待实施。</p></section><section class="section page-width ownership" id="owners"><h2>职责分工</h2><div class="owner-grid"><article><h3>郭利</h3><p>工作规范、Skill、MCP及管理员配置</p><details class="role-detail"><summary>职责范围</summary><p>负责工作规范、Skill、MCP，以及所有管理员可配置的内容，包括Skill导入、版本更新、权限和MCP接入配置。</p></details></article><article><h3>赵明宝</h3><p>能力层、中心端、照明网关</p><details class="role-detail"><summary>职责范围</summary><p>负责能力层、中心端、照明网关：核对报警状态、采样规则、接口超时和历史变更记录；这些组件需要修改时由赵明宝实施。</p></details></article><article><h3>郭磊</h3><p>蜂巢平台代码</p><details class="role-detail"><summary>职责范围</summary><p>负责蜂巢平台代码改动。本次包括MCP工具筛选能力和调用超时处理。</p></details></article></div><p class="chart-note">刘梦恺确认回答对运维是否有用；郑其荣确认优先级和完成范围。以下是待办分工，不代表修改已经完成。</p></section>
+<section class="section page-width" id="tasks">
+<div class="action-toolbar"><p>先做P0（优先修复），再做P1（补齐分析方法）；每项完成后用同一道题验收。</p><button class="button" id="copy-tasks" type="button">复制全部修改清单</button></div>
+<div class="task-controls"><div aria-label="按负责人筛选修改项" class="owner-filters" role="group"><button aria-pressed="true" class="active" data-owner-filter="all" type="button">全部<span>7</span></button><button aria-pressed="false" data-owner-filter="郭利" type="button">郭利<span>5</span></button><button aria-pressed="false" data-owner-filter="郭磊" type="button">郭磊<span>2</span></button><a href="#/actions/business-check">赵明宝的核对事项</a></div><button class="text-button" id="toggle-tasks" type="button">展开全部</button></div><p aria-live="polite" class="visually-hidden" id="filter-status">显示全部7项修改</p><div class="tasks"><article class="task" data-owner="郭利" id="memory-rule"><details class="task-detail"><summary class="task-summary"><div class="task-label"><span class="priority">P0</span><span>业务工作规范</span></div><h3>让蜂巢每次回答都能用上已有的分析经验</h3><span class="owner-badge">郭利</span><span aria-hidden="true" class="task-chevron"></span></summary><div class="task-body"><p class="change-location"><strong>修改位置</strong> “照明报警分析通用前提”工作规范；来源为羲和MEMORY.md相关方法</p><p>在该规范增加“对比与改善类问题”的分析流程，采用下方正文。保留已验证的业务前提，历史数字注明日期与范围；在test和刘梦恺帐号的实际提示快照中核验加载。</p><div class="copy-block"><div><h4>可采用的规则正文</h4><button class="text-button" data-copy-block="analysis-rule" type="button">复制规则</button></div><pre id="analysis-rule">处理报警对比、治理成效和异常原因问题时，先锁定业务范围、对象集合和完整时间窗口，并核验采集覆盖。
+总量变化明显时，拆分报警类型与设备集中度；少数设备主导变化时，固定同一批设备重算其余设备。
+如果类型、设备或短时报警结构出现新线索，继续核对相关趋势、持续时长或未解除情况，直至能说明运维上应关注的对象和问题。按需要读取RTU、单灯完整报警分析Skill。
+历史经验用于提出待验证线索，本轮数字按本次范围与窗口重新取数。规则变更、修复成效等原因需要对应记录佐证，缺证据时标注为待核验。
+交付前说明已经确认的变化、尚未确认的原因和运维下一步可采取的动作。</pre></div><div class="acceptance"><strong>验收</strong><p>新建会话直接问原题，首轮能沿数据线索核对集中度及相关趋势、时长或未解除情况；换一道复杂业务题，仍能说明继续查哪一项及其业务理由。</p></div></div></details></article><article class="task" data-owner="郭利" id="sql-skill"><details class="task-detail"><summary class="task-summary"><div class="task-label"><span class="priority">P0</span><span>企业Skill</span></div><h3>更新SQL查询Skill，让它先找已验证的案例</h3><span class="owner-badge">郭利</span><span aria-hidden="true" class="task-chevron"></span></summary><div class="task-body"><p class="change-location"><strong>修改位置</strong> 企业Skill sql-safe-query / SKILL.md；当前加载版本ad237205-50f0-4e7e-b04c-ac06df13212e</p><p>将当前步骤2的静态示例优先流程改为OpenViking find、read、口径匹配，再按条件回退静态示例。同步更新Skill描述，让目录摘要和正文一致，通过企业Skill管理发布新版本。</p><div class="copy-block"><div><h4>入口流程正文</h4><button class="text-button" data-copy-block="sql-rule" type="button">复制流程</button></div><pre id="sql-rule">先从原问题提取业务对象、指标、两个完整时间窗口、范围、分组和比较意图。
+使用OpenViking的find在已约定案例根目录检索，读取最相关候选全文。
+逐项比较对象、指标、时间、范围、状态与结果粒度。完全匹配时复用查询结构；需要回退时再调用本Skill的静态示例检索脚本。
+SQL按当前只读执行规则运行。案例写入、编辑按蜂巢现有权限另行约束。</pre></div><div class="acceptance"><strong>验收</strong><p>用原题及自然改写发起新会话。工具记录先出现find和read，读到两窗口案例全文；检索词保留周、日均、对比和范围。</p></div></div></details></article><article class="task" data-owner="郭磊" id="mcp-tools"><details class="task-detail"><summary class="task-summary"><div class="task-label"><span class="priority">P0</span><span>蜂巢平台适配</span></div><h3>让蜂巢能限定每个MCP开放哪些工具</h3><span class="owner-badge">郭磊</span><span aria-hidden="true" class="task-chevron"></span></summary><div class="task-body"><p class="change-location"><strong>修改位置</strong> packages/provider-contracts/src/mcp.ts；MCP保存与运行配置；providers/hive-pi/src/mcp.ts的loadMcpTools</p><p>配置中增加按原始MCP工具名保存的允许清单，在生成模型工具名之前筛选definitions。照明案例复用配置find、read、grep，工具发现结果和实际开放清单可供调试核对。当前蜂巢界面没有这一配置，需要平台代码支持。</p><div class="acceptance"><strong>验收</strong><p>本轮暴露工具清单与配置一致。该照明检索场景不再出现通用search路径，SQL查询Skill能够正常调用find/read。</p></div></div></details></article><article class="task" data-owner="郭磊" id="mcp-timeout"><details class="task-detail"><summary class="task-summary"><div class="task-label"><span class="priority">P0</span><span>蜂巢平台适配</span></div><h3>给SQL查询留足等待时间，避免5秒就中断</h3><span class="owner-badge">郭磊</span><span aria-hidden="true" class="task-chevron"></span></summary><div class="task-body"><p class="change-location"><strong>修改位置</strong> providers/hive-pi/src/mcp.ts与运行版mcp-call模块的createMcpClient、fetch请求信号、calls.run与callTool</p><p>连接和工具发现保留较短探测时间，SQL等工具执行按30秒配置。统一McpClient.requestTimeoutMs、传输层AbortSignal、calls.run截止信号和callTool.timeoutMs的操作截止时间，保留取消、结果未知和不自动重发的处理。</p><div class="acceptance"><strong>验收</strong><p>在只读联调中执行与羲和相同的巡测完整性查询，超过5秒仍能在30秒范围内返回。另验证连接不可达、用户取消及真正超时的结果说明。</p></div></div></details></article><article class="task" data-owner="郭利" id="readback-fix"><details class="task-detail"><summary class="task-summary"><div class="task-label"><span class="priority">P0</span><span>问数Skill脚本</span></div><h3>让保存和读取使用相同的设备对象、两段日期</h3><span class="owner-badge">郭利</span><span aria-hidden="true" class="task-chevron"></span></summary><div class="task-body"><p class="change-location"><strong>修改位置</strong> question-template-library/scripts/record_conclusion.py、semantic.py、resolve.py、time_window.py、skey.py、settle.py</p><p>主题推导完成后再校验对象，保存实际查询的RTU与单灯对象集合。日期解析保留两段绝对区间，缓存标识与回读使用同一组对象、范围、指标和窗口。旧记录缺少这些字段时转入重新取数。</p><div class="copy-block"><h4>建议保存的结构化口径示例</h4><pre>{
+  "objects": [
+    "rtu",
+    "lamp"
+  ],
+  "scope": "桂城照明，不含第三方",
+  "windows": [
+    {
+      "start": "2026-05-03",
+      "end_exclusive": "2026-05-10"
+    },
+    {
+      "start": "2026-11-19",
+      "end_exclusive": "2026-11-26"
+    }
+  ],
+  "metric": "报警条数",
+  "group_by": "报警类型",
+  "aggregation": "日均"
+}</pre><p class="chart-note">这是修复目标示例，字段名可按现有代码表示调整；读写需共享同一套结构。</p></div><div class="acceptance"><strong>验收</strong><p>保存后原题和同义问法读回同一条结论；改变任一日期窗口、组织或对象集合，重新判定并取数。保留原始失败用例验证，避免把所有auto对象放行。</p></div></div></details></article><article class="task" data-owner="郭利" id="full-skills"><details class="task-detail"><summary class="task-summary"><div class="task-label"><span class="priority priority-p1">P1</span><span>企业Skill</span></div><h3>补齐RTU和单灯的两份完整分析Skill</h3><span class="owner-badge">郭利</span><span aria-hidden="true" class="task-chevron"></span></summary><div class="task-body"><p class="change-location"><strong>修改位置</strong> rtu-alarm-full-analysis-report、single-lamp-alarm-full-analysis-report</p><p>从羲和对应Skill导入经过核验的分析口径，调整蜂巢文件路径和工具入口，登记到照明业务范围并为相关帐号开放。将持续时长、5分钟自清、未解除及长期挂起方法接入分析规则，按用户要求选择交付形式。</p><div class="acceptance"><strong>验收</strong><p>两份Skill出现在相关帐号本轮可用目录，正文可读。分别用RTU与单灯节点分析问题验证取数和状态口径；综合对比题能按需要读取。</p></div></div></details></article><article class="task" data-owner="郭利" id="delay-skill"><details class="task-detail"><summary class="task-summary"><div class="task-label"><span class="priority priority-p1">P1</span><span>企业Skill</span></div><h3>修正延时分析Skill：算对持续时间和是否解除</h3><span class="owner-badge">郭利</span><span aria-hidden="true" class="task-chevron"></span></summary><div class="task-body"><p class="change-location"><strong>修改位置</strong> alarm-delay-tuning / SKILL.md中的关键前提与嵌入SQL示例</p><p>用解除时间减发生时间计算持续时长，未解除记录按明确快照单列。修正把alarm_state=1计为恢复的旧示例，先区分关灯才解除与短时自清，再按采样粒度评估分钟级延时。现场配置值需要重新读取。</p><div class="acceptance"><strong>验收</strong><p>构造同一触发时刻、不同解除时刻的样本，持续时长分桶随解除时间变化。未解除记录不进入已恢复计数；建议中的单位和采样粒度一致。</p></div></div></details></article>
+</div><div class="acceptance-note"><h3>复核时提供这些证据</h3><p>每一项附上实际加载的新版本、工具开放清单和调用记录。固定日期、组织、对象和记忆输入，用原题及自然改写复核，再增加另一道复杂问题观察方法能否复用。刘梦恺确认运维价值，郑其荣确认完成范围和优先级。</p></div>
+<div class="reader-note"><strong>改完以后，还要看回答是否真的变好</strong><p>上述修改针对已确认的输入和执行差异。完成对齐后仍需观察时长分析、结论准确性及耗时是否改善，记录成功与失败。两边模型标识和上下文容量的影响也应作为对照条件保留。</p></div>
+</section><section class="section page-width" id="business-check"><h2>赵明宝需要核对的业务记录</h2><p>羲和发现11月12日至13日前后短时报警明显减少，但没有拿到变更记录，因此还不能断言这是“平台规则变更”造成的。</p><div class="reader-note"><strong>请核对能力层、中心端和照明网关</strong><p>提供该时段报警判定、延时、过滤和采样规则的变更记录，包括生效时间和影响范围；核对接口的实际超时限制。没有相关变更也要说明。这些记录用于确认报警变化的原因和接口限制。</p><p><strong>验收：</strong>能把“数据中观察到的变化”与“记录证实的原因”分开说明。这里尚未确认业务系统存在代码缺陷，不能仅凭这次报警下降就要求改业务逻辑。</p></div></section></div><div aria-label="核查依据" class="page-view" data-page="evidence" hidden="" id="view-evidence"><section class="hero page-width"><p class="eyebrow">证据与限制 · 供复核</p><h1 tabindex="-1">核查依据</h1><p class="hero-lead">这里保留原始会话入口、数据、耗时和核查范围，方便开发人员复查。已查实的差异与尚未证实的原因分开列出。</p></section><section class="section page-width"><h2>主要判断、依据与限制</h2><div class="table-scroll audit-table"><table><thead><tr><th scope="col">判断</th><th scope="col">依据</th><th scope="col">证据能说明的范围</th></tr></thead><tbody><tr><th scope="row">长期记忆输入不同</th><td>羲和首个模型请求的上下文图标记MEMORY.md已加载46,052token；蜂巢实际快照的personal_memory为空</td><td>本轮输入差异已确认；当前记忆里的具体句子是否在测试前已存在，仍缺逐字快照</td></tr><tr><th scope="row">查询Skill旧版与MCP工具范围不同</th><td>两份SKILL.md正文对比；羲和enabledTools；蜂巢适配器；12月1日search及12月2日find/read调用</td><td>具体差异与漏命中路径已确认；各项对整体回答质量的单独贡献未单独验证</td></tr><tr><th scope="row">两份完整分析Skill未迁入企业库</th><td>羲和业务目录与本轮技能清单；蜂巢企业Skill登记记录</td><td>能力目录缺项已确认；本轮两边均未读其正文，暂不当作本轮时长差异的直接证明</td></tr><tr><th scope="row">MCP调用的等待时间不同：5秒与30秒</th><td>HivePi运行代码、现场配置及5.003/5.002/5.437秒调用耗时</td><td>执行截止差异与查询中断已有直接证据</td></tr><tr><th scope="row">结论回读存在代码错误</th><td>12月1日原始调用、V7脚本、本地临时目录复现及单条件诊断对照</td><td>对象检查导致本次撤回已复现；日期变化共用标识也已复现</td></tr></tbody></table></div>
+<div class="reader-note"><strong>需要修正上一版的理解</strong><p>“新建会话、问同一题”仍会受到长期记忆、可用Skill和运行配置影响。本次对比展示了真实使用差异；进一步比较模型或某一条提示词的效果，需要固定这些输入。</p></div>
+</section>
+<section class="section task-section"><div class="page-width"><h2>同题结果与耗时</h2><div class="table-scroll comparison-table"><table>
+<caption class="visually-hidden">2026年12月2日同题新会话对比</caption>
+<thead><tr><th scope="col">检查内容</th><th scope="col">蜂巢本次复测</th><th scope="col">羲和本次复测</th></tr></thead>
+<tbody>
+<tr><th scope="row">两窗口分类型统计</th><td>完成，合计日均下降43.0%</td><td>完成，两侧统计数值一致</td></tr>
+<tr><th scope="row">跟踪同一批设备，查清总量变化来自哪里</th><td>完成，追踪9台，其余设备增77.5%</td><td>完成，追踪4台，其余设备增26.6%</td></tr>
+<tr><th scope="row">追查报警持续时长</th><td>本轮未查询</td><td>完成，≥5分钟报警增77.9%</td></tr>
+<tr><th scope="row">补查时间趋势</th><td>补查月度趋势</td><td>补查逐日变化及11月突变</td></tr>
+<tr><th scope="row">核验RTU巡测数据是否完整</th><td>两次查询超时，证据仍有缺口</td><td>取到两窗口日上报台数</td></tr>
+<tr><th scope="row">用时</th><td><strong>4分33秒</strong></td><td><strong>7分07秒</strong></td></tr>
+</tbody>
+</table></div>
+<p class="chart-note">两边均按2026年5月3日至9日、11月19日至25日各7天比较。不同设备选法产生不同的剔除后增长率，需按各自分组解释。</p>
+<h3 class="subsection-title">直接取自执行记录的耗时</h3><div class="table-scroll audit-table"><table><thead><tr><th scope="col">系统与记录</th><th scope="col">耗时</th><th scope="col">结果</th></tr></thead><tbody><tr><th scope="row">蜂巢12月2日巡测查询，第20次工具调用</th><td>5.003秒</td><td>调用超时，上游结果未知</td></tr><tr><th scope="row">蜂巢12月2日巡测查询，第21次工具调用</th><td>5.002秒</td><td>调用超时，上游结果未知</td></tr><tr><th scope="row">羲和12月2日巡测完整性查询</th><td>5.437秒</td><td>成功，14行；SQL执行部分5.425秒</td></tr><tr><th scope="row">羲和11月28日巡测完整性查询</th><td>5.104秒</td><td>成功，14行</td></tr></tbody></table></div></div></section><section class="section page-width" id="skill-audit"><h2>23份同名Skill的正文核对</h2><p>按换行格式规范化后逐份比较。15份一致，8份不同。差异同时包含方法更新与平台适配，处理时需核对业务含义。</p><div class="table-scroll audit-table"><table><thead><tr><th scope="col">Skill</th><th scope="col">结果</th><th scope="col">蜂巢行数</th><th scope="col">羲和行数</th><th scope="col">说明</th></tr></thead><tbody><tr><th scope="row">alarm-batch-pattern-diagnosis</th><td>一致</td><td>93</td><td>93</td><td>本次核对正文一致</td></tr><tr><th scope="row">alarm-delay-tuning</th><td>有差异</td><td>94</td><td>130</td><td>时长、状态、分钟级口径与现场经验有更新</td></tr><tr><th scope="row">conclusion-first-tabular-analysis</th><td>一致</td><td>118</td><td>118</td><td>本次核对正文一致</td></tr><tr><th scope="row">diagnose-energy-spike-by-duration-decomposition</th><td>一致</td><td>152</td><td>152</td><td>本次核对正文一致</td></tr><tr><th scope="row">direct-sql-schema-check-then-analyze</th><td>一致</td><td>135</td><td>135</td><td>本次核对正文一致</td></tr><tr><th scope="row">excel-slow-export-optimization</th><td>一致</td><td>85</td><td>85</td><td>本次核对正文一致</td></tr><tr><th scope="row">excel-xlsx</th><td>有差异</td><td>103</td><td>103</td><td>元数据或文件格式差异</td></tr><tr><th scope="row">fast-path-diagnosis-output</th><td>一致</td><td>39</td><td>39</td><td>本次核对正文一致</td></tr><tr><th scope="row">global-sql-safe-query-governance</th><td>一致</td><td>68</td><td>68</td><td>本次核对正文一致</td></tr><tr><th scope="row">night-operation-analysis-with-fallback-sources</th><td>有差异</td><td>68</td><td>68</td><td>06点与07点默认窗口不同，需确认业务约定</td></tr><tr><th scope="row">night-report-time-window</th><td>一致</td><td>47</td><td>47</td><td>本次核对正文一致</td></tr><tr><th scope="row">offline-single-lamp-batch-analysis</th><td>有差异</td><td>41</td><td>53</td><td>羲和增加连续离线与断档日处理</td></tr><tr><th scope="row">report-delivery-default-chat-then-word</th><td>一致</td><td>55</td><td>55</td><td>本次核对正文一致</td></tr><tr><th scope="row">road-count-chart-delivery</th><td>一致</td><td>125</td><td>125</td><td>本次核对正文一致</td></tr><tr><th scope="row">rtu-energy-anomaly-screening</th><td>一致</td><td>91</td><td>91</td><td>本次核对正文一致</td></tr><tr><th scope="row">rtu-lamp-energy-inversion-query</th><td>一致</td><td>105</td><td>105</td><td>本次核对正文一致</td></tr><tr><th scope="row">rtu-operation-report</th><td>一致</td><td>72</td><td>72</td><td>本次核对正文一致</td></tr><tr><th scope="row">single-lamp-alarm-analysis</th><td>有差异</td><td>173</td><td>168</td><td>正文主体一致，元数据头有差异</td></tr><tr><th scope="row">single-lamp-operation-report</th><td>一致</td><td>162</td><td>162</td><td>本次核对正文一致</td></tr><tr><th scope="row">single-light-power-deviation-analysis</th><td>一致</td><td>138</td><td>138</td><td>本次核对正文一致</td></tr><tr><th scope="row">sql-safe-query</th><td>有差异</td><td>133</td><td>171</td><td>缺少OpenViking前置流程</td></tr><tr><th scope="row">word-docx</th><td>有差异</td><td>104</td><td>104</td><td>元数据或文件格式差异</td></tr><tr><th scope="row">word-morning-report-generation</th><td>有差异</td><td>30</td><td>30</td><td>蜂巢本地制图与输出路径适配</td></tr></tbody></table></div><p class="chart-note">行数只用于定位版本。此次清点覆盖羲和33份业务Skill与蜂巢本轮26份可用Skill，平台内置通用工具技能另计。</p></section><section class="section task-section"><div class="page-width"><h2>会话复核入口</h2><div class="source-list">
+<article><div><h3>本次蜂巢复测</h3><p>12月2日09:22新建 · 4分33秒 · 读取案例、追踪9台、补查月度趋势</p></div><a href="https://guicheng.bluexiii.xyz:9911/conversations/8e141a41-3423-463b-af55-ed6a73089933" rel="noopener noreferrer" target="_blank">打开会话</a></article>
+<article><div><h3>本次羲和复测</h3><p>12月2日09:26新建 · 7分07秒 · 追踪4台、补查时长与逐日变化</p><code class="source-id">7accbfa7-187e-464a-a2b9-fcb5b8453aa3</code></div><button class="text-button" data-copy-id="7accbfa7-187e-464a-a2b9-fcb5b8453aa3" type="button">复制会话ID</button></article>
+<article><div><h3>刘梦恺直接提问的蜂巢样例</h3><p>12月1日 · 补查了周趋势、各窗口排行及一台典型设备 · 漏读对应案例，未限定到约定的业务范围</p></div><a href="https://guicheng.bluexiii.xyz:9911/conversations/99f1ba6c-66fc-4827-8639-999033b8dacf" rel="noopener noreferrer" target="_blank">打开会话</a></article>
+<article><div><h3>迁移后附加检索说明的蜂巢样例</h3><p>11月30日 · 能读到对应案例并按正确范围统计 · 原题前附有额外操作说明</p></div><a href="https://guicheng.bluexiii.xyz:9911/conversations/5f1452e8-df1d-4cc9-89ff-66bc2b954303" rel="noopener noreferrer" target="_blank">打开会话</a></article>
+<article><div><h3>原羲和10台控制箱样例</h3><p>11月28日12:23记录 · 固定5月Top10，拆出其余设备增加82.2%</p><code class="source-id">71fb6287-0de5-4478-9b06-3455a8aef5ee</code></div><button class="text-button" data-copy-id="71fb6287-0de5-4478-9b06-3455a8aef5ee" type="button">复制会话ID</button></article>
+</div>
+<p class="chart-note">蜂巢链接需要对应会话权限。羲和在AI对话历史中按日期、原题和会话ID核对。</p></div></section>
+<section class="section page-width"><h2>本次方法与限制</h2>
+<ul class="method-list">
+<li>两套系统各新增一条独立测试会话，原题一致，另附相同的桂城范围、排除第三方和只读要求，分析步骤由系统自行选择。</li>
+<li>羲和本轮使用跨会话长期记忆，蜂巢本轮加载4份工作规范、个人记忆为空。两边的历史经验输入没有对齐。</li>
+<li>羲和MEMORY.md在复测后有更新，现存文件已经含12月2日复核内容。已核验本轮加载标记与token量，尚缺测试前逐字原文。</li>
+<li>蜂巢本轮记录为DeepSeek V4.1 Flash、high；羲和记录为DeepSeek-V4-Flash，实际网关映射尚未独立验证。上下文容量也分别为131,072与262,144token。</li>
+<li>蜂巢12月1日历史调用和实际Skill正文已取得，尚未取得该轮实际发送给模型的完整系统提示词。本轮12月2日的系统提示已取得。</li>
+<li>羲和关于11月13日平台规则变更的推断缺少变更记录；其累计时长指标按每条24小时封顶，且重叠记录会重复计入。报告已保留这些限制。</li>
+<li>结论回读问题已用临时数据复现。</li>
+</ul>
+<details class="technical-details"><summary>查看两边本次使用的完整提问</summary><div class="details-content">
+<blockquote>以5月10日作为时间节点，取5月10日前一周的各类型报警的平均数量，对比11月26日之前一周的各类型报警的平均数量。并做分析，看看这几个月来报警数量多的情况有没有改观。</blockquote>
+<blockquote>本轮是桂城照明的只读对照复核。范围为桂城照明辖区，不含第三方厂商接入；如果无法确认范围，请明确说明。请直接在本会话回答，只查阅现有资料并使用只读查询。请勿生成文件、更新知识库或问数模板、写入记忆、修改任何配置或执行设备操作。</blockquote>
+</div></details>
+</section><section class="section page-width" id="examples"><h2>样例说明：系统差异怎样影响回答</h2><p>以下报警对比仅用于展示追查深度和结论依据的差别，不代表对两套系统整体能力的全面评分。</p><details class="technical-details sample-evidence"><summary>展开报警样例的数据、图表与运维解释</summary><section aria-labelledby="case-title" class="section example-section" id="case">
+<div class="section-heading">
+<p class="eyebrow">先看控制箱的例子</p>
+<h2 id="case-title">少数设备报警骤减，<br/>会遮住其余设备的上升。</h2>
+<p>只看RTU控制箱总量，5月一周22,045条，11月一周12,025条，下降45.5%。<br/>把5月的高频报警设备固定下来，追踪<strong>同一批设备</strong>，才能看清下降来自哪里。</p>
+</div>
+<div class="case-panel">
+<div class="panel-top">
+<div aria-label="选择控制箱对比样例" class="segmented" role="group">
+<button aria-pressed="true" class="selected" data-cohort="fresh" type="button">本次蜂巢复测 · 9台</button>
+<button aria-pressed="false" data-cohort="historic" type="button">原羲和样例 · 10台</button>
+</div>
+<p class="chart-unit">同为两段7天的报警条数</p>
+</div>
+<div class="chart-legend"><span><i class="legend-key head-key"></i><span id="group-legend">固定追踪这9台</span></span><span><i class="legend-key rest-key"></i>其余控制箱</span></div>
+<div aria-label="固定9台控制箱在5月产生15428条报警，11月279条。其余控制箱从6617条增加到11746条。" class="cohort-chart" id="cohort-chart" role="img">
+<div class="chart-row">
+<div class="period"><strong>5月3日至9日</strong><span>22,045条</span></div>
+<div class="bar-space"><div class="stacked-bar"><div class="segment head-segment" id="pre-head" style="width:69.98%"><span id="pre-head-label">15,428</span></div><div class="segment rest-segment" id="pre-rest" style="width:30.02%"><span id="pre-rest-label">6,617</span></div></div></div>
+</div>
+<div class="chart-row">
+<div class="period"><strong>11月19日至25日</strong><span>12,025条</span></div>
+<div class="bar-space"><div class="stacked-bar"><div class="segment head-segment post-head" id="post-head" style="width:1.266%"></div><div class="segment rest-segment" id="post-rest" style="width:53.28%"><span>11,746</span></div></div></div>
+</div>
+</div>
+<div aria-atomic="true" aria-live="polite" class="case-results">
+<div><p id="head-result-label">同一批9台</p><strong><span id="head-result">15,428</span><span class="result-join">降至</span>279<span class="result-unit">条</span></strong><span>这批高频设备的报警大幅减少</span></div>
+<div class="rest-result"><p>其余控制箱</p><strong>增加<span id="rest-percent">77.5</span><span class="result-unit">%</span></strong><span id="rest-result">6,617条增至11,746条</span></div>
+</div>
+<p class="chart-note" id="cohort-note">本次蜂巢按5月一周报警至少300条选出9台，固定追踪它们在11月的变化。</p>
+<details class="plain-details"><summary>查看图表原始数值</summary><div class="table-scroll"><table><caption>RTU控制箱报警条数</caption><thead><tr><th scope="col">分组</th><th scope="col">5月窗口</th><th scope="col">11月窗口</th></tr></thead><tbody><tr><th id="table-group" scope="row">同一批9台</th><td id="table-pre-head">15,428</td><td>279</td></tr><tr><th scope="row">其余控制箱</th><td id="table-pre-rest">6,617</td><td>11,746</td></tr><tr><th scope="row">总量</th><td>22,045</td><td>12,025</td></tr></tbody></table></div></details>
+</div>
+<div class="meaning"><span>对运维的用处</span><p>既要核实高频设备发生了什么变化，也要盯住其余控制箱新增的报警。<strong>蜂巢本次已经能主动做这层追查。</strong>原羲和样例选的是10台，剔除后其余设备增长82.2%；两次选法不同，不能混用增幅。</p></div>
+</section><section aria-labelledby="depth-title" class="section example-section">
+<div class="example-inner">
+<div class="section-heading">
+<p class="eyebrow">羲和这次又往下查了一层</p>
+<h2 id="depth-title">条数下降了，<br/>持续较久的报警却增加了。</h2>
+<p>羲和追查了“每条报警持续多久”。RTU持续至少5分钟的报警，从5,412条增至9,627条。</p>
+</div>
+<div class="depth-grid">
+<div class="duration-panel">
+<div class="duration-head"><h3>持续至少5分钟的RTU报警</h3><span>同为两段7天</span></div>
+<div class="duration-row"><span>5月窗口</span><div><i style="width:56.22%"></i></div><strong>5,412<span>条</span></strong></div>
+<div class="duration-row"><span>11月窗口</span><div><i class="duration-post" style="width:100%"></i></div><strong>9,627<span>条</span></strong></div>
+<p class="duration-growth">增加<strong>77.9%</strong></p>
+<p class="chart-note">来自羲和本次只读查询结果，已复核分层条数和增幅。</p>
+</div>
+<div class="depth-explainer">
+<h3>这会改变运维的判断</h3>
+<p>运维还需要看报警是否持续、影响了多少设备、是否解除。持续较久的报警增加，提示剩下的问题值得继续处理。</p>
+<h3>下一步应核对的线索</h3>
+<p>11月12日至13日前后，短时报警明显减少。开发人员应核对平台的报警判定、延时和过滤规则变更记录，再判断下降有多少来自现场治理。</p>
+</div>
+</div>
+<div class="evidence-caution"><strong>这里仍需核实原因</strong><p>数据能证明报警形态变了。羲和把它直接写成“报警判定口径变更”，这一步缺少变更记录佐证。它使用的累计报警分钟数还对每条记录按24小时封顶，重叠报警会重复计入，解释这一指标时需要交代计算口径。</p></div>
+</div>
+</section></details></section></div></main>
+<footer class="page-width report-footer"><div><p>2026年12月2日更新 · 修改项待实施与验收</p><nav aria-label="继续阅读" class="footer-nav"><a href="#/overview">总览</a><a href="#/differences">系统差异</a><a href="#/actions">修改清单</a><a href="#/evidence">核查依据</a></nav></div><div class="footer-actions"><button class="button button-small" data-copy-link type="button">复制本页链接</button><button class="button button-small" id="print-report" type="button">打印本页</button></div></footer></div>
+<div aria-live="polite" class="toast" hidden="" id="toast" role="status"></div>
+<dialog id="copy-fallback"><form method="dialog"><h2>复制内容</h2><p>请选择下方文字并复制。</p><textarea aria-label="待复制的内容" readonly=""></textarea><button class="button" type="submit">关闭</button></form></dialog>
+<script>'use strict';
+
+const cohorts = {
+  fresh: {
+    count: 9,
+    before: 15428,
+    after: 279,
+    restBefore: 6617,
+    restAfter: 11746,
+    note: '本次蜂巢按5月一周报警至少300条选出9台，固定追踪它们在11月的变化。'
+  },
+  historic: {
+    count: 10,
+    before: 15598,
+    after: 279,
+    restBefore: 6447,
+    restAfter: 11746,
+    note: '原羲和11月28日样例按5月报警量取前10台，固定追踪它们在11月的变化。'
+  }
+};
+
+const numberFormat = new Intl.NumberFormat('zh-CN');
+const format = value => numberFormat.format(value);
+const setText = (id, value) => { document.getElementById(id).textContent = value; };
+
+function selectCohort(key) {
+  const data = cohorts[key];
+  if (!data) return;
+  const increase = ((data.restAfter / data.restBefore - 1) * 100).toFixed(1);
+  document.querySelectorAll('[data-cohort]').forEach(button => {
+    const selected = button.dataset.cohort === key;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+  setText('group-legend', '固定追踪这' + data.count + '台');
+  setText('pre-head-label', format(data.before));
+  setText('pre-rest-label', format(data.restBefore));
+  setText('head-result-label', '同一批' + data.count + '台');
+  setText('head-result', format(data.before));
+  setText('rest-percent', increase);
+  setText('rest-result', format(data.restBefore) + '条增至' + format(data.restAfter) + '条');
+  setText('cohort-note', data.note);
+  setText('table-group', '同一批' + data.count + '台');
+  setText('table-pre-head', format(data.before));
+  setText('table-pre-rest', format(data.restBefore));
+  document.getElementById('pre-head').style.width = (100 * data.before / 22045) + '%';
+  document.getElementById('pre-rest').style.width = (100 * data.restBefore / 22045) + '%';
+  document.getElementById('cohort-chart').setAttribute('aria-label',
+    '固定' + data.count + '台控制箱在5月产生' + data.before + '条报警，11月279条。其余控制箱从' +
+    data.restBefore + '条增加到11746条，增长' + increase + '%。');
+}
+
+document.querySelectorAll('[data-cohort]').forEach(button => {
+  button.addEventListener('click', () => selectCohort(button.dataset.cohort));
+});
+
+let toastTimeout;
+function notify(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => { toast.hidden = true; }, 3200);
+}
+
+async function copyText(text, message) {
+  try {
+    await navigator.clipboard.writeText(text);
+    notify(message);
+  } catch {
+    const dialog = document.getElementById('copy-fallback');
+    const textarea = dialog.querySelector('textarea');
+    textarea.value = text;
+    dialog.showModal();
+    textarea.focus();
+    textarea.select();
+  }
+}
+
+document.querySelectorAll('[data-copy-link]').forEach(button => {
+  button.addEventListener('click', () => {
+    const url = new URL(window.location.href);
+    url.hash = window.location.hash || '#/overview';
+    copyText(url.href, '报告链接已复制');
+  });
+});
+
+document.querySelectorAll('[data-copy-id]').forEach(button => {
+  button.addEventListener('click', () => copyText(button.dataset.copyId, '会话ID已复制'));
+});
+
+document.getElementById('copy-tasks')?.addEventListener('click', () => {
+  const lines = [
+    '桂城照明AI问答具体修改清单',
+    '郭利负责工作规范、Skill、MCP及所有管理员配置；赵明宝负责能力层、中心端、照明网关；郭磊负责蜂巢平台代码改动。',
+    ''
+  ];
+  document.querySelectorAll('.task').forEach(task => {
+    lines.push(task.querySelector('.priority').textContent + ' · 负责人：' + task.dataset.owner);
+    lines.push([...task.querySelectorAll('h3, .task-body > p, pre, .acceptance')].map(n => n.textContent.trim()).join('\n'));
+    lines.push('');
+  });
+  lines.push(document.getElementById('business-check').innerText.trim());
+  lines.push('');
+  const url = new URL(window.location.href);
+  url.hash = '/actions/tasks';
+  lines.push('完整报告 ' + url.href);
+  copyText(lines.join('\n'), '修改位置、规则正文和验收办法已复制');
+});
+
+document.querySelectorAll('[data-copy-block]').forEach(button => {
+  button.addEventListener('click', () => {
+    const block = document.getElementById(button.dataset.copyBlock);
+    if (block) copyText(block.textContent, '规则正文已复制');
+  });
+});
+
+let detailsBeforePrint = [];
+window.addEventListener('beforeprint', () => {
+  detailsBeforePrint = [...document.querySelectorAll('details')].map(detail => [detail, detail.open]);
+  detailsBeforePrint.forEach(([detail]) => { detail.open = true; });
+});
+window.addEventListener('afterprint', () => {
+  detailsBeforePrint.forEach(([detail, open]) => { detail.open = open; });
+});
+document.getElementById('print-report').addEventListener('click', () => window.print());
+
+if (document.getElementById('cohort-chart')) selectCohort('historic');
+
+const pageNames = {overview:'总览', differences:'系统差异', actions:'修改清单', evidence:'核查依据'};
+function showPage() {
+  const parts = location.hash.replace(/^#\/?/, '').split('/');
+  let key = Object.hasOwn(pageNames, parts[0]) ? parts[0] : 'overview';
+  // Old shared /actions and /actions.html URLs still open the matching view.
+  if (!location.hash) {
+    const legacy = location.pathname.split('/').filter(Boolean).pop()?.replace(/\.html$/, '');
+    if (Object.hasOwn(pageNames, legacy)) key = legacy;
+  }
+  const anchor = parts[1] || '';
+  if (!Object.hasOwn(pageNames, parts[0])) history.replaceState(null, '', '#/' + key);
+  document.querySelectorAll('[data-page]').forEach(view => { view.hidden = view.dataset.page !== key; });
+  document.querySelectorAll('header nav a').forEach(link => {
+    const active = link.hash === '#/' + key;
+    link.classList.toggle('current', active);
+    if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+  });
+  document.title = pageNames[key] + ' · 桂城照明AI问答复核';
+  const view = document.getElementById('view-' + key);
+  const target = anchor ? document.getElementById(anchor) : null;
+  if (target) { let parent = target.parentElement; while (parent) { if (parent.tagName === 'DETAILS') parent.open = true; parent = parent.parentElement; } if (target.id === 'examples') target.querySelector('details').open = true; }
+  if (target?.matches('.task')) { filterTasks('all'); target.querySelector('details').open = true; syncExpandLabel(); }
+  requestAnimationFrame(() => {
+    view.querySelector('h1').focus({preventScroll: true});
+    if (target && view.contains(target)) target.scrollIntoView({behavior:'instant', block:'start'});
+    else window.scrollTo({top:0, behavior:'instant'});
+  });
+}
+window.addEventListener('hashchange', showPage);
+showPage();
+
+function filterTasks(owner) {
+ document.querySelectorAll('.task').forEach(task => {task.hidden = owner !== 'all' && task.dataset.owner !== owner;});
+ document.querySelectorAll('[data-owner-filter]').forEach(button => {
+  const active = button.dataset.ownerFilter === owner; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active));
+ });
+ document.getElementById('filter-status').textContent = owner === 'all' ? '显示全部7项修改' : '显示' + owner + '负责的修改项';
+ syncExpandLabel();
+}
+function syncExpandLabel() {
+ const visible = [...document.querySelectorAll('.task:not([hidden]) .task-detail')];
+ document.getElementById('toggle-tasks').textContent = visible.length && visible.every(d => d.open) ? '收起全部' : '展开全部';
+}
+document.querySelectorAll('[data-owner-filter]').forEach(button => button.addEventListener('click', () => filterTasks(button.dataset.ownerFilter)));
+document.getElementById('toggle-tasks').addEventListener('click', () => {
+ const visible = [...document.querySelectorAll('.task:not([hidden]) .task-detail')];const open = !visible.every(d => d.open); visible.forEach(d => {d.open = open;});syncExpandLabel();
+});
+document.querySelectorAll('.task-detail').forEach(d => d.addEventListener('toggle', syncExpandLabel));
+</script></body></html>
