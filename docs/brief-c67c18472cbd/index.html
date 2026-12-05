@@ -34,7 +34,7 @@
   --shadow: 0 1px 3px rgba(15,23,42,.06), 0 6px 20px rgba(15,23,42,.04);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
   color: var(--ink);
@@ -43,6 +43,7 @@ body {
   font-size: 15px;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 button, input, select { font: inherit; }
 a { color: var(--brand); text-decoration: none; }
@@ -54,6 +55,8 @@ code {
   color: #1e3a5f;
   padding: 2px 6px;
   border-radius: 4px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 pre {
   margin: 14px 0;
@@ -62,6 +65,8 @@ pre {
   color: var(--code-ink);
   border-radius: 8px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 13px;
   line-height: 1.6;
@@ -72,6 +77,9 @@ pre code {
   color: inherit;
   padding: 0;
   font-size: inherit;
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: pre;
 }
 
 /* Header & SPA Navigation */
@@ -240,16 +248,7 @@ pre code {
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 22px; }
-@media (max-width: 1024px) {
-  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 720px) {
-  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-  .header-inner { padding: 10px 14px; flex-wrap: wrap; }
-  .main-wrap { padding: 18px 14px 56px; }
-  .hero { padding: 24px 20px; }
-}
+.grid-4 > *, .grid-3 > *, .grid-2 > *, .sim-grid > *, .tl-item > * { min-width: 0; max-width: 100%; }
 
 .card {
   background: var(--surface);
@@ -258,6 +257,8 @@ pre code {
   padding: 20px 22px;
   box-shadow: var(--shadow);
   margin-bottom: 18px;
+  min-width: 0;
+  max-width: 100%;
 }
 .card.tight { margin-bottom: 0; }
 .card h3 {
@@ -265,6 +266,7 @@ pre code {
   font-size: 16.5px;
   color: var(--ink-strong);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -342,7 +344,14 @@ pre code {
 .badge.gray { background: #eef1f5; color: #475569; }
 
 /* Tables */
-.table-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 8px; }
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
 table {
   width: 100%;
   border-collapse: collapse;
@@ -546,9 +555,88 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
 .tl-item ul { margin: 6px 0 0; padding-left: 18px; }
 .tl-item li { margin-bottom: 4px; font-size: 14px; }
 
-/* SVG wrapper */
-.svg-box { width: 100%; overflow-x: auto; padding: 6px 0; }
+/* SVG wrapper & Mobile-only / Desktop-only helpers */
+.svg-box { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 6px 0; }
 .svg-box svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.desktop-only { display: block; }
+.mobile-only { display: none; }
+.scroll-hint { display: none; font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 4px; }
+
+/* Mobile native architecture & pareto cards */
+.m-flow { display: grid; gap: 10px; }
+.m-flow-group { border-radius: 10px; padding: 12px; border: 1px solid var(--line); }
+.m-flow-group.before { background: #fff5f5; border-color: #f3c6c6; }
+.m-flow-group.after { background: #f0faf8; border-color: #9ad5ca; }
+.m-flow-title { font-size: 13.5px; font-weight: 700; margin-bottom: 10px; }
+.m-step { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+.m-step strong { display: block; font-size: 13.5px; margin-bottom: 3px; color: var(--ink-strong); }
+.m-arrow { text-align: center; font-size: 13px; color: var(--muted); line-height: 1.2; padding: 2px 0; font-weight: 700; }
+.m-pareto { display: grid; gap: 10px; }
+.m-pareto-item { background: #fafbfd; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.m-pareto-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; margin-bottom: 6px; }
+.m-pareto-bar { height: 9px; background: #e8eef5; border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
+.m-pareto-bar > span { display: block; height: 100%; border-radius: 99px; }
+.m-pareto-meta { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  body { font-size: 14px; line-height: 1.7; }
+  .desktop-only { display: none !important; }
+  .mobile-only { display: block !important; }
+  .scroll-hint { display: block; }
+  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+  .header-inner { padding: 8px 12px; min-height: auto; flex-direction: column; align-items: stretch; gap: 8px; }
+  .brand { font-size: 14px; white-space: normal; gap: 10px; }
+  .brand-sub { font-size: 11px; }
+  .nav-tabs { width: 100%; -webkit-overflow-scrolling: touch; gap: 5px; padding-bottom: 2px; }
+  .nav-tab { padding: 6px 10px; font-size: 12.5px; flex-shrink: 0; }
+  .main-wrap { padding: 14px 12px 44px; }
+  .hero { padding: 20px 16px; border-radius: 12px; margin-bottom: 14px; }
+  .hero-eyebrow { font-size: 11.5px; padding: 4px 10px; }
+  .hero h1 { font-size: 20px; line-height: 1.35; }
+  .hero p { font-size: 13.5px; }
+  .hero-meta { gap: 8px 14px; margin-top: 14px; padding-top: 12px; font-size: 12px; }
+  .page-head { padding: 14px 15px; margin-bottom: 14px; }
+  .page-head h2 { font-size: 18px; }
+  .page-head p { font-size: 13px; }
+  .card { padding: 14px 14px; margin-bottom: 14px; }
+  .card h3 { font-size: 15px; }
+  .card h4 { font-size: 14px; }
+  .kpi { padding: 14px 15px; }
+  .kpi-val { font-size: 24px; }
+  .callout { padding: 12px 14px; font-size: 13px; }
+  .badge { font-size: 11.5px; white-space: normal; text-align: left; line-height: 1.35; }
+  .table-wrap table { min-width: 520px; font-size: 12.5px; }
+  #alarmDetailTable { min-width: 780px; }
+  th, td { padding: 8px 9px; }
+  .svg-box svg.chart-scroll { min-width: 480px; max-width: none; width: 480px; }
+  details.rule-card > summary { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 14px; font-size: 14px; }
+  .rule-body { padding: 12px 14px; }
+  .rule-meta { gap: 6px; }
+  .code-head { flex-wrap: wrap; gap: 6px; padding: 7px 12px; font-size: 11.5px; }
+  .code-head span { word-break: break-all; }
+  pre { padding: 12px; font-size: 11.5px; }
+  .filter-bar { gap: 6px; }
+  .filter-btn { padding: 5px 11px; font-size: 12.5px; }
+  .search-input { width: 100%; min-width: 0; margin-left: 0; }
+  .sim-result-box { padding: 14px; }
+  .sim-metric { padding: 10px 12px; }
+  .sim-metric .val { font-size: 20px; }
+  .tl-item { padding: 12px 14px; gap: 10px; }
+  .tl-week { padding: 6px 10px; font-size: 13px; text-align: left; }
+  .tl-week br { display: none; }
+  .tl-week::after { content: ""; }
+  .page-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; padding-top: 14px; }
+  .pager-indicator { grid-column: 1 / -1; order: -1; text-align: center; font-size: 12.5px; }
+  .pager-btn { justify-content: center; padding: 9px 10px; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 480px) {
+  .sim-compare { grid-template-columns: 1fr; }
+}
 
 /* Print support */
 @media print {
@@ -586,14 +674,14 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
 <!-- ===================== PAGE 1: OVERVIEW ===================== -->
 <section class="spa-page active" id="page-overview">
   <div class="hero">
-    <div class="hero-eyebrow">专项诊断与架构改造指导书 · 落实郑其荣领导「规则下沉、分层提速」指示</div>
+    <div class="hero-eyebrow">专项诊断与架构改造指导书 · 落实郑其荣经理「规则下沉、分层提速」指示</div>
     <h1>把确定性规则留在中心端毫秒批处理，把蜂巢 AI 留给真正的疑难告警</h1>
-    <p>基于贺州照明环境 2026-11-18 至 2026-12-05 实测运行数据（已剔除 12 月 4 日 OpenCodeGo 额度耗尽引发的 429 异常失败），并结合中心端（<code>smartlight-agent-center-java</code>）、能力层（<code>capability-java</code>）与蜂巢（<code>hive-os</code>）三端源码，定位出导致夜间告警分析极慢的五大结构性根因，为<strong>照明宝（中心端开发）</strong>及蜂巢/能力层团队给出可直接落地的代码级改造方案。</p>
+    <p>基于贺州照明环境 2026-11-18 至 2026-12-05 实测运行数据（已剔除 12 月 4 日 OpenCodeGo 额度耗尽引发的 429 异常失败），并结合中心端（<code>smartlight-agent-center-java</code>）、能力层（<code>capability-java</code>）、照明网关（<code>smart-om-gateway</code>）与蜂巢（<code>hive-os</code>）源码，定位出导致夜间告警分析极慢的五大结构性根因，为<strong>照明宝（统筹中心端、能力层、照明网关及业务 Skill/MCP）</strong>与<strong>郭磊（蜂巢平台）</strong>提供可直接落地的代码级改造方案。</p>
     <div class="hero-meta">
       <span>实测样本：2,021 次正常已完成 Open API 调用（含 444 次单条告警分析）</span>
       <span>中心端基线：<code>origin/master @ 26761c0</code>（2026-12-04）</span>
       <span>蜂巢基线：贺州 <code>8a627dfed</code>（库结构 0108）</span>
-      <span>目标读者：项目领导 / 照明宝（中心端） / 能力层 / 蜂巢与技能团队</span>
+      <span>协作对象：郑其荣经理 / 照明宝（中心端·能力层·网关·业务Skill/MCP） / 郭磊（蜂巢）</span>
     </div>
   </div>
 
@@ -621,12 +709,12 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
   </div>
 
   <div class="callout teal">
-    <strong>核心结论一句话：</strong>贺州夜间告警分析慢，<strong>不是数据库慢（单条 SQL 仅 50~150 毫秒）</strong>，也不是蜂巢转发慢，而是<strong>「用 29 轮大模型串行推理，去跑本来 10 行 Java 代码就能算完的固定阈值判断」</strong>，叠加<strong>「定时看板任务与告警分析争抢同一个 4 并发账号」</strong>以及<strong>「同设备重复告警反复分析（重复率 77%）」</strong>三重放大导致的。郑其荣领导提出的「共性逻辑下沉中心端程序化批量处理、剩余疑难告警再调蜂巢 Skill」完全切中要害。
+    <strong>核心结论一句话：</strong>贺州夜间告警分析慢，<strong>不是数据库慢（单条 SQL 仅 50~150 毫秒）</strong>，也不是蜂巢转发慢，而是<strong>「用 29 轮大模型串行推理，去跑本来 10 行 Java 代码就能算完的固定阈值判断」</strong>，叠加<strong>「定时看板任务与告警分析争抢同一个 4 并发账号」</strong>以及<strong>「同设备重复告警反复分析（重复率 77%）」</strong>三重放大导致的。郑其荣经理提出的「共性逻辑下沉中心端程序化批量处理、剩余疑难告警再调蜂巢 Skill」完全切中要害。
   </div>
 
   <div class="card">
     <h3>架构对比：改造前「全量进 AI 排队」 vs 改造后「三层漏斗分流」</h3>
-    <div class="svg-box">
+    <div class="svg-box desktop-only">
       <svg viewBox="0 0 1120 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="改造前后架构对比图">
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -705,54 +793,66 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
         <text x="862" y="356" text-anchor="middle" font-size="11.5" fill="#1e4b7a" font-weight="700">1~3 轮 LLM 完成 · 单条降至 25~40 秒 · 定时看板完全拆离</text>
       </svg>
     </div>
+    <!-- Mobile native architecture comparison -->
+    <div class="mobile-only m-flow">
+      <div class="m-flow-group before">
+        <div class="m-flow-title" style="color:#991b1b">改造前（现状）：全量挤在 4 并发漏斗排队</div>
+        <div class="m-step"><strong>1. 夜间告警涌入</strong>5 分钟最高 880 条 · 同设备重复率 77%</div>
+        <div class="m-arrow">↓</div>
+        <div class="m-step"><strong>2. 中心端仅 2 条批处理（仍绕道蜂巢）</strong>每次 31~37s · 遇异常 fail-open 击穿后端</div>
+        <div class="m-arrow">↓</div>
+        <div class="m-step" style="background:#fee2e2;border-color:#dc2626"><strong style="color:#991b1b">3. 蜂巢 lighting 账号（4 并发上限）</strong>+ 3 个定时看板任务抢占 64.7% 算力 · 00:00 饱和度 100.6%</div>
+        <div class="m-arrow">↓</div>
+        <div class="m-step"><strong>4. 单条 AI 串行摸表 + 跑确定性 IF-ELSE</strong>均 28.9 轮 LLM / 38.8 次工具 · <span style="color:#b91c1c;font-weight:700">平均 407.9 秒/条（单灯 730~772s）</span></div>
+      </div>
+      <div class="m-flow-group after">
+        <div class="m-flow-title" style="color:#115e59">改造后（目标）：中心端截流 85.8% + 蜂巢精析 14.2%</div>
+        <div class="m-step"><strong>L1 同步入库防洪（中心端现有增强）</strong>已解除直接 PROCESSED · RTU 故障衍生单灯白名单 · 10 分钟短报防抖</div>
+        <div class="m-arrow" style="color:#1d7a6e">↓</div>
+        <div class="m-step" style="background:#e6f4f1;border-color:#1d7a6e"><strong style="color:#0f5148">L2 中心端程序化批量规则引擎（新增核心）</strong>① 2 条批处理去 AI 化（直调能力层）<br/>② 回路断路/停电/异常灭灯/缺相/漏电 100% 程序直出<br/>③ 相过流/回路过欠流/单灯批量方案错配前置截流<br/>④ 同设备 24h 冷却复用（消除 77% 重复）<br/><span style="color:#0f5148;font-weight:700">→ 截流 ~85.8%，&lt;0.3 秒/条直接落库，前端零改动</span></div>
+        <div class="m-arrow" style="color:#1e4b7a">↓ 仅 ~14.2% 疑难告警进入 AI</div>
+        <div class="m-step" style="background:#eef4fb;border-color:#1e4b7a"><strong style="color:#1e4b7a">L3 蜂巢独立告警账号精析（8~12 并发）</strong>中心端预注入数据快照 + 精简 Skill(&lt;8KB) + 固化表结构<br/><span style="color:#1e4b7a;font-weight:700">→ 1~3 轮 LLM 完成，单条降至 25~40 秒 · 看板完全拆离</span></div>
+      </div>
+    </div>
   </div>
 
   <div class="card">
-    <h3>三方职责分工速览（明确谁改什么、收益多大）</h3>
+    <h3>双方职责分工速览（中心端/能力层/网关/业务Skill与MCP 统一由照明宝统筹，蜂巢由郭磊配合）</h3>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th style="width:15%">责任方</th>
-            <th style="width:33%">核心改造事项</th>
-            <th style="width:27%">涉及模块 / 代码位置</th>
-            <th style="width:25%">直接量化收益</th>
+            <th style="width:18%">责任人</th>
+            <th style="width:35%">核心改造事项</th>
+            <th style="width:24%">涉及模块 / 仓库</th>
+            <th style="width:23%">直接量化收益</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>照明宝</strong><br/><span class="badge brand">中心端（主战场）</span></td>
+            <td><strong>照明宝</strong><br/><span class="badge brand">中心端 · 能力层 · 网关</span><br/><span class="badge teal" style="margin-top:4px">业务 Skill / MCP</span></td>
             <td>
-              1. <code>AlarmBatchRuleDispatcher</code> 2 条批处理规则去 AI 化<br/>
-              2. 新增 <code>DeterministicAlarmEvaluator</code> 规则研判层（回路断路/停电/异常灭灯全规则化 + 相过流/单灯前置截流）<br/>
-              3. 同设备重复告警窗口复用 + 剩余疑难告警上下文预注入<br/>
-              4. 调大 HikariCP（5→20）、关闭告警标题生成、看板定时任务拆离/降频
+              <strong>【中心端】</strong>1. <code>AlarmBatchRuleDispatcher</code> 2 条批处理规则去 AI 化；2. 新增 <code>DeterministicAlarmEvaluator</code> 规则研判层（回路断路/停电/异常灭灯全规则化 + 相过流/单灯前置截流）；3. 同设备窗口复用 + 疑难告警上下文预注入；4. HikariCP 扩至 20、关闭告警标题生成、看板任务拆离/降频。<br/>
+              <strong>【能力层 &amp; 网关】</strong>5. 发布 5 个支持 <code>rtu_ids[]</code> 批量入参的轻量 SQL 能力；核查 <code>sl.r_his_coplog</code> 索引消除 5 秒超时。<br/>
+              <strong>【业务 Skill &amp; MCP】</strong>6. 巨型 Skill 瘦身（69KB → &lt;8KB）并固化 <code>sl.*</code> 表结构速查卡；配合 MCP 慢查询治理。
             </td>
-            <td><code>smartlight-agent-center-java</code><br/><code>businessprocess/alarmdisposal/</code><br/><code>AlarmAnalysisPipeline.java</code><br/><code>AlarmBatchRuleDispatcher.java</code></td>
-            <td><strong>削减 85.8% 单条 AI 调用量</strong>；消除 77% 重复分析；释放 64.7% 被看板挤占的槽位；单条规则处理 408s → &lt;0.3s</td>
+            <td><code>smartlight-agent-center-java</code><br/><code>capability-java</code><br/><code>smart-om-gateway</code><br/>业务照明 <code>SKILL.md</code> 与 SQL MCP</td>
+            <td><strong>削减 85.8% 单条 AI 调用量</strong>；消除 77% 重复分析；单批 100 条 1 次取数 &lt;500ms；残留疑难单条 408s → 25~40s（全链路闭环在照明宝一人内统筹，沟通成本最低）</td>
           </tr>
           <tr>
-            <td><strong>能力层团队</strong><br/><span class="badge teal">协同支撑</span></td>
+            <td><strong>郭磊</strong><br/><span class="badge purple">蜂巢平台（HiveOS）</span></td>
             <td>
-              1. 发布 4~5 个支持批量 <code>rtu_ids[]</code> 入参的轻量聚合 SQL 能力（一次取回整批告警所需的支路模式、额定值、7天电流摘要、单灯方案时点）<br/>
-              2. 核查 <code>sl.r_his_coplog</code> 等大表索引，消除 5 秒超时
+              1. 配合在蜂巢拆分「单条告警专用账号」与「定时看板账号（如 <code>lighting-report</code>）」，物理隔离并发槽位；<br/>
+              2. 将告警专用账号的 <code>max_running_runs_override</code> 按上游模型 RPM 限额从 4 放宽至 <strong>8~12</strong>；<br/>
+              3. 配合验证低 TTFT 模型路由与开放接口观测指标（耗时/轮次/Token 回落验收）。
             </td>
-            <td><code>capability-java</code><br/>SQL 能力定义配置（零 Java 发版或极小改动）</td>
-            <td>避免中心端 N+1 查询；单批 100 条告警 1 次取数 &lt;500ms 完成；消除蜂巢侧 5004ms SQL 超时重试</td>
-          </tr>
-          <tr>
-            <td><strong>蜂巢与技能团队</strong><br/><span class="badge purple">协同提速</span></td>
-            <td>
-              1. 拆分告警专用账号与看板账号，告警账号放开 <code>max_running_runs_override</code> 至 8~12<br/>
-              2. 巨型 Skill 瘦身（69KB → &lt;8KB）并固化 <code>sl.*</code> 表结构速查卡<br/>
-              3. 常规复核类疑难告警路由至低 TTFT 模型（1.88s vs 4.78s）
-            </td>
-            <td><code>hive-os</code> 管理台配置<br/><code>lighting</code> 工作区 <code>SKILL.md</code></td>
-            <td>残留 14.2% 疑难告警单条耗时 <strong>408s → 25~40s</strong>（提速 10~15×）；并发吞吐翻 2~3 倍</td>
+            <td><code>hive-os</code> 管理台配置<br/>开放 API 与模型路由治理</td>
+            <td><strong>立即释放 64.7% 被定时看板挤占的算力槽位</strong>；并发吞吐翻 2~3 倍；端到端性能与费用透明可观测</td>
           </tr>
         </tbody>
       </table>
     </div>
+    <div class="scroll-hint">← 左右滑动查看完整表格 →</div>
   </div>
 </section>
 
@@ -815,7 +915,7 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
       <div>
         <h4>实测 12-03 晚高峰（18:00–00:59）逐小时槽位挤占（上限 240 分/时）</h4>
         <div class="svg-box">
-          <svg viewBox="0 0 540 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="12月3日晚高峰逐小时槽位挤占图">
+          <svg class="chart-scroll" viewBox="0 0 540 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="12月3日晚高峰逐小时槽位挤占图">
             <!-- Axes & 240 min capacity line -->
             <line x1="48" y1="26" x2="520" y2="26" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4"/>
             <text x="518" y="20" text-anchor="end" font-size="11" fill="#dc2626" font-weight="700">4 并发理论极限：240 分钟/小时</text>
@@ -867,6 +967,7 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
             <text x="281" y="241" font-size="11" fill="#475569">定时看板任务挤占（每小时 4~5 次）</text>
           </svg>
         </div>
+        <div class="scroll-hint">← 左右滑动查看完整柱状图 →</div>
       </div>
     </div>
   </div>
@@ -875,47 +976,85 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
   <div class="card">
     <h3>根因二：确定性决策树硬塞大模型串行推理，88.7% 时间纯等 LLM 往返 <span class="badge red">P0 核心痛点</span></h3>
     <p>444 条单条告警总耗时 <strong>3,018.7 分钟（50.3 小时）</strong>，其中 <strong>2,678.2 分钟（88.7%）</strong>纯耗在等待大模型生成，平均每条告警经历 <strong>28.9 轮模型调用</strong>、<strong>38.8 次工具调用</strong>。按类型看呈典型的二八集中：前两类（回路断路 + 相过电流）占总量的 <strong>71.8%</strong>、总耗时的 <strong>69.1%</strong>；更危险的是 12 月 3~4 日新放开的<strong>单灯异常亮/灭灯</strong>，单条高达 <strong>730~772 秒（12~13 分钟）</strong>，一旦叠加单灯 5 分钟 863 条的洪峰，现有架构必然彻底积压！</p>
-    <div class="svg-box">
+    <div class="svg-box desktop-only">
       <svg viewBox="0 0 1080 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="10类单条告警耗时帕累托分布图">
         <text x="10" y="20" font-size="13" font-weight="700" fill="#1f2937">各告警类型总耗时（分钟）与单条均耗对比（2026-11-18 ~ 12-05，共 444 条已完成单条告警）</text>
-        <!-- Rows: label(0-150), bar(160-760, max 1435m => 0.41px/min), text(770-1070) -->
-        <!-- 1. 回路断路 1435m, 203条, 424s -->
         <text x="150" y="54" text-anchor="end" font-size="12.5" font-weight="600" fill="#1f2937">RTU 回路断路</text>
         <rect x="160" y="40" width="588" height="20" rx="4" fill="#1e4b7a"/>
-        <text x="758" y="54" font-size="12" fill="#1f2937"><strong>1,435.0 分</strong>（47.5%） · 203 条 · 均 424s · 44 工具</text>
-        <!-- 2. 相过电流 652.3m -->
+        <text x="758" y="54" font-size="12" fill="#1f2937"><tspan font-weight="700">1,435.0 分</tspan>（47.5%） · 203 条 · 均 424s · 44 工具</text>
         <text x="150" y="86" text-anchor="end" font-size="12.5" font-weight="600" fill="#1f2937">RTU 相过电流</text>
         <rect x="160" y="72" width="267" height="20" rx="4" fill="#2b6cb0"/>
-        <text x="437" y="86" font-size="12" fill="#1f2937"><strong>652.3 分</strong>（21.6%） · 116 条 · 均 337s · 32 工具</text>
-        <!-- 3. 灯源异常亮灯 280.0m -->
+        <text x="437" y="86" font-size="12" fill="#1f2937"><tspan font-weight="700">652.3 分</tspan>（21.6%） · 116 条 · 均 337s · 32 工具</text>
         <text x="150" y="118" text-anchor="end" font-size="12.5" font-weight="600" fill="#b91c1c">单灯 异常亮灯 ⚠</text>
         <rect x="160" y="104" width="115" height="20" rx="4" fill="#dc2626"/>
-        <text x="285" y="118" font-size="12" fill="#b91c1c"><strong>280.0 分</strong>（9.3%） · 仅 23 条但均耗 <strong>730s (12.2分!)</strong> · 57 工具</text>
-        <!-- 4. 回路欠电流 165.9m -->
+        <text x="285" y="118" font-size="12" fill="#b91c1c"><tspan font-weight="700">280.0 分</tspan>（9.3%） · 仅 23 条但均耗 <tspan font-weight="700">730s (12.2分!)</tspan> · 57 工具</text>
         <text x="150" y="150" text-anchor="end" font-size="12.5" font-weight="600" fill="#1f2937">RTU 回路欠电流</text>
         <rect x="160" y="136" width="68" height="20" rx="4" fill="#d97706"/>
-        <text x="238" y="150" font-size="12" fill="#1f2937"><strong>165.9 分</strong>（5.5%） · 14 条 · 均耗 <strong>711s (11.9分)</strong> · 34 工具</text>
-        <!-- 5. 电源停电 147.8m -->
+        <text x="238" y="150" font-size="12" fill="#1f2937"><tspan font-weight="700">165.9 分</tspan>（5.5%） · 14 条 · 均耗 <tspan font-weight="700">711s (11.9分)</tspan> · 34 工具</text>
         <text x="150" y="182" text-anchor="end" font-size="12.5" font-weight="600" fill="#1f2937">RTU 电源停电</text>
         <rect x="160" y="168" width="61" height="20" rx="4" fill="#1d7a6e"/>
-        <text x="231" y="182" font-size="12" fill="#1f2937"><strong>147.8 分</strong>（4.9%） · 36 条 · 均 246s · 28 工具（实际仅 1 个 IF）</text>
-        <!-- 6. 异常灭灯 133.6m -->
+        <text x="231" y="182" font-size="12" fill="#1f2937"><tspan font-weight="700">147.8 分</tspan>（4.9%） · 36 条 · 均 246s · 28 工具（实际仅 1 个 IF）</text>
         <text x="150" y="214" text-anchor="end" font-size="12.5" font-weight="600" fill="#1f2937">RTU 异常灭灯</text>
         <rect x="160" y="200" width="55" height="20" rx="4" fill="#1d7a6e"/>
-        <text x="225" y="214" font-size="12" fill="#1f2937"><strong>133.6 分</strong>（4.4%） · 27 条（仅 3 台 RTU!） · 均 297s · 31 工具</text>
-        <!-- 7. 灯源异常灭灯 102.9m -->
+        <text x="225" y="214" font-size="12" fill="#1f2937"><tspan font-weight="700">133.6 分</tspan>（4.4%） · 27 条（仅 3 台 RTU!） · 均 297s · 31 工具</text>
         <text x="150" y="246" text-anchor="end" font-size="12.5" font-weight="600" fill="#b91c1c">单灯 异常灭灯 ⚠</text>
         <rect x="160" y="232" width="42" height="20" rx="4" fill="#dc2626"/>
-        <text x="212" y="246" font-size="12" fill="#b91c1c"><strong>102.9 分</strong>（3.4%） · 仅 8 条但均耗 <strong>772s (12.9分!)</strong> · 52 工具</text>
-        <!-- 8. 回路过电流 84.8m -->
+        <text x="212" y="246" font-size="12" fill="#b91c1c"><tspan font-weight="700">102.9 分</tspan>（3.4%） · 仅 8 条但均耗 <tspan font-weight="700">772s (12.9分!)</tspan> · 52 工具</text>
         <text x="150" y="278" text-anchor="end" font-size="12.5" font-weight="600" fill="#1f2937">RTU 回路过电流</text>
         <rect x="160" y="264" width="35" height="20" rx="4" fill="#64748b"/>
-        <text x="205" y="278" font-size="12" fill="#1f2937"><strong>84.8 分</strong>（2.8%） · 14 条 · 均 363s · 33 工具</text>
-        <!-- 9. 不在线 + 缺相 16.4m -->
+        <text x="205" y="278" font-size="12" fill="#1f2937"><tspan font-weight="700">84.8 分</tspan>（2.8%） · 14 条 · 均 363s · 33 工具</text>
         <text x="150" y="310" text-anchor="end" font-size="12.5" font-weight="600" fill="#1f2937">不在线 / 电源缺相</text>
         <rect x="160" y="296" width="8" height="20" rx="4" fill="#94a3b8"/>
-        <text x="178" y="310" font-size="12" fill="#1f2937"><strong>16.4 分</strong>（0.5%） · 3 条 · 均 330s · 39 工具</text>
+        <text x="178" y="310" font-size="12" fill="#1f2937"><tspan font-weight="700">16.4 分</tspan>（0.5%） · 3 条 · 均 330s · 39 工具</text>
       </svg>
+    </div>
+    <!-- Mobile native pareto list -->
+    <div class="mobile-only m-pareto">
+      <div class="m-pareto-item">
+        <div class="m-pareto-top"><strong>RTU 回路断路</strong><span><strong>1,435.0 分</strong> (47.5%)</span></div>
+        <div class="m-pareto-bar"><span style="width:100%;background:#1e4b7a"></span></div>
+        <div class="m-pareto-meta">203 条 · 单条均耗 424s · 44 次工具（全 6 步可 100% 程序化）</div>
+      </div>
+      <div class="m-pareto-item">
+        <div class="m-pareto-top"><strong>RTU 相过电流</strong><span><strong>652.3 分</strong> (21.6%)</span></div>
+        <div class="m-pareto-bar"><span style="width:45.5%;background:#2b6cb0"></span></div>
+        <div class="m-pareto-meta">116 条 · 单条均耗 337s · 32 次工具（75% 可前置截流）</div>
+      </div>
+      <div class="m-pareto-item" style="border-color:#f3c6c6;background:#fff8f8">
+        <div class="m-pareto-top"><strong style="color:#b91c1c">单灯 异常亮灯 ⚠</strong><span style="color:#b91c1c"><strong>280.0 分</strong> (9.3%)</span></div>
+        <div class="m-pareto-bar"><span style="width:19.5%;background:#dc2626"></span></div>
+        <div class="m-pareto-meta" style="color:#991b1b">仅 23 条但单条高达 <strong>730s (12.2分!)</strong> · 57 次工具 · 放量风险极高</div>
+      </div>
+      <div class="m-pareto-item">
+        <div class="m-pareto-top"><strong>RTU 回路欠电流</strong><span><strong>165.9 分</strong> (5.5%)</span></div>
+        <div class="m-pareto-bar"><span style="width:11.6%;background:#d97706"></span></div>
+        <div class="m-pareto-meta">14 条 · 单条均耗 711s (11.9分) · 34 次工具</div>
+      </div>
+      <div class="m-pareto-item">
+        <div class="m-pareto-top"><strong>RTU 电源停电</strong><span><strong>147.8 分</strong> (4.9%)</span></div>
+        <div class="m-pareto-bar"><span style="width:10.3%;background:#1d7a6e"></span></div>
+        <div class="m-pareto-meta">36 条 · 均耗 246s · 28 次工具（实际仅 1 个 IF 判断）</div>
+      </div>
+      <div class="m-pareto-item">
+        <div class="m-pareto-top"><strong>RTU 异常灭灯</strong><span><strong>133.6 分</strong> (4.4%)</span></div>
+        <div class="m-pareto-bar"><span style="width:9.3%;background:#1d7a6e"></span></div>
+        <div class="m-pareto-meta">27 条（仅来自 3 台 RTU） · 均耗 297s · 31 次工具</div>
+      </div>
+      <div class="m-pareto-item" style="border-color:#f3c6c6;background:#fff8f8">
+        <div class="m-pareto-top"><strong style="color:#b91c1c">单灯 异常灭灯 ⚠</strong><span style="color:#b91c1c"><strong>102.9 分</strong> (3.4%)</span></div>
+        <div class="m-pareto-bar"><span style="width:7.2%;background:#dc2626"></span></div>
+        <div class="m-pareto-meta" style="color:#991b1b">仅 8 条但单条高达 <strong>772s (12.9分!)</strong> · 52 次工具</div>
+      </div>
+      <div class="m-pareto-item">
+        <div class="m-pareto-top"><strong>RTU 回路过电流</strong><span><strong>84.8 分</strong> (2.8%)</span></div>
+        <div class="m-pareto-bar"><span style="width:5.9%;background:#64748b"></span></div>
+        <div class="m-pareto-meta">14 条 · 均耗 363s · 33 次工具</div>
+      </div>
+      <div class="m-pareto-item">
+        <div class="m-pareto-top"><strong>单灯不在线 / 电源缺相</strong><span><strong>16.4 分</strong> (0.5%)</span></div>
+        <div class="m-pareto-bar"><span style="width:2%;background:#94a3b8"></span></div>
+        <div class="m-pareto-meta">3 条 · 均耗 330s · 39 次工具</div>
+      </div>
     </div>
   </div>
 
@@ -1189,8 +1328,8 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
 <!-- ===================== PAGE 4: CENTER DEV GUIDE ===================== -->
 <section class="spa-page" id="page-center-dev">
   <div class="page-head">
-    <h2>04 · 照明宝（中心端）代码改造实操手册</h2>
-    <p>完全基于 <code>smartlight-agent-center-java</code>（<code>origin/master @ 26761c0</code>）真实包结构、类职责与数据库表编写。改造遵循原架构契约：<strong>零前端改动、零报表口径漂移、定时分析与人工重新分析自动复用同一套流水线、支持影子模式灰度验证与一键回退</strong>。</p>
+    <h2>04 · 照明宝（中心端 · 能力层 · 照明网关）代码改造实操手册</h2>
+    <p>由于中心端（<code>smartlight-agent-center-java</code>）、能力层（<code>capability-java</code>）与照明网关（<code>smart-om-gateway</code>）均由<strong>照明宝</strong>统一负责，可实现「批量 SQL 能力发布 + 中心端规则引擎」单人闭环推进、零跨人等待。本手册基于中心端 <code>origin/master @ 26761c0</code> 编写，确保<strong>零前端改动、零报表口径漂移、定时分析与人工重新分析自动复用、支持影子模式灰度验收</strong>。</p>
   </div>
 
   <div class="card">
@@ -1417,8 +1556,8 @@ String user = "分析报警：来源=" + mapper.valueToTree(alarm.source())
   </div>
 
   <div class="card">
-    <h3>四、需与能力层（<code>capability-java</code>）协同新增的 5 个批量取数能力</h3>
-    <p>为避免中心端对每条报警循环查库导致 N+1 瓶颈，建议能力层按以下 5 个批量能力编码发布只读 SQL 能力（均支持数组批量入参，每次返回整批告警所需结构化字段，单次耗时 &lt;300ms）：</p>
+    <h3>四、能力层（<code>capability-java</code>）同步新增的 5 个批量取数能力（照明宝一并统筹）</h3>
+    <p>为避免中心端对每条报警循环查库导致 N+1 瓶颈，照明宝可在能力层按以下 5 个批量能力编码发布只读 SQL 能力（均支持数组批量入参，每次返回整批告警所需结构化字段，单次耗时 &lt;300ms；若涉及新增网关转发路由，可同步在 <code>smart-om-gateway</code> 放行）：</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -1482,13 +1621,13 @@ String user = "分析报警：来源=" + mapper.valueToTree(alarm.source())
 <!-- ===================== PAGE 5: HIVE-OS & SKILL OPT ===================== -->
 <section class="spa-page" id="page-hive-opt">
   <div class="page-head">
-    <h2>05 · 蜂巢平台与 Skill 侧协同提速方案</h2>
-    <p>当中心端截流 85.8% 的确定性告警后，剩余 ~14.2% 的疑难告警仍需要蜂巢现有 Skill 做智能归因。通过蜂巢账号隔离、并发调优、Skill 瘦身与表结构固化，可把这 14.2% 的单条耗时从 <strong>408 秒压至 25~40 秒（提速 10~15 倍）</strong>。</p>
+    <h2>05 · 蜂巢平台（郭磊）与业务 Skill/MCP（照明宝）协同提速</h2>
+    <p>当中心端截流 85.8% 的确定性告警后，剩余 ~14.2% 的疑难告警仍需要蜂巢与业务 Skill 做智能归因。通过<strong>郭磊</strong>配合完成蜂巢账号隔离与并发调优，叠加<strong>照明宝</strong>推进业务 Skill 瘦身、表结构固化与 MCP 慢查询治理，可把这 14.2% 的单条耗时从 <strong>408 秒压至 25~40 秒（提速 10~15 倍）</strong>。</p>
   </div>
 
   <div class="grid-2">
     <div class="card tight">
-      <h3>1. 蜂巢账号拆分与并发覆盖调优 <span class="badge brand">零代码改动</span></h3>
+      <h3>1. 蜂巢账号拆分与并发覆盖调优 <span class="badge purple">郭磊 · 零代码改动</span></h3>
       <p>核查 <code>hive-os</code> 源码（<code>postgres-conversation.ts:323-359</code>）与贺州实机表结构确认：</p>
       <ul style="font-size:14px;padding-left:18px">
         <li>全局默认 <code>agent_run_settings.max_running_runs_per_employee = 4</code>；</li>
@@ -1504,7 +1643,7 @@ String user = "分析报警：来源=" + mapper.valueToTree(alarm.source())
     </div>
 
     <div class="card tight">
-      <h3>2. 消灭每次 9 轮 <code>information_schema</code> 摸表 <span class="badge teal">立省 60~90 秒/条</span></h3>
+      <h3>2. 消灭每次 9 轮 <code>information_schema</code> 摸表 <span class="badge teal">照明宝 · 立省 60~90 秒/条</span></h3>
       <p>实测一条回路断路告警的 37 次工具调用中，有 <strong>9 次</strong>纯耗在反复查 <code>information_schema.tables/columns</code> 和 <code>pg_stat_user_tables</code>——只因每个告警都是全新会话且 Skill 里没写表结构！</p>
       <ul style="font-size:14px;padding-left:18px">
         <li><strong>做法一（中心端预注入，最优）：</strong>中心端在调用蜂巢时直接把预取的 JSON 快照放进 Prompt，并在 system 指令声明「已有数据直接分析，除非快照明确标缺口否则禁止查询数据库」；</li>
@@ -1515,7 +1654,7 @@ String user = "分析报警：来源=" + mapper.valueToTree(alarm.source())
 
   <div class="grid-2">
     <div class="card tight">
-      <h3>3. 巨型 Skill 瘦身与上下文减负 <span class="badge purple">输入 Token 降 80%+</span></h3>
+      <h3>3. 巨型业务 Skill 瘦身与上下文减负 <span class="badge teal">照明宝 · 输入 Token 降 80%+</span></h3>
       <p>贺州实机检查发现，<code>smartlight-rtu-phase-overcurrent-analysis/SKILL.md</code> 体积高达 <strong>69,467 字节（约 2.5 万 Token）</strong>，叠加多轮对话后平均每条相过电流输入 <strong>177 万 Token</strong>、单灯异常亮灯高达 <strong>399 万 Token</strong>！</p>
       <ul style="font-size:14px;padding-left:18px">
         <li>已被中心端程序化接管的分支（如双零额定、采集线圈修复、平稳一致等）应从 AI Skill 正文中剥离或归档到参考附录，<strong>主 <code>SKILL.md</code> 严格控制在 6~8KB 以内</strong>，只写疑难分支的归因要点与输出规范；</li>
@@ -1524,7 +1663,7 @@ String user = "分析报警：来源=" + mapper.valueToTree(alarm.source())
     </div>
 
     <div class="card tight">
-      <h3>4. 模型分层路由与数据库慢查询索引治理 <span class="badge amber">实测提速 2×</span></h3>
+      <h3>4. 模型分层路由与 MCP 慢查询索引治理 <span class="badge amber">照明宝 × 郭磊 · 提速 2×</span></h3>
       <p>贺州 <code>model_call_attempts</code> 实测单轮延迟对比：</p>
       <div class="table-wrap">
         <table>
@@ -1617,9 +1756,9 @@ String user = "分析报警：来源=" + mapper.valueToTree(alarm.source())
         <div>
           <strong>目标：0 风险释放 65%+ 算力，打通中心端原生规则架构</strong>
           <ul>
-            <li><strong>蜂巢+中心端：</strong>拆分定时看板与告警的蜂巢账号/Key，夜间 18:00–02:00 看板降频；中心端 HikariCP 扩至 20、关闭告警标题自动生成。</li>
+            <li><strong>郭磊（蜂巢）× 照明宝（中心端）：</strong>郭磊在蜂巢拆分定时看板与告警专用账号/Key；照明宝同步在中心端切换看板 Key 并下调夜间 18:00–02:00 看板刷新频率，将 HikariCP 扩至 20、关闭告警标题自动生成。</li>
             <li><strong>照明宝（中心端）：</strong>落地 <code>NativeBatchRuleExecutor</code>，将现有 2 条批处理规则（相过流零额定、回路断路亮化灯）彻底去 AI 化；在 <code>AlarmAnalysisPipeline</code> 搭建 <code>DeterministicAlarmEvaluator</code> 框架与 <code>OFF/SHADOW/ACTIVE</code> 开关。</li>
-            <li><strong>速赢上线：</strong>先上线逻辑最简单的 <code>RTU 电源停电</code> + <code>RTU 异常灭灯</code> 原生规则（共约 14% 单条量），跑通全链路与影子比对。</li>
+            <li><strong>照明宝（速赢上线）：</strong>先上线逻辑最简单的 <code>RTU 电源停电</code> + <code>RTU 异常灭灯</code> 原生规则（共约 14% 单条量），跑通全链路与影子比对。</li>
           </ul>
         </div>
       </div>
@@ -1628,9 +1767,9 @@ String user = "分析报警：来源=" + mapper.valueToTree(alarm.source())
         <div>
           <strong>目标：拿下第一大耗时户「RTU 回路断路」（再削 47.5% 单条 AI 算力）</strong>
           <ul>
-            <li><strong>能力层：</strong>发布 <code>lighting.rtu.circuit-break.batch-context</code> 批量取数能力并核查 <code>r_his_coplog</code> 索引。</li>
+            <li><strong>照明宝（能力层 + 数据库）：</strong>在能力层发布 <code>lighting.rtu.circuit-break.batch-context</code> 批量取数能力，并核查照明库 <code>r_his_coplog</code> 索引消除 MCP 5 秒超时。</li>
             <li><strong>照明宝（中心端）：</strong>落地 <code>RtuCircuitBreakEvaluator</code>（完整 6 步规则 + 多回路拆解 + 15分59秒容差），在贺州开启 <code>SHADOW</code> 模式比对 2 个完整夜间。</li>
-            <li><strong>验收切流：</strong>影子比对分支命中与标签一致率 <strong>≥98%</strong> 且零漏派单后，切为 <code>ACTIVE</code>！</li>
+            <li><strong>联合验收切流：</strong>影子比对分支命中与标签一致率 <strong>≥98%</strong> 且零漏派单后，切为 <code>ACTIVE</code>！</li>
           </ul>
         </div>
       </div>
@@ -1639,7 +1778,7 @@ String user = "分析报警：来源=" + mapper.valueToTree(alarm.source())
         <div>
           <strong>目标：相过电流截流 75% + 建立单灯批量防洪闸 + 消除 77% 重复分析</strong>
           <ul>
-            <li><strong>能力层：</strong>发布 <code>phase-overcurrent</code> 与 <code>lamp.abnormal-light</code> 批量取数能力。</li>
+            <li><strong>照明宝（能力层）：</strong>发布 <code>phase-overcurrent</code> 与 <code>lamp.abnormal-light</code> 批量取数能力。</li>
             <li><strong>照明宝（中心端）：</strong>① 上线 <code>RtuPhaseOvercurrentEvaluator</code> 确定性分支（含 Java 精确算 3 日分段建议均值）；② 上线「同设备同类型冷却窗口结论复用」；③ 上线单灯异常亮/灭灯按 RTU/道路聚合的方案错配批量结案逻辑。</li>
           </ul>
         </div>
@@ -1649,8 +1788,8 @@ String user = "分析报警：来源=" + mapper.valueToTree(alarm.source())
         <div>
           <strong>目标：剩余 ~14% 疑难告警单条耗时压至 25~40 秒，复制至桂城/佛山</strong>
           <ul>
-            <li><strong>照明宝（中心端）：</strong>对送往蜂巢的疑难告警启用 <code>AlarmContextSnapshot</code> 预注入 Prompt。</li>
-            <li><strong>蜂巢与技能团队：</strong>瘦身 <code>phase-overcurrent</code> 等巨型 Skill（69KB → &lt;8KB）、固化表结构速查卡、将告警账号并发覆盖调至 8 并核验模型路由。</li>
+            <li><strong>照明宝（中心端 + 业务 Skill/MCP）：</strong>对送往蜂巢的疑难告警启用 <code>AlarmContextSnapshot</code> 预注入 Prompt；将 <code>phase-overcurrent</code> 等巨型业务 Skill 从 69KB 瘦身至 &lt;8KB 并固化表结构速查卡。</li>
+            <li><strong>郭磊（蜂巢平台）：</strong>将贺州告警专用账号的并发覆盖调至 8~12，配合核验低 TTFT 模型路由与开放接口观测指标（耗时、轮次、Token 降幅）。</li>
             <li><strong>推广验证：</strong>贺州连续 3 晚峰值压测无积压后，按同样配置灰度推广至桂城、佛山照明环境。</li>
           </ul>
         </div>
@@ -1789,7 +1928,13 @@ String user = "分析报警：来源=" + mapper.valueToTree(alarm.source())
     if (idx < 0 || idx >= pages.length) return;
     currentIdx = idx;
     const pid = pages[idx].id;
-    tabs.forEach(t => t.classList.toggle('active', t.dataset.page === pid));
+    tabs.forEach(t => {
+      const active = t.dataset.page === pid;
+      t.classList.toggle('active', active);
+      if (active && t.scrollIntoView) {
+        t.scrollIntoView({ inline: 'center', behavior: 'smooth', block: 'nearest' });
+      }
+    });
     sections.forEach(s => s.classList.toggle('active', s.id === 'page-' + pid));
     prevBtn.disabled = idx === 0;
     nextBtn.disabled = idx === pages.length - 1;
