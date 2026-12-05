@@ -612,8 +612,10 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
   .badge { font-size: 11.5px; white-space: normal; text-align: left; line-height: 1.35; }
   .table-wrap table { min-width: 520px; font-size: 12.5px; }
   #alarmDetailTable { min-width: 780px; }
+  #nightlyTable { min-width: 760px; }
   th, td { padding: 8px 9px; }
   .svg-box svg.chart-scroll { min-width: 480px; max-width: none; width: 480px; }
+  #nightlyTrendSvg { min-width: 780px !important; width: 780px !important; }
   details.rule-card > summary { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 14px; font-size: 14px; }
   .rule-body { padding: 12px 14px; }
   .rule-meta { gap: 6px; }
@@ -689,12 +691,12 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
     <div class="kpi red">
       <div class="kpi-label">当前单条告警 AI 平均耗时</div>
       <div class="kpi-val">407.9 秒</div>
-      <div class="kpi-sub">约 <strong>6.8 分钟/条</strong>（单灯异常亮灭达 12~13 分钟）；均值 28.9 轮模型往返、38.8 次工具调用、257 万输入 Token。</div>
+      <div class="kpi-sub">约 <strong>6.8 分钟/条</strong>（单灯异常亮灭达 12~13 分钟）；夜间单条均 <strong>17.8 条/晚</strong>（12-03 峰值 <strong>47 条</strong>），均值 28.9 轮模型往返、38.8 次工具。</div>
     </div>
     <div class="kpi amber">
       <div class="kpi-label">定时看板任务挤占算力</div>
       <div class="kpi-val">64.7%</div>
-      <div class="kpi-sub">3 个定时看板任务每天跑 98 次，吃掉 <code>lighting</code> 账号近三分之二算力；00:00 高峰槽位饱和度达 <strong>100.6%</strong>。</div>
+      <div class="kpi-sub">3 个定时看板任务每晚固定跑 <strong>60.3 次</strong>（全天 ~98 次），叠加告警后每晚共 <strong>80.5 次</strong> API 调用；00:00 饱和度达 <strong>100.6%</strong>。</div>
     </div>
     <div class="kpi teal">
       <div class="kpi-label">中心端规则可前置截流</div>
@@ -864,7 +866,60 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
   </div>
 
   <div class="callout warn">
-    <strong>关于 429 异常的口径说明：</strong>实测数据显示，OpenCodeGo 额度耗尽导致 429 爆发发生在 <strong>2026-12-04</strong>（当日 <code>FAILED = 15,964</code> 次，均值 5.8s；而 11 月中下旬至 12 月 3 日均无批量 429）。本报告在统计「全局算力构成」时剔除了 12 月 4 日异常日；在统计「单条告警明细」时仅取 <code>run_status = 'COMPLETED'</code> 的 444 条正常成功记录，确保数据绝对干净。
+    <strong>关于 429 异常的口径说明：</strong>实测数据显示，OpenCodeGo 额度耗尽导致 429 爆发发生在 <strong>2026-12-04</strong>（当日 <code>FAILED = 15,964</code> 次，均值 5.8s；而 11 月中下旬至 12 月 3 日均无批量 429）。本报告在统计「全局算力构成」与「正常夜均值」时已剔除 12 月 4 日异常日；在统计「单条告警明细」时仅取 <code>run_status = 'COMPLETED'</code> 的 444 条正常成功记录，确保数据绝对干净。
+  </div>
+
+  <!-- 3 Call Categories Plain Explanation -->
+  <div class="card">
+    <h3>先看清：每晚 <code>lighting</code> 账号到底在跑哪 3 类 AI 调用？ <span class="badge brand">一图读懂</span></h3>
+    <p>中心端目前通过蜂巢开放接口、共用同一个 <code>lighting</code> 账号发起以下 3 类调用，<strong>每晚（18:00 至次日 07:00）合计平均 80.5 次、耗时 370.4 分钟（6.2 槽位小时）</strong>：</p>
+    <div class="grid-3" style="margin-bottom:0">
+      <div class="callout info" style="margin:0">
+        <strong>① 单条告警 AI 分析（正主）</strong><br/>
+        <span class="badge brand" style="margin:6px 0">正常夜均 17.8 条 · 峰值 47 条</span>
+        <p style="margin:4px 0 0;font-size:13px">中心端每 15 分钟把未命中白名单的新报警<strong>逐条</strong>送给蜂巢专项 Skill，查数据库并输出排查结论、依据、建议和标签，回写「报警处置详情页」。单条均耗 <strong>6.8 分钟</strong>，12-03 单晚 47 条就烧掉 <strong>9.7 小时</strong>算力。</p>
+      </div>
+      <div class="callout warn" style="margin:0">
+        <strong>② 定时看板 AI 分析（抢车道）</strong><br/>
+        <span class="badge amber" style="margin:6px 0">正常夜固定 60.3 次 · 占算力 64.7%</span>
+        <p style="margin:4px 0 0;font-size:13px">不是查某一条报警，而是 3 个大屏/工作台定时汇总任务（<strong>报警记录统计</strong>约每 30 分钟一次、<strong>单灯在线率</strong>约每小时一次、<strong>能耗波动</strong>每小时一次）。每晚雷打不动跑 60 多次、占掉 <strong>4 小时</strong>算力，直接把单条告警挤在 4 并发队列外排队。</p>
+      </div>
+      <div class="callout teal" style="margin:0">
+        <strong>③ 批处理规则 Skill（半成品前置）</strong><br/>
+        <span class="badge teal" style="margin:6px 0">11-25 上线后均 4.1 次/晚</span>
+        <p style="margin:4px 0 0;font-size:13px">原本用于提前把 2 类固定规则（相过流零额定、回路断路亮化灯）批量写入白名单。但目前仍绕道调蜂巢大模型写参数文件再跑 Node 脚本，每次仍要耗 30~37 秒，且遇异常会 <code>fail-open</code> 放行整批打爆后端单条 AI。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 17-Night Daily Trend & Full Table -->
+  <div class="card">
+    <h3>贺州 17 个运行夜逐日实测（18:00 至次日 07:00，每天一目了然） <span class="badge teal">均 80.5 次/晚</span></h3>
+    <p>统计口径按照明业务标准运行夜（当日 18:00 至次日 07:00）。其中 <strong>11-19 晚至 12-03 晚共 15 个完整正常夜</strong>（不含 11-18 看板尚未开启夜、不含 12-04 429 中断夜）：单条告警平均 <strong>17.8 条/晚</strong>（7~47 条）、定时看板平均 <strong>60.3 次/晚</strong>（33~65 次）、批处理 Skill 近 9 个正常夜平均 <strong>4.1 次/晚</strong>，三类合计平均 <strong>80.5 次/晚（370.4 分钟）</strong>。</p>
+    <div class="svg-box">
+      <svg id="nightlyTrendSvg" class="chart-scroll" viewBox="0 0 1060 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="贺州17个运行夜逐夜调用量堆叠柱状图"></svg>
+    </div>
+    <div class="scroll-hint">← 左右滑动查看 17 个运行夜完整趋势图 →</div>
+    <div class="table-wrap" style="margin-top:14px">
+      <table id="nightlyTable">
+        <thead>
+          <tr>
+            <th>运行夜 (18:00~次日07:00)</th>
+            <th class="num">单条告警(条)</th>
+            <th class="num">单条均耗(秒)</th>
+            <th class="num">告警耗时(分)</th>
+            <th class="num">定时看板(次)</th>
+            <th class="num">看板耗时(分)</th>
+            <th class="num">批处理Skill(次)</th>
+            <th class="num">夜间总调用(次)</th>
+            <th class="num">夜间总耗时(分)</th>
+            <th>关键变化标注</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="scroll-hint">← 左右滑动查看完整逐夜数据表 →</div>
   </div>
 
   <!-- Root Cause 1 -->
@@ -1691,12 +1746,19 @@ String user = "分析报警：来源=" + mapper.valueToTree(alarm.source())
   <!-- Interactive Speedup Simulator -->
   <div class="card">
     <h3>交互式夜间告警提速效果模拟器 <span class="badge teal">实时测算</span></h3>
+    <div class="filter-bar" id="simPresets" style="margin-bottom:14px">
+      <span style="font-size:12.5px;color:var(--muted)">快速切换场景：</span>
+      <button type="button" class="filter-btn" data-vol="18">贺州日常均值 (18条/晚)</button>
+      <button type="button" class="filter-btn active" data-vol="47">贺州近期峰值 (47条/晚)</button>
+      <button type="button" class="filter-btn" data-vol="300">单灯放量预警 (300条/晚)</button>
+      <button type="button" class="filter-btn" data-vol="800">极端夜间洪峰 (800条/晚)</button>
+    </div>
     <div class="sim-grid">
       <div>
         <div class="slider-row">
-          <div class="slider-head"><span>每晚待分析告警总量（条/晚）</span><strong id="vVolume">200 条</strong></div>
-          <input type="range" id="sVolume" min="50" max="1200" step="50" value="200"/>
-          <div style="font-size:11.5px;color:var(--muted)">参考：贺州当前约 50~150 条/晚；单灯全面放开后可达 500~1,200 条/晚</div>
+          <div class="slider-head"><span>每晚待分析单条告警量（条/晚）</span><strong id="vVolume">47 条</strong></div>
+          <input type="range" id="sVolume" min="10" max="1000" step="1" value="47"/>
+          <div style="font-size:11.5px;color:var(--muted)">贺州实测：15 个正常夜单条告警均 17.8 条/晚、12-03 峰值 47 条/晚（若含看板共 80.5 次/晚）；单灯全面放开后可达 300~800+ 条/晚</div>
         </div>
         <div class="slider-row">
           <div class="slider-head"><span>中心端程序化规则截流比例（含同设备复用）</span><strong id="vFilter">85%</strong></div>
@@ -2058,7 +2120,128 @@ String user = "分析报警：来源=" + mapper.valueToTree(alarm.source())
     }
   }
   [sVolume, sFilter, sAiDur, sConc, cIsolate].forEach(el => el.addEventListener('input', updateSim));
+  document.querySelectorAll('#simPresets .filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#simPresets .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      sVolume.value = btn.dataset.vol;
+      updateSim();
+    });
+  });
+  sVolume.addEventListener('input', () => {
+    document.querySelectorAll('#simPresets .filter-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.vol === sVolume.value);
+    });
+  });
   updateSim();
+
+  // ===== 4.5 Render 17-Night Stacked Bar Chart & Daily Table =====
+  const nightlyData = [
+    // [date, sa_cnt, sa_avg_s, sa_min, pt_cnt, pt_min, bs_cnt, bs_min, tot_cnt, tot_min, note, isNormal]
+    ['11-18 晚', 30, 291, 145.3,  0,   0.0,  0, 0.0, 30, 145.3, '定时看板尚未开启', false],
+    ['11-19 晚', 23, 419, 160.5, 63, 310.6,  0, 0.0, 86, 471.1, '看板全面开启，夜间达 86 次', true],
+    ['11-20 晚', 14, 378,  88.2, 61, 281.9,  0, 0.0, 75, 370.2, '常规夜间', true],
+    ['11-21 晚', 19, 379, 120.1, 61, 238.6,  0, 0.0, 80, 358.7, '常规夜间', true],
+    ['11-22 晚', 33, 324, 177.9, 60, 206.6,  0, 0.0, 93, 384.6, '单条告警小高峰（33 条）', true],
+    ['11-23 晚', 15, 461, 115.1, 63, 263.8,  0, 0.0, 78, 379.0, '常规夜间', true],
+    ['11-24 晚', 12, 512, 102.3, 62, 352.9,  0, 0.0, 74, 455.2, '单条均耗破 500s', true],
+    ['11-25 晚', 15, 463, 115.8, 62, 217.6,  5, 2.5, 82, 335.9, '相过流批处理 Skill 上线', true],
+    ['11-26 晚',  7, 256,  29.9, 62, 215.5,  4, 1.6, 73, 247.0, '批处理截流显效，告警降至 7 条', true],
+    ['11-27 晚', 10, 288,  48.0, 65, 220.4,  3, 0.9, 78, 269.3, '低位运行', true],
+    ['11-28 晚',  8, 296,  39.5, 65, 193.8,  2, 0.7, 75, 234.0, '低位运行', true],
+    ['11-29 晚', 11, 274,  50.2, 65, 216.7,  3, 0.9, 79, 267.9, '低位运行', true],
+    ['11-30 晚', 23, 344, 131.8, 61, 236.9, 10, 4.5, 94, 373.2, '相过流口径收紧后反弹至 23 条', true],
+    ['12-01 晚',  8, 439,  58.6, 62, 263.9,  2, 1.1, 72, 323.5, '常规夜间', true],
+    ['12-02 晚', 22, 240,  88.1, 59, 237.1,  2, 0.6, 83, 325.8, '新启用回路过/欠电流分析', true],
+    ['12-03 晚', 47, 741, 580.3, 33, 237.8,  6, 6.4, 86, 824.5, '★ 峰值：启用单灯异常亮灭，47条耗 580分!', true],
+    ['12-04 晚',  9, 279,  41.8, 38, 144.3, 10, 4.6, 57, 190.7, '受 429 额度耗尽影响（不计入均值）', false]
+  ];
+
+  // Render SVG chart
+  const nSvg = document.getElementById('nightlyTrendSvg');
+  if (nSvg) {
+    const W = 1060, baseY = 212, maxVal = 105, scale = 175 / maxVal;
+    let out = '';
+    // Grid lines
+    [0, 25, 50, 75, 100].forEach(v => {
+      const y = (baseY - v * scale).toFixed(1);
+      out += `<line x1="46" y1="${y}" x2="${W - 16}" y2="${y}" stroke="${v === 0 ? '#94a3b8' : '#e6ecf3'}" stroke-width="1"/>`;
+      out += `<text x="40" y="${Number(y) + 4}" text-anchor="end" font-size="10.5" fill="#64748b">${v}</text>`;
+    });
+    // 15-night avg reference line (80.5 calls)
+    const avgY = (baseY - 80.5 * scale).toFixed(1);
+    out += `<line x1="46" y1="${avgY}" x2="${W - 16}" y2="${avgY}" stroke="#1e4b7a" stroke-width="1.2" stroke-dasharray="5,4"/>`;
+    out += `<text x="${W - 18}" y="${Number(avgY) - 5}" text-anchor="end" font-size="10.5" fill="#1e4b7a" font-weight="700">15正常夜合计均值：80.5 次/晚（单条告警均 17.8 条 + 看板 60.3 次）</text>`;
+
+    const step = (W - 70) / nightlyData.length;
+    const barW = Math.min(34, step - 14);
+    nightlyData.forEach((d, i) => {
+      const cx = 56 + i * step + step / 2;
+      const x = (cx - barW / 2).toFixed(1);
+      const hSa = d[1] * scale;
+      const hPt = d[4] * scale;
+      const hBs = d[6] * scale;
+      const ySa = baseY - hSa;
+      const yPt = ySa - hPt;
+      const yBs = yPt - hBs;
+      const isPeak = d[0] === '12-03 晚';
+      const opacity = d[11] ? '1' : '0.45';
+
+      out += `<g opacity="${opacity}">`;
+      if (hSa > 0) out += `<rect x="${x}" y="${ySa.toFixed(1)}" width="${barW}" height="${hSa.toFixed(1)}" fill="${isPeak ? '#dc2626' : '#1e4b7a'}" rx="2"/>`;
+      if (hPt > 0) out += `<rect x="${x}" y="${yPt.toFixed(1)}" width="${barW}" height="${hPt.toFixed(1)}" fill="#f59e0b" rx="2"/>`;
+      if (hBs > 0) out += `<rect x="${x}" y="${yBs.toFixed(1)}" width="${barW}" height="${hBs.toFixed(1)}" fill="#1d7a6e" rx="2"/>`;
+      // Single alarm count label inside or right above blue bar
+      if (d[1] >= 7) {
+        out += `<text x="${cx.toFixed(1)}" y="${(ySa + hSa / 2 + 3.5).toFixed(1)}" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">${d[1]}</text>`;
+      }
+      // Total top label
+      out += `<text x="${cx.toFixed(1)}" y="${(yBs - 5).toFixed(1)}" text-anchor="middle" font-size="10" fill="${isPeak ? '#b91c1c' : '#334155'}" font-weight="${isPeak ? '800' : '600'}">${d[8]}</text>`;
+      out += `<text x="${cx.toFixed(1)}" y="${baseY + 16}" text-anchor="middle" font-size="10.5" fill="${isPeak ? '#b91c1c' : '#475569'}" font-weight="${isPeak ? '700' : '400'}">${d[0].replace(' 晚','')}</text>`;
+      out += `</g>`;
+    });
+    // Legend
+    out += `<rect x="52" y="246" width="12" height="10" fill="#1e4b7a" rx="2"/><text x="68" y="255" font-size="11" fill="#475569">单条告警分析（柱内白字为条数，红柱为 12-03 峰值 47 条）</text>`;
+    out += `<rect x="395" y="246" width="12" height="10" fill="#f59e0b" rx="2"/><text x="411" y="255" font-size="11" fill="#475569">定时看板任务</text>`;
+    out += `<rect x="505" y="246" width="12" height="10" fill="#1d7a6e" rx="2"/><text x="521" y="255" font-size="11" fill="#475569">批处理规则 Skill</text>`;
+    out += `<text x="645" y="255" font-size="11" fill="#94a3b8">（浅色柱：11-18 看板未开 / 12-04 429 中断，不计入正常均值）</text>`;
+    nSvg.innerHTML = out;
+  }
+
+  // Render 17-night table (newest first + 15-night avg summary row at top)
+  const nTbody = document.querySelector('#nightlyTable tbody');
+  if (nTbody) {
+    const avgRow = `<tr style="background:#eef4fb;font-weight:600">
+      <td><strong>15 正常夜均值 (11-19~12-03)</strong></td>
+      <td class="num"><strong>17.8</strong></td>
+      <td class="num">433</td>
+      <td class="num"><strong>128.4</strong></td>
+      <td class="num"><strong>60.3</strong></td>
+      <td class="num"><strong>240.3</strong></td>
+      <td class="num">4.1*</td>
+      <td class="num"><strong>80.5</strong></td>
+      <td class="num"><strong>370.4</strong></td>
+      <td><span class="badge brand">剔除 11-18 与 12-04 · *批处理按上线后 9 晚均</span></td>
+    </tr>`;
+    const rowsHtml = [...nightlyData].reverse().map(d => {
+      const isPeak = d[0] === '12-03 晚';
+      const style = isPeak ? ' style="background:#fff5f5"' : (!d[11] ? ' style="color:#64748b"' : '');
+      const noteHtml = isPeak ? `<span class="badge red">${d[10]}</span>` : d[10];
+      return `<tr${style}>
+        <td><strong>${d[0]}</strong></td>
+        <td class="num"><strong>${d[1]}</strong></td>
+        <td class="num">${d[2]}</td>
+        <td class="num">${d[3].toFixed(1)}</td>
+        <td class="num">${d[4]}</td>
+        <td class="num">${d[5].toFixed(1)}</td>
+        <td class="num">${d[6]}</td>
+        <td class="num"><strong>${d[8]}</strong></td>
+        <td class="num"><strong>${d[9].toFixed(1)}</strong></td>
+        <td>${noteHtml}</td>
+      </tr>`;
+    }).join('');
+    nTbody.innerHTML = avgRow + rowsHtml;
+  }
 
   // ===== 5. Sortable & Searchable Evidence Table =====
   const alarmData = [
