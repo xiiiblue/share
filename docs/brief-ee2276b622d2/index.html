@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="robots" content="noindex, nofollow"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#0f223d"/>
+<meta name="description" content="对比贺州联调环境 RTU 回路断路报警分析技能（原版提示词版 vs Node.js 脚本化提速版）的同单实测差异，深挖四大根因并给出可直接落地的代码级修改方案与回归验收清单。"/>
+<title>RTU回路断路技能脚本化改造评估与修复方案 · 贺州联调同单实测复盘</title>
+<link rel="icon" href="data:,"/>
+<style>
+:root {
+  --paper: #f4f6f9;
+  --rail: #0f223d;
+  --rail-hover: #193154;
+  --rail-active: #1f3c66;
+  --rail-line: #213757;
+  --rail-ink: #f1f5f9;
+  --rail-muted: #93a7c4;
+  --sheet: #ffffff;
+  --recess: #f1f4f8;
+  --ink: #0f172a;
+  --body: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --accent: #1b4d89;
+  --accent-soft: #eef4fa;
+  --signal: #b83232;
+  --signal-soft: #fdf2f2;
+  --pine: #146c5e;
+  --pine-soft: #eef7f5;
+  --ochre: #9a6518;
+  --ochre-soft: #faf5eb;
+  --code-bg: #111b2b;
+  --code-ink: #e2e8f0;
+  --code-head: #19263b;
+  --r: 4px;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  margin: 0;
+  color: var(--body);
+  background: var(--paper);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+button, input, select { font: inherit; }
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #b6cbe3; }
+a:hover { color: #0f223d; text-decoration-color: #0f223d; }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.84em;
+  background: #edf1f7;
+  color: #1e3a5f;
+  padding: 2px 5px;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.code-block {
+  margin: 14px 0 18px;
+  border-radius: var(--r);
+  overflow: hidden;
+  border: 1px solid #22324d;
+  background: var(--code-bg);
+}
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--code-head);
+  border-bottom: 1px solid #243551;
+  color: #cbd5e1;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.code-head-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.copy-btn {
+  border: 1px solid #354c73;
+  background: #203250;
+  color: #e2e8f0;
+  padding: 3px 10px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background .14s, border-color .14s;
+}
+.copy-btn:hover { background: #2c446b; border-color: #5474a8; }
+.copy-btn.copied { background: #146c5e; border-color: #259985; color: #fff; }
+pre {
+  margin: 0;
+  padding: 15px 18px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: pre;
+}
+
+/* ===== Shell ===== */
+.app-shell {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.app-shell > * { min-width: 0; max-width: 100%; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--rail);
+  border-right: 1px solid var(--rail-line);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  color: var(--rail-ink);
+}
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 26px 18px 20px;
+  gap: 18px;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rail-line);
+}
+.brand-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .07em;
+  color: var(--rail-muted);
+  text-transform: uppercase;
+}
+.brand-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ea1f3;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.brand-title {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15.5px;
+  line-height: 1.42;
+  letter-spacing: -.015em;
+}
+.brand-sub {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--rail-muted);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+.nav-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  overflow-y: auto;
+}
+.nav-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  padding: 9px 11px;
+  border-radius: var(--r);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background .14s, color .14s, border-color .14s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-tab:hover { background: var(--rail-hover); color: #ffffff; }
+.nav-tab.active {
+  background: var(--rail-active);
+  color: #ffffff;
+  font-weight: 600;
+  border-color: #2f5285;
+}
+.nav-tab.active::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #60a5fa;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.nav-num {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #7c94b8;
+  width: 20px;
+  flex-shrink: 0;
+}
+.nav-tab.active .nav-num { color: #93c5fd; font-weight: 700; }
+
+.rail-foot {
+  padding-top: 14px;
+  border-top: 1px solid var(--rail-line);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--rail-muted);
+}
+.rail-foot strong { color: #e2e8f0; font-weight: 600; }
+
+/* Main Canvas */
+.main-wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 38px 44px 72px;
+  min-width: 0;
+}
+.spa-page { display: none; animation: pageReveal .15s ease-out; }
+.spa-page.active { display: block; }
+@keyframes pageReveal {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero & Page Headers */
+.hero {
+  padding: 0 0 26px;
+  margin-bottom: 26px;
+  border-bottom: 2px solid var(--rail);
+}
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: .04em;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(23px, 2.5vw, 32px);
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+  color: var(--ink);
+}
+.hero p {
+  margin: 0;
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.85;
+  max-width: 880px;
+}
+.hero p strong { color: var(--ink); font-weight: 650; }
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.page-head {
+  padding: 0 0 18px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--rail);
+}
+.page-head h2 {
+  margin: 0 0 8px;
+  font-size: clamp(20px, 2.1vw, 25px);
+  font-weight: 750;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+.page-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 860px; }
+
+/* KPI Band */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  margin-bottom: 24px;
+}
+.grid-4 .kpi {
+  padding: 18px 18px 16px;
+  border-right: 1px solid var(--line);
+}
+.grid-4 .kpi:last-child { border-right: 0; }
+.kpi-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+.kpi-val {
+  font-size: 28px;
+  font-weight: 750;
+  color: var(--ink);
+  line-height: 1.2;
+  margin: 7px 0;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+}
+.kpi.red .kpi-val { color: var(--signal); }
+.kpi.brand .kpi-val { color: var(--accent); }
+.kpi.teal .kpi-val { color: var(--pine); }
+.kpi.amber .kpi-val { color: var(--ochre); }
+.kpi-sub { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.kpi-sub strong { color: var(--ink); font-weight: 600; }
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 22px; }
+.grid-4 > *, .grid-3 > *, .grid-2 > * { min-width: 0; max-width: 100%; }
+
+/* Cards & Callouts */
+.card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+.card.tight { margin-bottom: 0; }
+.card h3 {
+  margin: 0 0 14px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.card h4 { margin: 16px 0 8px; font-size: 14px; font-weight: 650; color: var(--ink); }
+.card p { margin: 0 0 10px; }
+.card p:last-child { margin-bottom: 0; }
+.card ul, .card ol { margin: 6px 0 12px; padding-left: 20px; }
+.card li { margin: 5px 0; }
+
+.callout {
+  padding: 14px 18px;
+  border-radius: var(--r);
+  margin: 14px 0;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  background: var(--recess);
+  color: var(--body);
+}
+.callout.info { background: var(--accent-soft); border-color: #d2e0ef; }
+.callout.teal { background: var(--pine-soft); border-color: #c8e0db; }
+.callout.warn { background: var(--ochre-soft); border-color: #e6d7ba; }
+.callout.danger { background: var(--signal-soft); border-color: #ebd0d0; }
+.callout strong { color: var(--ink); font-weight: 650; }
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--recess);
+  color: var(--body);
+  border: 1px solid var(--line-strong);
+}
+.badge.teal { background: var(--pine-soft); color: var(--pine); border-color: #bcd9d3; }
+.badge.brand { background: var(--accent-soft); color: var(--accent); border-color: #c6d9ec; }
+.badge.amber { background: var(--ochre-soft); color: var(--ochre); border-color: #e3d0ab; }
+.badge.red { background: var(--signal-soft); color: var(--signal); border-color: #e6c6c6; }
+.badge.navy { background: #eef1f6; color: #0f223d; border-color: #cbd5e1; }
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  margin: 12px 0;
+  border-top: 1.5px solid var(--rail);
+  border-bottom: 1px solid var(--line-strong);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  background: var(--sheet);
+}
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th {
+  background: #f5f7fa;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #f8fafc; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 12.5px; }
+
+/* Bar comparison chart */
+.bar-group { display: flex; flex-direction: column; gap: 14px; margin: 14px 0 6px; }
+.bar-row { display: grid; grid-template-columns: 165px minmax(0, 1fr) 74px; align-items: center; gap: 12px; }
+.bar-label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.bar-label small { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+.bar-track {
+  height: 24px;
+  background: #edf1f7;
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  border: 1px solid var(--line);
+}
+.bar-seg {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.seg-old { background: #64748b; }
+.seg-script { background: #146c5e; }
+.seg-llm { background: #b83232; }
+.seg-target { background: #1b4d89; }
+.bar-val { font-family: var(--mono); font-size: 13px; font-weight: 700; text-align: right; color: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+/* Timeline */
+.timeline { display: flex; flex-direction: column; gap: 0; margin: 12px 0; border-left: 2px solid var(--line-strong); padding-left: 18px; }
+.tl-item { position: relative; padding: 8px 0 14px; }
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--sheet);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.tl-item.fast::before { background: var(--pine); box-shadow: 0 0 0 1px var(--pine); }
+.tl-item.slow::before { background: var(--signal); box-shadow: 0 0 0 1px var(--signal); }
+.tl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+.tl-time { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.tl-title { font-weight: 650; font-size: 13.5px; color: var(--ink); }
+.tl-desc { font-size: 13px; color: var(--body); margin: 0; }
+
+/* Sub-tabs (JSON viewer) */
+.subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.subtab {
+  border: 1px solid var(--line-strong);
+  background: var(--sheet);
+  color: var(--body);
+  padding: 6px 12px;
+  border-radius: var(--r);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.subtab:hover { background: var(--recess); color: var(--ink); }
+.subtab.active { background: var(--rail); color: #fff; border-color: var(--rail); }
+.json-pane { display: none; }
+.json-pane.active { display: block; }
+
+/* Diff highlight */
+.diff-bad { color: var(--signal); font-weight: 600; }
+.diff-good { color: var(--pine); font-weight: 600; }
+.diff-warn { color: var(--ochre); font-weight: 600; }
+
+/* Checklist interactive */
+.check-list { list-style: none; padding: 0 !important; margin: 10px 0 !important; }
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  margin-bottom: 8px !important;
+  background: var(--sheet);
+}
+.check-list input[type="checkbox"] {
+  margin-top: 4px;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--pine);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.check-list li.done { background: var(--pine-soft); border-color: #c8e0db; }
+.check-list li.done .chk-text { color: var(--muted); text-decoration: line-through; }
+
+/* Page Footer Nav */
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-strong);
+}
+.page-nav-btn {
+  border: 1px solid var(--line-strong);
+  background: var(--sheet);
+  color: var(--ink);
+  padding: 8px 16px;
+  border-radius: var(--r);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.page-nav-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.page-nav-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .site-header {
+    position: sticky;
+    top: 0;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--rail-line);
+  }
+  .header-inner { padding: 14px 16px 12px; gap: 10px; }
+  .brand { padding-bottom: 10px; gap: 4px; }
+  .brand-sub, .rail-foot { display: none; }
+  .nav-tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+    gap: 6px;
+  }
+  .nav-tab { white-space: nowrap; padding: 7px 11px; font-size: 13px; }
+  .nav-tab.active::after { display: none; }
+  .main-wrap { padding: 22px 16px 56px; }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-4 .kpi { border-bottom: 1px solid var(--line); }
+  .grid-4 .kpi:nth-child(2n) { border-right: 0; }
+  .grid-4 .kpi:nth-last-child(-n+2) { border-bottom: 0; }
+  .grid-3, .grid-2, .hero-meta { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 1fr; gap: 4px; }
+  .bar-val { text-align: left; }
+}
+
+@media print {
+  .site-header, .page-nav, .copy-btn, .subtabs { display: none !important; }
+  .app-shell { display: block; }
+  .spa-page, .json-pane { display: block !important; page-break-after: always; }
+  .main-wrap { max-width: 100%; padding: 0; }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-tag"><span class="brand-dot"></span>SKILL EVALUATION · 2026-12</span>
+        <div class="brand-title">RTU 回路断路技能脚本化评估与修复方案
+          <span class="brand-sub">贺州联调环境同单实测对比复盘</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="navTabs" aria-label="报告目录">
+        <button class="nav-tab active" data-page="overview"><span class="nav-num">01</span>总览与判定</button>
+        <button class="nav-tab" data-page="compare"><span class="nav-num">02</span>三方回答逐项对比</button>
+        <button class="nav-tab" data-page="rootcause"><span class="nav-num">03</span>四大根因深度拆解</button>
+        <button class="nav-tab" data-page="solution"><span class="nav-num">04</span>代码级修改方案</button>
+        <button class="nav-tab" data-page="verify"><span class="nav-num">05</span>回归测试与验收清单</button>
+      </nav>
+
+      <div class="rail-foot">
+        <div>样本报警：<strong>rha1246086521400987648</strong></div>
+        <div>目标回路：<strong>5-A-13</strong>（2#沙田路口）</div>
+        <div>对比会话：<strong>8c6cb259</strong> vs <strong>08775aac</strong></div>
+        <div>模型引擎：<strong>DeepSeek V4.1 Flash / Hive Pi</strong></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-wrap">
+    <!-- ==================== PAGE 1: OVERVIEW ==================== -->
+    <section class="spa-page active" id="page-overview">
+      <div class="hero">
+        <div class="hero-eyebrow">TECHNICAL REVIEW · SMARTLIGHT-RTU-CIRCUIT-BREAK-ALARM-ANALYSIS</div>
+        <h1>RTU 回路断路技能 Node.js 脚本化改造：是变好了，还是变差了？</h1>
+        <p>
+          基于贺州联调环境同一条 RTU 回路断路报警（<code>rha1246086521400987648</code>，设备 <code>07740002</code> 景观大道2#沙田路口，回路 <code>5-A-13</code>）的原版与脚本化提速版两次实测完整记录、源码与当天全部 21 次脚本测试样本，得出明确结论：<strong>脚本化方向完全正确，性能与计算口径大幅提升；但当前版本存在 1 处会导致“真亮化灯全量漏判”的严重逻辑缺陷、1 处模型二次改写引发的矛盾建议，以及 7 天规律与巡测断档洞察的退化。</strong>修复 P0/P1/P2 三项问题后，新版即可全面超越老版并稳定上线。
+        </p>
+        <div class="hero-meta">
+          <div><strong>对照样本：</strong>老版 <code>lighting</code>（会话 <code>8c6cb259</code>，12-10 04:32） vs 新版 <code>lighting-speedup</code>（会话 <code>08775aac</code>，12-10 16:17）</div>
+          <div><strong>一致基线：</strong>同一套模型（DeepSeek V4.1 Flash）、同一引擎（Hive Pi）、完全相同的业务规则与输出协议</div>
+          <div><strong>核查范围：</strong>两条会话全部消息 / 推理过程 / 37 次工具调用、两套技能完整文件与脚本源码、提速账号当天全部 21 条运行记录</div>
+          <div><strong>最终分支对比：</strong>两版均落入「现场核查原因」，报警标签完全一致（<code>["需派单"]</code>）</div>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="kpi teal">
+          <div class="kpi-label">端到端耗时变化</div>
+          <div class="kpi-val">247s → 70s</div>
+          <div class="kpi-sub">提速 <strong>3.5 倍</strong>；其中 Node.js 脚本本身仅耗时 <strong>0.88 秒</strong>，其余 69 秒耗在模型读规则与重写。</div>
+        </div>
+        <div class="kpi brand">
+          <div class="kpi-label">工具调用与上下文</div>
+          <div class="kpi-val">30次 → 7次</div>
+          <div class="kpi-sub">上下文从 <strong>19.2 万</strong> 降至 <strong>3.2 万 Token</strong>（节省 83%），彻底消除 8 次表结构摸索与字段报错重试。</div>
+        </div>
+        <div class="kpi red">
+          <div class="kpi-label">工作模式受阻率（严重）</div>
+          <div class="kpi-val">18 / 18 (100%)</div>
+          <div class="kpi-sub">提速账号当天全部跑通脚本的测试均在第 2 步报 <strong>blocked</strong>，真亮化灯将 100% 漏判误派单。</div>
+        </div>
+        <div class="kpi amber">
+          <div class="kpi-label">修后预期端到端耗时</div>
+          <div class="kpi-val">10 ~ 15 秒</div>
+          <div class="kpi-sub">脚本 JSON 对齐协议后免去模型读 16KB 规则与 47 秒改写，速度再降 <strong>5 倍</strong>且零矛盾。</div>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <strong>一句话回答开发者最关心的问题：</strong>为什么新老回答差异那么大？并不是业务规则变了（我们逐字比对了老版 <code>SKILL.md</code> 与新版 <code>references/decision-rules.md</code>，业务判据 100% 一致），而是 <strong>① 新版代码把「支路工作模式」写死为缺证受阻</strong>、<strong>② 模型违背指引对脚本 JSON 做了二次改写</strong>、<strong>③ 脚本漏掉了 12-08 断档与 7 天同点线索</strong>、以及 <strong>④ 两次测试相隔 12 小时导致末次报警时间自然更新</strong>四件事共同叠加的结果。
+      </div>
+
+      <div class="grid-3">
+        <div class="card tight">
+          <h3>明确变好的方面 <span class="badge teal">保留优势</span></h3>
+          <ul>
+            <li><strong>性能与成本断崖下降</strong>：工具调用 30→7 次，上下文缩减 83%，核心取数+判断压缩到 <code>880ms</code>。</li>
+            <li><strong>4 倍大电流基准更严谨</strong>：改用巡测快照同记录的<strong>历史额定电流</strong>（而非事后可能改动的当前台账），且严格限定报警当晚首报前。</li>
+            <li><strong>运行状态校验闭环</strong>：核验了支路计划应亮（<code>plannedOn</code>）、实际投入（<code>actualOn</code>）与报警关联巡测（<code>04:15:03</code> 0A、同支路总电流 <code>1.66A</code>）。</li>
+            <li><strong>确定性计算</strong>：<code>959秒</code> 容差、<code>5A/3A/4倍/6次</code> 边界全部由代码算死，不靠模型心算。</li>
+          </ul>
+        </div>
+        <div class="card tight">
+          <h3>明确退化与缺陷 <span class="badge red">必须修复</span></h3>
+          <ul>
+            <li><strong>【P0】亮化灯判定实际失效</strong>：硬编码 <code>workModeEffectiveAtAlarm: false</code> 且历史计划表无工作模式字段，18/18 次全报 <code>blocked</code>，真亮化灯会被错判需派单。</li>
+            <li><strong>【P1】模型重写改出矛盾</strong>：脚本最后一步重复堆 15 条证据、顶层结论缺限制说明，逼着模型花 47 秒重写，反而改出“补齐首报前有效采样”这一自相矛盾建议。</li>
+            <li><strong>【P2】现场排障洞察变薄</strong>：丢掉了“12-08 存在 14 小时巡测断档”和“近 7 天已有 6 天在 04:15 准点归零”这两条极高价值线索。</li>
+          </ul>
+        </div>
+        <div class="card tight">
+          <h3>非缺陷的正常差异 <span class="badge brand">客观变化</span></h3>
+          <ul>
+            <li><strong>末次报警时间不同</strong>：老会话在 <code>12-10 04:32</code> 跑，库里末次刷新为 <code>04:30:01</code>；新会话在 <code>12-10 16:17</code> 跑，报警持续到天亮，库里末次为 <code>06:45:01</code>。</li>
+            <li><strong>快照不一致提示</strong>：新版发现传入快照的 <code>lastAlarmAt</code> 仍停在 <code>04:15:03</code>，主动按来源库记录列示并备注差异，这一处理比老版更规范。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>端到端耗时拆解对比 <span class="badge navy">实测时间线还原</span></h3>
+        <p>新版虽然已经从 247.3 秒降到 70.2 秒，但拆开时间线会发现：<strong>98.7% 的耗时依然浪费在模型“多读文档 + 二次改写”上</strong>，真正干活的 Node.js 脚本连 1 秒都不到。</p>
+        <div class="bar-group">
+          <div class="bar-row">
+            <div class="bar-label">老版（纯提示词）<small>30 次工具调用 · 27 次 SQL</small></div>
+            <div class="bar-track">
+              <div class="bar-seg seg-old" style="width:100%">摸表结构 + 试错 SQL + 27KB 推理生成 (247.3s)</div>
+            </div>
+            <div class="bar-val">247.3s</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">新版（当前实测）<small>脚本 0.88s + 模型改写 69.3s</small></div>
+            <div class="bar-track">
+              <div class="bar-seg seg-script" style="width:2.5%" title="脚本执行 0.88s"></div>
+              <div class="bar-seg seg-llm" style="width:26%">读规则+重写 JSON (69.3s)</div>
+            </div>
+            <div class="bar-val">70.2s</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">新版（按方案修复后）<small>直出脚本 JSON · 零改写</small></div>
+            <div class="bar-track">
+              <div class="bar-seg seg-script" style="width:1.5%"></div>
+              <div class="bar-seg seg-target" style="width:4.5%">~12s</div>
+            </div>
+            <div class="bar-val">~12s</div>
+          </div>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-dot seg-old"></span>老版纯模型多轮 SQL 排查</span>
+          <span class="legend-item"><span class="legend-dot seg-script"></span>Node.js 能力取数与规则计算（0.88s）</span>
+          <span class="legend-item"><span class="legend-dot seg-llm"></span>模型违背指引读规则并重写 JSON（69.3s）</span>
+          <span class="legend-item"><span class="legend-dot seg-target"></span>修复后预期单轮直出耗时（10~15s）</span>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <button class="page-nav-btn" disabled>← 上一章</button>
+        <button class="page-nav-btn" data-goto="compare">下一章：三方回答逐项对比 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: SIDE-BY-SIDE COMPARE ==================== -->
+    <section class="spa-page" id="page-compare">
+      <div class="page-head">
+        <h2>02 · 三方回答逐项对比</h2>
+        <p>拆开新版对话记录会发现，最终展示给用户的回答并不是 Node.js 脚本打印的结果，而是经过大模型改写的版本。下面把<strong>老版最终回答</strong>、<strong>新版脚本原始输出</strong>、<strong>新版模型改写后最终回答</strong>三者并排对照。</p>
+      </div>
+
+      <div class="card">
+        <h3>逐步骤与顶层字段三方对照表 <span class="badge brand">同一报警 rha1246086521400987648</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:13%">维度 / 步骤</th>
+                <th style="width:29%">老版最终回答<br><span class="badge gray">8c6cb259 · 04:32</span></th>
+                <th style="width:29%">新版脚本原始输出<br><span class="badge teal">工具调用 #6 · 880ms</span></th>
+                <th style="width:29%">新版模型改写后最终回答<br><span class="badge amber">08775aac · 16:17</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>JSON 协议合规性</strong></td>
+                <td><span class="diff-bad">不合规</span>：开头输出了“我先读取该 Skill 的说明文件，按其分析流程执行。”，不是以 <code>{</code> 开头。</td>
+                <td><span class="diff-good">完全合规</span>：纯单行合法 JSON，严格五字段。</td>
+                <td><span class="diff-good">本次合规</span>：纯 JSON；但同账号当天多条测试仍出现开场白泄漏。</td>
+              </tr>
+              <tr>
+                <td><strong>Step 1<br>报警对象与回路定位</strong></td>
+                <td><code>completed</code>；写出支路开关灯计划（17:46~06:59）、额定电流 0.73A、近一周 952 条巡测 / 377 条非零、末次 04:30:01。</td>
+                <td><code>completed</code>；核对 5-A-13，注明末次 06:45:01 与传入快照不同、共 2 回路仅分析第 1 个。</td>
+                <td><code>completed</code>；基本沿用脚本，补充列出了被跳过的第 2 回路名 <code>6-C-18</code>。</td>
+              </tr>
+              <tr>
+                <td><strong>Step 2<br>是否为亮化灯 / 工作模式</strong></td>
+                <td><span class="diff-good">completed</span>：支路 5 工作模式为「全夜灯」，不算亮化灯，继续。</td>
+                <td><span class="diff-bad">blocked</span>：称“报警时的有效支路工作模式缺少证据，当前台账为全夜灯”。结论：“支路工作模式待核实。”</td>
+                <td><span class="diff-bad">blocked</span>：沿用受阻状态，结论改写为“以类型不明处理，不能认定为亮化灯”。</td>
+              </tr>
+              <tr>
+                <td><strong>Step 3<br>系统初始化 / 7日历史</strong></td>
+                <td><code>completed</code>：列出 377 条有效记录、0.50~0.73A 区间及最近非零 <code>04:00:03 / 0.53A</code>。</td>
+                <td><code>completed</code>：列出精确七日窗口（不含首报）与首报前最近有效运行采样 <code>04:00:03 / 0.53A</code>。</td>
+                <td><code>completed</code>：与脚本一致，表述更顺畅。</td>
+              </tr>
+              <tr>
+                <td><strong>Step 4<br>单灯方案触发</strong></td>
+                <td><code>completed</code>：未关联灯杆；0.53A&lt;5A；3 天窗口因 12-08 缺报未认定；<span class="diff-good">额外挖出 12-07 18:15~12-08 08:07 无巡测数据，且 12-03~12-07 均在 04:15 报警</span>。</td>
+                <td><code>completed</code>：未关联灯杆；列出 12-10（偏差 0 秒）、12-09（偏差 -2 秒）、12-08 缺首报。<span class="diff-warn">未提 0.53A&lt;5A 显式判断，未提 12-08 断档与前 5 天规律</span>。</td>
+                <td><code>completed</code>：手动补回了“0.53A 小于 5A”的证据，仍无 12-08 断档与 7 天规律。</td>
+              </tr>
+              <tr>
+                <td><strong>Step 5<br>当晚频繁报警</strong></td>
+                <td><code>completed</code>：当晚 1 次，未达 6 次；注明报警时电流 0.00A。</td>
+                <td><code>completed</code>：写“<span class="diff-warn">当晚核实至少 1 条独立断路报警</span>”（模板措辞生硬，易让人误解没查全）。</td>
+                <td><code>completed</code>：照抄“至少 1 条”，未修正。</td>
+              </tr>
+              <tr>
+                <td><strong>Step 6<br>报警前 4 倍大电流</strong></td>
+                <td><code>completed</code>：拿<strong>当前台账</strong> 0.73A×4=2.92A 对比，引用当晚 00:00~04:00 的 0.51~0.53A 及一周最高 0.73A。</td>
+                <td><span class="diff-good">completed</span>：当晚首报前最大倍数采样 <code>12-09 18:00:11</code> 为 0.73A，同回路采样历史额定值 0.73A，精确倍数 <code>1.0000</code> 倍。</td>
+                <td><code>completed</code>：把脚本第 7 步里的“报警关联采样 04:15:03 为 0A、同支路总电流 1.66A”挪进了本步。</td>
+              </tr>
+              <tr>
+                <td><strong>Step 7<br>汇总步骤（额外）</strong></td>
+                <td>无第 7 步（6 步直接结束，结构最干净）。</td>
+                <td><span class="diff-bad">冗余严重</span>：新增 <code>现场核查原因</code> 步骤，把前面 6 步的全部 <strong>15 条证据原样重复堆砌一遍</strong>。</td>
+                <td>模型被迫把第 7 步改名为 <code>汇总结论</code> 并压缩成 3 条证据，但依然是多余步骤。</td>
+              </tr>
+              <tr>
+                <td><strong>顶层 conclusion</strong></td>
+                <td>首句带回路号 <code>5-A-13</code> + 原因与派单建议；第二句清晰交代未分析 <code>6-C-18</code>、未关联灯杆与 12-08 数据缺口。</td>
+                <td><span class="diff-warn">偏简略</span>：仅一句“各项判据均未命中，灯具损坏、电缆损坏或其他原因均有可能，建议工区现场核实。”（未提回路号，无限制说明）。</td>
+                <td>补了限制说明，但<span class="diff-bad">自己编了“暂作线上观察”</span>，与“工区现场核查 / 需派单”方向矛盾。</td>
+              </tr>
+              <tr>
+                <td><strong>suggestions &amp;<br>checklist</strong></td>
+                <td>5 条具体建议 + 6 条贴合本次事实的现场核查项（含 0.53A→0A、12-07~12-08 巡测缺失、04:15 复发观察）。</td>
+                <td>2 条偏泛的建议 + 3 个词组级核查项（<code>线路及灯具</code> 等），可读性弱。</td>
+                <td>3 条建议 + 5 条核查项，但第 3 条建议出现<span class="diff-bad">事实自相矛盾：“补齐首报前的有效电流采样”</span>（第 3 步已明确查到 04:00:03 的 0.53A）。</td>
+              </tr>
+              <tr>
+                <td><strong>alarm_tags</strong></td>
+                <td><code>["需派单"]</code></td>
+                <td><code>["需派单"]</code></td>
+                <td><code>["需派单"]</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>完整 JSON 原文切换查看 <span class="badge navy">已做公共仓库脱敏</span></h3>
+        <p>点击下方标签可直接对比四份输出（前 3 份为贺州实测原样记录，第 4 份为按第 04 章方案改造后的脚本直接输出效果）：</p>
+        <div class="subtabs" id="jsonTabs">
+          <button class="subtab active" data-json="old">老版最终输出（8c6cb259）</button>
+          <button class="subtab" data-json="raw">新版脚本原始输出（0.88s）</button>
+          <button class="subtab" data-json="new">新版模型改写后输出（08775aac）</button>
+          <button class="subtab" data-json="target">按方案修复后预期直出 JSON</button>
+        </div>
+
+        <div class="json-pane active" id="json-old">
+          <div class="code-block">
+            <div class="code-head"><span class="code-head-meta">老版（lighting / 8c6cb259）· 耗时 247.3s · 注意开头多出一句非 JSON 文本</span></div>
+            <pre><code>我先读取该 Skill 的说明文件，按其分析流程执行。{
+  "steps": [
+    {
+      "name": "确认报警对象与数据",
+      "status": "completed",
+      "evidence": [
+        "报警编号 rha1246086521400987648，来源RTU，设备代码07740002、设备名称景观大道2#沙田路口，报警内容为回路断路(5-A-13,6-C-18)，与本次排查对象一致",
+        "首次报警时间2026-12-10 04:15:03，末次报警时间2026-12-10 04:30:01，后续判断与取数以首次报警时间为基准",
+        "报警共含2个回路，按报警列出顺序先分析第5支路A相第13回路（回路带A相、支路5）",
+        "该回路所属支路5的工作模式为全夜灯；支路开关灯计划为17:46开灯、06:59关灯，报警时点处于应亮灯时段内",
+        "该回路台账额定电流为0.73A；报警前一周（12-03 04:15至12-10 04:15）该回路共952条巡测记录、其中377条电流非零，最高0.73A，报警前最近一次有效电流为12-10 04:00:03的0.53A，报警后04:15起电流为0.00A"
+      ],
+      "conclusion": "报警对象与RTU、支路、相、回路及时间核对一致，可进入分支判断；判断与取数统一以首次报警时间2026-12-10 04:15:03为基准。"
+    },
+    {
+      "name": "判断是否为亮化灯",
+      "status": "completed",
+      "evidence": ["该回路所属RTU支路5的工作模式名称为全夜灯，不属于景观灯或亮化灯类，未按回路名称或路段名称判断"],
+      "conclusion": "支路工作模式为全夜灯，不算亮化灯，继续核查是否为系统初始化或电缆刚上线。"
+    },
+    {
+      "name": "判断是否为系统初始化或电缆刚上线",
+      "status": "completed",
+      "evidence": [
+        "报警前一周窗口内该回路存在有效运行电流记录377条，覆盖12-03 18:00至12-10 04:00各夜间时段，电流在0.50A至0.73A之间，最近一次非零为12-10 04:00:03的0.53A",
+        "该回路台账额定电流为0.73A，与历史运行电流水平相符"
+      ],
+      "conclusion": "报警前一周有该回路的有效电流运行记录，不属于系统初始化或电缆刚上线情形，继续核查是否由单灯方案触发。"
+    },
+    {
+      "name": "判断是否由单灯方案触发",
+      "status": "completed",
+      "evidence": [
+        "该回路未关联任何单灯：回路下挂单灯记录为0条，支路开关台账的起止灯杆字段为空，属于回路未关联灯杆，无法读取回路所带灯的节能方案及其时间点，未猜测方案时间点",
+        "替代条件一：首次报警时间前最近一次有效回路电流为12-10 04:00:03的0.53A，小于5A，成立",
+        "替代条件二：最近3天该回路断路报警的首次报警时间为12-10 04:15:03、12-09 04:15:01，12-08无该回路报警记录，且12-07 18:15至12-08 08:07该回路无巡测数据（数据缺口），该日与本次首次报警时间的偏差无法计算，定点出现未能认定",
+        "同型报警在12-03至12-07均为04:15前后出现，但按3天窗口口径仍因12-08数据缺口不能认定定点出现"
+      ],
+      "conclusion": "回路未关联灯杆、方案时间点无法取得，虽报警前回路电流小于5A，但最近3天未能在同一时刻定点出现（12-08无报警记录且该时段无巡测数据），不能推断由单灯节能方案导致，核实灯杆归属的建议予以保留，继续核查是否一晚频繁报警。"
+    },
+    {
+      "name": "判断是否一晚频繁报警",
+      "status": "completed",
+      "evidence": ["报警当晚（12-09晚至12-10早晨）该回路仅1条回路断路报警记录，首次04:15:03、末次04:30:01，报警时回路电流为0.00A", "当晚报警次数为1次，未达到6次及以上"],
+      "conclusion": "当晚报警1次，未达到6次及以上，不认定为频繁报警，继续核查报警前是否出现回路额定电流4倍以上电流。"
+    },
+    {
+      "name": "判断报警前是否出现回路额定电流4倍以上的电流",
+      "status": "completed",
+      "evidence": ["比较基准为台账户回路额定电流0.73A，其4倍为2.92A", "首次报警时间前当晚采样：12-10 00:00至04:00电流为0.51A至0.53A，最近一次04:00:03为0.53A", "报警前一周该回路最高电流为0.73A，未出现2.92A及以上电流，也无突变到4倍的采样"],
+      "conclusion": "已确认回路额定电流取值，报警前未出现其4倍以上电流，本节点不成立，进入现场核查原因结果。"
+    }
+  ],
+  "conclusion": "本次5-A-13回路断路非亮化灯、有电流运行历史，单灯方案触发、一晚频繁报警、报警前4倍大电流均未确认，可能是正常灯具损坏或电缆损坏导致的回路断路及其它情况，建议派单由工区现场核实。限制说明：报警含5-A-13、6-C-18两个回路，本次按回路顺序分析至第一个回路5-A-13得出结果分支后即停止，6-C-18未再分析；该回路未关联灯杆，无法读取所带灯的节能方案时间点，且12-07 18:15至12-08 08:07该回路无巡测数据、12-08无报警记录，导致最近3天定点出现无法认定，上述原因未确认，不能据零电流或历史现象判定已排除单灯方案影响。",
+  "suggestions": [
+    "通知工区现场核查第5支路A相第13回路断路原因，重点检查该回路电缆绝缘与接头、所带灯具负载及回路保护装置动作情况，确认04:15后电流由0.53A降为0.00A的具体原因",
+    "建议运维人员核实并补录该回路与灯杆、单灯控制器之间的关联关系及接线对应，因该回路未关联灯杆、无法读取所带灯的节能方案时间点，需现场确认是否存在灯杆归属或接线错位",
+    "核实并补齐台账中该回路的额定电流参数（现记录0.73A）与该回路采集配置，确认额定值与现场实际带载一致",
+    "补齐12-07 18:15至12-08 08:07该回路缺失的巡测数据，并核实该时段是否存在RTU通信失败或漏采，以便复核最近3天是否定点出现",
+    "保留次日开灯后对该回路的观察，核对是否仍在04:15前后出现电流归零并触发回路断路报警（12-06、12-07、12-09、12-10的04:15均出现电流归零）"
+  ],
+  "checklist": [
+    "第5支路A相第13回路电缆绝缘、接头与穿线管路是否破损或断线",
+    "该回路所带灯具与负载是否正常，是否存在灯具损坏导致电流消失",
+    "回路保护装置（空开、熔断器）是否动作或接触不良",
+    "该回路与灯杆、单灯控制器的对应关系及接线是否正确，是否存在灯杆归属或接线错位",
+    "回路额定电流台账值与现场实际带载是否一致，采集回路是否正常",
+    "12-07夜间至12-08早晨该RTU的通信与巡测上报是否正常"
+  ],
+  "alarm_tags": ["需派单"]
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="json-pane" id="json-raw">
+          <div class="code-block">
+            <div class="code-head"><span class="code-head-meta">新版脚本原始输出（rtu-circuit-break.mjs run · 880ms）· 注意 Step 2 blocked 与 Step 7 重复 15 条证据</span></div>
+            <pre><code>{
+  "steps": [
+    {
+      "name": "核对报警对象与回路定位",
+      "status": "completed",
+      "evidence": [
+        "RTU 景观大道2#沙田路口，回路 5-A-13。",
+        "首次报警 2026-12-10T04:15:03，末次报警 2026-12-10T06:45:01。方案时间及报警前电流以首次报警为基准。",
+        "报警共列出 2 个回路，分析到第 1 个回路（5-A-13）得出结果后停止，后续回路未再分析。",
+        "来源末次报警时间与传入快照不同，按来源记录列示。"
+      ],
+      "conclusion": "来源报警及回路已核对。"
+    },
+    {
+      "name": "核查支路工作模式",
+      "status": "blocked",
+      "evidence": ["报警时的有效支路工作模式缺少证据，当前台账为全夜灯。"],
+      "conclusion": "支路工作模式待核实。"
+    },
+    {
+      "name": "核查七日运行历史",
+      "status": "completed",
+      "evidence": [
+        "七日查询窗口 2026-12-03T04:15:03 至 2026-12-10T04:15:03（不含首报）。",
+        "首报前最近有效运行采样为 2026-12-10T04:00:03，回路电流 0.53A。"
+      ],
+      "conclusion": "存在有效运行历史。"
+    },
+    {
+      "name": "核查单灯方案",
+      "status": "completed",
+      "evidence": [
+        "回路未关联灯杆或灯杆、单灯控制器关联不完整，无法取得完整方案。",
+        "2026-12-10T04:15:03 首报时刻偏差 0 秒，命中时间窗口。",
+        "2026-12-09T04:15:01 首报时刻偏差 -2 秒，命中时间窗口。",
+        "2026-12-08 缺少回路首报记录。"
+      ],
+      "conclusion": "未能确认单灯方案触发。"
+    },
+    {
+      "name": "核查当晚报警频次",
+      "status": "completed",
+      "evidence": ["当晚核实至少 1 条独立断路报警。"],
+      "conclusion": "未命中频繁报警分支。"
+    },
+    {
+      "name": "核查报警前大电流",
+      "status": "completed",
+      "evidence": ["当晚首报前最大倍数采样 2026-12-09T18:00:11：0.73A，同回路采样额定值 0.73A，约为 1.0000 倍。"],
+      "conclusion": "未核实到当晚首报前电流达到回路额定值 4 倍。"
+    },
+    {
+      "name": "现场核查原因",
+      "status": "completed",
+      "evidence": [
+        "（此处重复堆砌了前面 6 步的全部 13 条证据 + 2 条报警关联采样，共 15 条）",
+        "报警关联采样 2026-12-10T04:15:03 为 0A。同支路总电流 1.66A，作为参考。",
+        "首报前有效采样非零，报警关联采样为零。"
+      ],
+      "conclusion": "各项判据均未命中，灯具损坏、电缆损坏或其他原因均有可能，建议工区现场核实。"
+    }
+  ],
+  "conclusion": "各项判据均未命中，灯具损坏、电缆损坏或其他原因均有可能，建议工区现场核实。",
+  "suggestions": [
+    "核实灯杆归属与接线，补录或修正回路、灯杆和单灯控制器的关联。",
+    "现场检查线路、灯具、负载、接线与保护装置，并核实额定参数及电流采集。"
+  ],
+  "checklist": ["线路及灯具", "负载与接线", "保护装置及电流采集"],
+  "alarm_tags": ["需派单"]
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="json-pane" id="json-new">
+          <div class="code-block">
+            <div class="code-head"><span class="code-head-meta">新版模型改写后最终输出（08775aac · 总耗时 70.2s）· 注意 suggestions 第 3 条矛盾与“暂作线上观察”</span></div>
+            <pre><code>{
+  "steps": [
+    {
+      "name": "核对报警对象与回路定位",
+      "status": "completed",
+      "evidence": [
+        "RTU 景观大道2#沙田路口，报警内容列出回路 5-A-13、6-C-18。",
+        "首次报警 2026-12-10T04:15:03，末次报警 2026-12-10T06:45:01；方案时间比较与报警前电流取数均以首次报警为基准。",
+        "报警共列出 2 个回路，分析到第 1 个回路（5-A-13）得出结果后停止，其余回路 6-C-18 未再分析。"
+      ],
+      "conclusion": "报警对象与首个回路 5-A-13 已核对一致。"
+    },
+    {
+      "name": "核查支路工作模式",
+      "status": "blocked",
+      "evidence": ["报警时刻生效的支路工作模式缺少证据，当前台账取值为全夜灯。"],
+      "conclusion": "未能取得报警时段有效的支路工作模式，以类型不明处理，不能认定为亮化灯。"
+    },
+    {
+      "name": "核查报警前一周运行历史",
+      "status": "completed",
+      "evidence": [
+        "七日查询窗口 2026-12-03T04:15:03 至 2026-12-10T04:15:03（不含首报）。",
+        "首次报警前最近一次有效运行采样 2026-12-10T04:00:03，回路 5-A-13 电流 0.53A。"
+      ],
+      "conclusion": "报警前一周存在该回路的有效电流运行记录，不属于系统初始化或电缆刚上线。"
+    },
+    {
+      "name": "核查是否由单灯方案触发",
+      "status": "completed",
+      "evidence": [
+        "回路未关联灯杆或灯杆、单灯控制器关联不完整，无法取得完整单灯方案时间点。",
+        "报警前回路电流 0.53A，小于 5A。",
+        "2026-12-10 首次报警 04:15:03，与本次基准偏差 0 秒，落在前后 15 分钟窗口内。",
+        "2026-12-09 首次报警 04:15:01，偏差 -2 秒，落在前后 15 分钟窗口内。",
+        "2026-12-08 缺少该回路断路首报记录，无法认定最近 3 天定点出现。"
+      ],
+      "conclusion": "未关联灯杆导致方案时间点无法取得，且最近 3 天未全部定点出现，不能推断为单灯节能方案导致；核实灯杆归属的建议保留。"
+    },
+    {
+      "name": "核查当晚报警频次",
+      "status": "completed",
+      "evidence": ["当晚核实到该回路至少 1 条独立断路报警记录，未达到 6 次及以上。"],
+      "conclusion": "未命中一晚频繁报警。"
+    },
+    {
+      "name": "核查报警前大电流",
+      "status": "completed",
+      "evidence": [
+        "当晚首次报警前电流最大采样 2026-12-09T18:00:11 为 0.73A，同回路采得额定值 0.73A，约为 1.0000 倍。",
+        "报警关联采样 2026-12-10T04:15:03 为 0A；同支路总电流 1.66A，仅作参考。",
+        "首次报警前有效采样非零，报警关联采样降为 0A。"
+      ],
+      "conclusion": "未核实到报警前出现回路额定电流 4 倍以上的电流。"
+    },
+    {
+      "name": "汇总结论",
+      "status": "completed",
+      "evidence": [
+        "RTU 景观大道2#沙田路口，回路 5-A-13，首次报警 2026-12-10T04:15:03，末次报警 2026-12-10T06:45:01。",
+        "亮化灯、系统初始化或电缆刚上线、单灯方案触发、一晚频繁报警、报警前 4 倍额定电流各判断节点均未命中或未能确认成立。",
+        "回路未关联灯杆，支路工作模式报警时段缺证（台账为全夜灯）。"
+      ],
+      "conclusion": "各判断节点均未命中，可能是正常灯具损坏或电缆损坏导致的回路断路，以及其他情况，需现场核实；其余回路未再分析。"
+    }
+  ],
+  "conclusion": "各判断节点均未命中，可能是正常灯具损坏或电缆损坏导致的回路断路以及其他情况，建议工区现场核查、暂作线上观察。限制：报警时段支路工作模式缺少有效证据，仅查得当前台账为全夜灯；回路未关联灯杆，单灯方案时间点无法取得，替代条件也未成立；本报警含 2 个回路，仅分析首个回路 5-A-13，6-C-18 未再分析。",
+  "suggestions": [
+    "核实回路 5-A-13 的灯杆归属与接线，补录或修正回路、灯杆与单灯控制器之间的关联关系（含是否存在接线错位）。",
+    "通知工区现场核查该回路断路原因，检查线路、灯具、负载、接线及保护装置动作情况。",
+    "核实该回路台账额定电流与电流采集是否准确，补齐首报前的有效电流采样。"
+  ],
+  "checklist": [
+    "回路 5-A-13 的线路绝缘与接头",
+    "所带灯具及负载实际运行状态",
+    "回路保护装置与接线是否正确",
+    "回路与灯杆、单灯控制器关联台账",
+    "回路额定电流台账与电流采集准确性"
+  ],
+  "alarm_tags": ["需派单"]
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="json-pane" id="json-target">
+          <div class="code-block">
+            <div class="code-head"><span class="code-head-meta">按第 04 章方案修复后 · 脚本直接输出的预期 JSON（全步 completed · 终结步无 15 条重复堆砌 · 预期总耗时 ~12s）</span></div>
+            <pre><code>{
+  "steps": [
+    {
+      "name": "核对报警对象与回路定位",
+      "status": "completed",
+      "evidence": [
+        "RTU 景观大道2#沙田路口，报警列出回路 5-A-13、6-C-18，本次分析第 1 个回路 5-A-13。",
+        "首次报警 2026-12-10T04:15:03，末次报警 2026-12-10T06:45:01（与传入快照不同，按来源记录列示）；方案时间及报警前电流以首次报警为基准。",
+        "报警共列出 2 个回路，分析到第 1 个回路（5-A-13）得出结果后停止，其余回路 6-C-18 未再分析。"
+      ],
+      "conclusion": "来源报警与首个回路 5-A-13 核对一致，进入逐项分支判断。"
+    },
+    {
+      "name": "核查支路工作模式",
+      "status": "completed",
+      "evidence": [
+        "历史支路计划未记录工作模式字段，回退采用当前支路台账工作模式：全夜灯，不属于景观灯或亮化灯类。"
+      ],
+      "conclusion": "支路工作模式为全夜灯，不属于亮化灯，继续核查报警前一周运行历史。"
+    },
+    {
+      "name": "核查报警前一周运行历史",
+      "status": "completed",
+      "evidence": [
+        "七日查询窗口 2026-12-03T04:15:03 至 2026-12-10T04:15:03（不含首报）。",
+        "窗口内存在有效运行电流记录，首报前最近一次有效运行采样为 2026-12-10T04:00:03，回路 5-A-13 电流 0.53A。"
+      ],
+      "conclusion": "报警前一周存在有效运行电流历史，不属于系统初始化或电缆刚上线。"
+    },
+    {
+      "name": "核查是否由单灯方案触发",
+      "status": "completed",
+      "evidence": [
+        "回路 5-A-13 未关联灯杆或灯杆、单灯控制器关联不完整，无法读取所带灯的节能方案时间点。",
+        "替代条件一：首报前最近有效回路电流 0.53A，小于 5A，成立。",
+        "替代条件二：2026-12-10T04:15:03 首报偏差 0 秒（命中）；2026-12-09T04:15:01 首报偏差 -2 秒（命中）；2026-12-08 缺少回路首报记录，不满足最近 3 天定点出现。",
+        "补充线索：2026-12-08 对应夜间时段无有效巡测采样（存在巡测数据缺口）；近 7 天内另有 5 天在 04:15 前后 15 分钟内触发同回路断路报警，建议结合缺口复核。"
+      ],
+      "conclusion": "未关联灯杆且最近 3 天未全部定点出现（2026-12-08 缺报且存在夜间巡测缺口），不能推断由单灯节能方案导致，保留核实灯杆归属建议。"
+    },
+    {
+      "name": "核查当晚报警频次",
+      "status": "completed",
+      "evidence": [
+        "当晚有效运行时段共核实 1 条独立回路断路报警记录，未达到 6 次及以上。"
+      ],
+      "conclusion": "未命中一晚上频繁报警。"
+    },
+    {
+      "name": "核查报警前大电流",
+      "status": "completed",
+      "evidence": [
+        "当晚首报前最大倍数采样为 2026-12-09T18:00:11，回路电流 0.73A，同回路历史采样额定值 0.73A，约为 1.0000 倍，未达 4 倍。"
+      ],
+      "conclusion": "报警前未出现回路额定电流 4 倍以上电流。"
+    },
+    {
+      "name": "现场核查原因",
+      "status": "completed",
+      "evidence": [
+        "报警关联采样 2026-12-10T04:15:03 为 0A（同支路总电流 1.66A，仅作参考），观测到首报前非零电流（0.53A）在报警时降为 0A。"
+      ],
+      "conclusion": "各判断节点均未命中，可能是正常灯具损坏或电缆损坏导致的回路断路及其他情况，建议派单由工区现场核实。"
+    }
+  ],
+  "conclusion": "本次回路 5-A-13 断路各判断节点均未命中，可能是正常灯具损坏或电缆损坏导致的回路断路及其他情况，建议派单由工区现场核实。限制说明：本报警共含 2 个回路，按顺序分析至第 1 个回路 5-A-13 得出结果后停止，其余回路 6-C-18 未再分析；历史计划未记录工作模式，本步采用当前支路台账（全夜灯）判定；该回路未关联灯杆无法读取节能方案，且 2026-12-08 存在夜间巡测缺口，不能据此判定已排除单灯方案影响。",
+  "suggestions": [
+    "通知工区现场核查回路 5-A-13 断路原因，重点检查电缆绝缘与接头、所带灯具负载、接线及保护装置动作情况，确认 04:00:03（0.53A）至 04:15:03（0A）电流消失原因。",
+    "核实回路 5-A-13 的灯杆归属与接线，补录或修正回路、灯杆与单灯控制器的关联关系（排查是否存在接线错位）。",
+    "核查 2026-12-08 夜间巡测数据缺口及 RTU 通信上报情况，并结合近 7 天多日在 04:15 前后准点断路的现象持续观察。"
+  ],
+  "checklist": [
+    "回路 5-A-13 电缆绝缘、接头及线路通断情况",
+    "回路 5-A-13 所带灯具及负载实际运行状态",
+    "回路保护装置（空开、熔断器）动作与接线状态",
+    "回路 5-A-13 与灯杆、单灯控制器关联台账及接线对应",
+    "2026-12-08 夜间 RTU 通信与巡测上报缺口原因"
+  ],
+  "alarm_tags": ["需派单"]
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <button class="page-nav-btn" data-goto="overview">← 上一章：总览与判定</button>
+        <button class="page-nav-btn" data-goto="rootcause">下一章：四大根因深度拆解 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: ROOT CAUSE ==================== -->
+    <section class="spa-page" id="page-rootcause">
+      <div class="page-head">
+        <h2>03 · 四大根因深度拆解</h2>
+        <p>把表象差异剥离干净，精准定位到每一行脚本源码、数据库返回特征与对话执行时间点。</p>
+      </div>
+
+      <div class="card">
+        <h3>根因 1：支路工作模式硬编码拒绝台账，导致 100% <code>blocked</code> 与真亮化灯漏判 <span class="badge red">P0 严重缺陷</span></h3>
+        <p>脚本作者希望防范“历史报警发生后，有人修改了支路工作模式台账”这一理论风险，因此在取数与归一化层做了双重封死：</p>
+        <ul>
+          <li><code>references/context.sql</code> 第 80 行直接写死：<code>'workMode', a.work_model_name, 'workModeEffectiveAtAlarm', false</code>；</li>
+          <li><code>references/context.sql</code> 第 147 行尝试从 <code>sl.r_onoff_real_time</code> 动态取 <code>to_jsonb(p)-&gt;&gt;'work_model_id'</code> 作为 <code>historical_work_mode</code>；</li>
+          <li><code>scripts/normalize.mjs</code> 第 108–109 行规定：只有 <code>workModeEffectiveAtAlarm === true</code> 或 <code>night.mode</code> 非空时，<code>data.mode</code> 才有效，否则恒为 <code>null</code>；</li>
+          <li><code>scripts/analyze.mjs</code> 第 96–100 行：<code>data.mode</code> 为 <code>null</code> 时，不仅永不命中 <code>/景观灯|亮化灯/</code>，还必然把第 2 步标成 <code>status: "blocked"</code>。</li>
+        </ul>
+        <div class="callout danger">
+          <strong>贺州线上实测后果：</strong>核查 <code>lighting-speedup</code> 账号 2026-12-10 当天全部 21 次运行（扣除 3 次读源码/未走完脚本，共 18 次实际跑通能力取数），<strong>18 / 18 次全部返回“报警时的有效支路工作模式缺少证据”</strong>，说明贺州业务库 <code>sl.r_onoff_real_time</code> 并未提供可用的 <code>work_model_id</code>。更致命的是，单元测试 <code>rtu-circuit-break.test.mjs</code> 第 37 行明确验证了：当仅有 <code>workMode: '亮化灯'</code> 时，脚本会直接跳过亮化灯分支，落入「现场核查原因 / 需派单」。也就是说，<strong>这套脚本一上线，所有亮化灯/景观灯断路报警都会被误判为需派单</strong>。
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>根因 2：脚本 0.88 秒跑完，模型为何多花 69 秒二次改写并改出矛盾？ <span class="badge amber">P1 流程与协议冲突</span></h3>
+        <p>还原会话 <code>08775aac</code> 的真实执行时间线（UTC <code>08:17:08</code> ~ <code>08:18:18</code>，共 70.2 秒）：</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-head"><span class="tl-time">00.0s ~ 18.0s</span><span class="tl-title">工具调用 #1 ~ #5：读 SKILL、多读 16KB 规则、写临时事实文件</span><span class="badge amber">可省 ~12s</span></div>
+            <p class="tl-desc">尽管 <code>SKILL.md</code> 写了“执行前无需读取详细规则”，模型仍然调用了 <code>list_directory</code> 和 <code>read_file</code> 读完 16KB 的 <code>references/decision-rules.md</code>，多塞进大量上下文。</p>
+          </div>
+          <div class="tl-item fast">
+            <div class="tl-head"><span class="tl-time">22.5s ~ 23.4s</span><span class="tl-title">工具调用 #6：执行 <code>node scripts/rtu-circuit-break.mjs run ...</code></span><span class="badge teal">仅耗时 0.88 秒！</span></div>
+            <p class="tl-desc">脚本通过蜂巢身份调用 <code>rtu.circuit-break.analysis-context</code> 完成预检、执行、轮询与本地决策，0.88 秒即输出完整 JSON。</p>
+          </div>
+          <div class="tl-item slow">
+            <div class="tl-head"><span class="tl-time">23.4s ~ 55.0s</span><span class="tl-title">大模型停顿 31.6 秒审视脚本输出，并用 #7 临时脚本校验改写版 JSON</span><span class="badge red">耗时 31.7s</span></div>
+            <p class="tl-desc">模型对照用户提示词协议发现：脚本第 7 步把前 6 步 13 条证据又重复堆了一遍；顶层 <code>conclusion</code> 缺回路号与限制说明；<code>checklist</code> 只有 3 个短语。于是模型决定抛弃“原样输出”指令，自己重写整份 JSON。</p>
+          </div>
+          <div class="tl-item slow">
+            <div class="tl-head"><span class="tl-time">55.1s ~ 70.2s</span><span class="tl-title">大模型输出改写后的最终 JSON（引入 2 处错误表述）</span><span class="badge red">耗时 15.2s</span></div>
+            <p class="tl-desc">改写时照抄了 <code>decision-rules.md</code> 的条件兜底句，在 <code>suggestions</code> 中误写入“补齐首报前的有效电流采样”（与第 3 步已查到 <code>04:00:03 / 0.53A</code> 矛盾）；又在 <code>conclusion</code> 中自加“暂作线上观察”，与“需派单现场核查”冲突。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>根因 3：能力层其实拉回了 7 天全量数据，但脚本没做“断档与 7 天规律”提炼 <span class="badge brand">P2 信息价值损失</span></h3>
+        <p>老版在查询 <code>sl.r_his_hitch_alarm</code> 和 <code>sl.r_his_coplog</code> 时发现了极有价值的现场规律：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>首报时间</th>
+                <th>末次时间</th>
+                <th>04:00 电流 → 04:15 电流</th>
+                <th>事实解读</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2026-12-03 ~ 12-07</td><td>每日 04:15:01~02</td><td>每日 06:45:01</td><td>0.52A → 0.00A</td><td>连续 5 天在 04:15 准点归零报警</td></tr>
+              <tr><td><strong>2026-12-08</strong></td><td><span class="diff-warn">无报警记录</span></td><td>—</td><td><span class="diff-bad">12-07 18:15 ~ 12-08 08:07 巡测记录 0 条</span></td><td><strong>14 小时巡测断档（次日 00:00 有通信失败报警）</strong></td></tr>
+              <tr><td>2026-12-09</td><td>04:15:01</td><td>06:45:01</td><td>0.52A → 0.00A</td><td>恢复上报后依然在 04:15 准点归零</td></tr>
+              <tr><td>2026-12-10（本次）</td><td>04:15:03</td><td>06:45:01</td><td>0.53A → 0.00A</td><td>再次在 04:15 准点归零</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout teal">
+          <strong>极好的消息（零额外查询成本）：</strong>检查 <code>references/context.sql</code> 第 113 行与第 125 行可以看到，能力层 <code>rtu.circuit-break.analysis-context</code> <strong>本来就已经拉回了报警前 7 天的 <code>history</code> 巡测数组和 <code>recentAlarms</code> 报警数组</strong>！只是 <code>scripts/normalize.mjs</code> 的 <code>dailyFirst()</code> 函数只循环了 <code>[0, 1, 2]</code> 三天，完全浪费了已经到手的另外 4 天数据。只要在纯 JS 里加十几行逻辑，<strong>耗时增加 0 毫秒</strong>就能把老版最受好评的洞察完整找回来。
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>根因 4：两次测试隔了 12 小时带来的客观数据差异 <span class="badge navy">非缺陷，无需修改</span></h3>
+        <ul>
+          <li>老版会话 <code>8c6cb259</code> 运行于 <code>2026-12-10 04:32:44</code>（首次报警 <code>04:15:03</code> 后仅 17 分钟），此时库里 <code>last_date</code> 刷新到 <code>04:30:01</code>；</li>
+          <li>新版会话 <code>08775aac</code> 运行于 <code>2026-12-10 16:17:08</code>（12 小时后），该报警持续到天亮关灯，库里 <code>last_date</code> 已更新为 <code>06:45:01</code>，而重放传入的报警快照里 <code>lastAlarmAt</code> 仍停留在 <code>04:15:03</code>；</li>
+          <li>新版脚本准确识别了“来源末次报警时间与传入快照不同，按来源记录列示”，且坚持用 <code>firstAlarmAt</code> 做方案比较和报警前电流基准，这部分完全符合规范。</li>
+        </ul>
+      </div>
+
+      <div class="page-nav">
+        <button class="page-nav-btn" data-goto="compare">← 上一章：三方回答逐项对比</button>
+        <button class="page-nav-btn" data-goto="solution">下一章：代码级修改方案 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: SOLUTION ==================== -->
+    <section class="spa-page" id="page-solution">
+      <div class="page-head">
+        <h2>04 · 代码级修改方案（可直接落地）</h2>
+        <p>本次修复<strong>完全不需要改数据库、不需要改能力层 Java 服务端</strong>，仅修改技能包内的 <code>scripts/normalize.mjs</code>、<code>scripts/analyze.mjs</code>、<code>SKILL.md</code> 与 <code>scripts/rtu-circuit-break.test.mjs</code> 四个文件即可闭环解决全部问题。</p>
+      </div>
+
+      <div class="card">
+        <h3>方案一（P0 必改）：修复支路工作模式回退 + 增加计数完整性与 7 天断档辅助函数 <span class="badge red">scripts/normalize.mjs</span></h3>
+        <p><strong>核心改动说明：</strong></p>
+        <ol>
+          <li><strong>工作模式三级优先级</strong>：<code>historical</code>（历史计划表 <code>night.mode</code>）→ <code>effective</code>（明确标记生效的 <code>workModeEffectiveAtAlarm</code>）→ <code>ledger_fallback</code>（当前支路台账 <code>circuit.workMode</code>）；只有三者均为空时才归为 <code>missing</code>。这样在贺州无历史字段时，亮化灯正常命中、全夜灯正常 <code>completed</code>，同时保留来源标识供证据透明披露。</li>
+          <li><strong>区分“共 N 条”与“至少 N 条”</strong>：返回 <code>countComplete</code> 布尔值，当晚记录完整时输出“共 N 条”，只有记录缺口且已 ≥6 条时才输出“至少 N 条”。</li>
+          <li><strong>零成本补回 P2 洞察</strong>：新增纯 JS 函数 <code>missingNightTelemetryDays()</code>（检测缺报日夜间窗口内巡测条数是否为 0）和 <code>weeklySameTimeDays()</code>（统计近 7 天中在首报时刻 ±959 秒内出现同回路断路报警的其它天数）。</li>
+        </ol>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-head-meta">scripts/normalize.mjs · 关键片段改造（替换第 108–156 行）</span>
+            <button class="copy-btn" data-copy="code-normalize">复制代码</button>
+          </div>
+          <pre><code id="code-normalize">  // 1) 工作模式三级取值：历史生效模式 > 明确生效配置 > 当前支路台账回退
+  const ledgerMode = typeof context.circuit.workMode === 'string' && context.circuit.workMode.trim()
+    ? context.circuit.workMode.trim()
+    : null;
+  let mode = null;
+  let modeSource = 'missing';
+  if (night?.mode && night.windows.some(w => inWindow(first, w))) {
+    mode = night.mode;
+    modeSource = 'historical';
+  } else if (context.circuit.workModeEffectiveAtAlarm === true && ledgerMode) {
+    mode = ledgerMode;
+    modeSource = 'effective';
+  } else if (ledgerMode) {
+    mode = ledgerMode;
+    modeSource = 'ledger_fallback';
+  }
+
+  // 2) 当晚报警频次计数：保留完整度标记，避免完整核实时误写“至少 1 条”
+  const alarms = rows(context.recentAlarms);
+  let count = null;
+  let countComplete = false;
+  if (night && context.alarmsComplete === true && Array.isArray(context.recentAlarms)) {
+    const confirmed = new Set();
+    let complete = true;
+    for (const alarm of alarms) {
+      if (!inWindow(instant(alarm.firstAlarmAt), night)) continue;
+      const at = instant(alarm.sampleAt);
+      if (!alarm.alarmNo || alarm.sampleValid !== true || !inWindow(at, night)) {
+        complete = false;
+      } else if (alarm.actualOn === true && night.windows.some(window => inWindow(at, window))) {
+        confirmed.add(alarm.alarmNo);
+      }
+    }
+    if (complete || confirmed.size >= 6) {
+      count = confirmed.size;
+      countComplete = complete;
+    }
+  }
+
+  const nextDay = night ? date(dayStart(night.day) + DAY) : date(first + DAY);
+  const nextWindows = daily.get(nextDay)?.windows ?? [];
+  const clearedAt = instant(context.clearedAt);
+  const future = rows(context.nextLightingSamples);
+  const cleared = String(context.sourceStatus) === '2' && future.length < 2001
+    && future.some(sample => valid(sample) && sample.actualOn === true && amps(sample.current) > 0
+      && clearedAt <= instant(sample.at) && nextWindows.some(w => inWindow(instant(sample.at), w)));
+  const annotatedHistory = rows(context.history).map(annotate);
+  return {
+    mode, modeSource, night, daily, alarms, count, countComplete, cleared,
+    future: future.map(annotate),
+    history: annotatedHistory,
+    alarmSample: annotate(context.alarmSample),
+    plan: lampPlan(context, first),
+  };
+}
+
+export function dailyFirst(alarms, first) {
+  const earliest = new Map();
+  for (const alarm of alarms) {
+    const at = instant(alarm.firstAlarmAt);
+    if (!Number.isFinite(at) || at > first) continue;
+    const day = date(at);
+    earliest.set(day, Math.min(at, earliest.get(day) ?? Infinity));
+  }
+  return [0, 1, 2].map(offset => {
+    const expected = first - offset * DAY;
+    const day = date(expected), at = earliest.get(day);
+    let delta = (at ?? NaN) - expected;
+    if (delta > DAY / 2) delta -= DAY;
+    if (delta < -DAY / 2) delta += DAY;
+    return { day, at, delta, match: Math.abs(delta) <= WINDOW };
+  });
+}
+
+// 3) P2 纯 JS 零额外查询成本：检测缺报日是否存在夜间巡测数据缺口
+export function missingNightTelemetryDays(history, daily, first, missingDays) {
+  const gapDays = [];
+  for (const day of missingDays) {
+    const expected = instant(day + 'T' + display(first).slice(11));
+    if (!Number.isFinite(expected)) continue;
+    // 找到包含 expected 时刻的夜间窗口（跨午夜通常归属前一日计划），否则回退为前后 2 小时窗口
+    const prev = date(dayStart(day) - DAY);
+    const candidates = [daily.get(prev), daily.get(day)].filter(Boolean).flatMap(d => d.windows);
+    const matched = candidates.find(w => inWindow(expected, w));
+    const winStart = matched ? matched.start : expected - 2 * 3_600_000;
+    const winEnd = matched ? matched.end : expected + 2 * 3_600_000;
+    const hasSample = history.some(item => {
+      const at = instant(item?.at);
+      return item?.valid === true && at >= winStart && at < winEnd;
+    });
+    if (!hasSample) gapDays.push(day);
+  }
+  return gapDays;
+}
+
+// 4) P2 纯 JS 零额外查询成本：统计 7 天窗口内（不含最近 3 天之外/或含其余日期）在首报时刻 ±959s 内同点报警天数
+export function weeklySameTimeDays(alarms, first) {
+  const earliest = new Map();
+  const today = date(first);
+  for (const alarm of alarms) {
+    const at = instant(alarm.firstAlarmAt);
+    if (!Number.isFinite(at) || at > first) continue;
+    const day = date(at);
+    if (day === today) continue;
+    earliest.set(day, Math.min(at, earliest.get(day) ?? Infinity));
+  }
+  const hitDays = [];
+  for (const [day, at] of earliest) {
+    const diffDays = Math.round((dayStart(today) - dayStart(day)) / DAY);
+    const expected = first - diffDays * DAY;
+    let delta = at - expected;
+    if (delta > DAY / 2) delta -= DAY;
+    if (delta < -DAY / 2) delta += DAY;
+    if (Math.abs(delta) <= WINDOW) hitDays.push(day);
+  }
+  return hitDays.sort();
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>方案二（P1 必改）：重构 <code>analyze.mjs</code>，消除冗余步骤、精准生成结论/限制/建议 <span class="badge amber">scripts/analyze.mjs</span></h3>
+        <p><strong>核心改动说明：</strong></p>
+        <ul>
+          <li><strong>去掉重复堆砌 15 条证据的终结步骤</strong>：保留业务分支名作为最终步骤名（如 <code>亮化灯</code>、<code>系统初始化或电缆刚上线</code>、<code>现场核查原因</code>，与现有单测及业务规范完全兼容），但 <code>finish()</code> 只写入当前节点本身的新增证据，不再把前序所有步骤的 <code>evidence</code> 重复抄写一遍。</li>
+          <li><strong>顶层 <code>conclusion</code> 100% 符合协议</strong>：第一句严格一句话交代目标回路 + 原因 + 建议（≤150 字，无矛盾措辞）；第二句由 <code>buildLimitations()</code> 按真实存在的缺口动态拼接（其余未分析回路清单、工作模式台账回退说明、未关联灯杆说明、夜间巡测缺口）。</li>
+          <li><strong>按实测事实动态生成 <code>suggestions</code> 与 <code>checklist</code></strong>：带入具体回路号（如 <code>5-A-13</code>）与电流跌落值（<code>0.53A → 0A</code>）；<strong>仅在真正缺少采样或额定电流时</strong>才输出“补齐采样/额定电流”建议，根除自相矛盾。</li>
+        </ul>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-head-meta">scripts/analyze.mjs · 关键分支与输出组装改造（替换第 71–194 行）</span>
+            <button class="copy-btn" data-copy="code-analyze">复制代码</button>
+          </div>
+          <pre><code id="code-analyze">import {
+  amps, dailyFirst, date, DAY, display, instant,
+  missingNightTelemetryDays, normalize, operating, weeklySameTimeDays, WINDOW,
+} from './normalize.mjs';
+
+  // ...（第 1–70 行前置校验保持不变）...
+
+  const rtuLabel = current.deviceName || facts.deviceName || source.deviceId;
+  const remainingTuples = ordered.slice(circuit.ordinal);
+  const introEvidence = [
+    `RTU ${rtuLabel}，报警列出回路 ${ordered.join('、')}，本次分析第 ${circuit.ordinal} 个回路 ${circuit.tuple}。`,
+    `首次报警 ${display(first)}，末次报警 ${source.lastAlarmAt ?? '未确认'}${facts.lastAlarmAt != null && !sameTime(facts.lastAlarmAt, source.lastAlarmAt) ? '（与传入快照不同，按来源记录列示）' : ''}；方案时间及报警前电流以首次报警为基准。`,
+  ];
+  if (ordered.length > 1) {
+    const remainder = remainingTuples.length ? `，其余回路 ${remainingTuples.join('、')} 未再分析` : '';
+    introEvidence.push(`报警共列出 ${ordered.length} 个回路，分析到第 ${circuit.ordinal} 个回路（${circuit.tuple}）得出结果后停止${remainder}。`);
+  }
+
+  const steps = [step('核对报警对象与回路定位', `来源报警与回路 ${circuit.tuple} 核对一致，进入逐项分支判断。`, introEvidence)];
+  const suggestions = [];
+  const checklist = [];
+  const limitations = [];
+  if (remainingTuples.length) {
+    limitations.push(`本报警共含 ${ordered.length} 个回路，按顺序分析至第 ${circuit.ordinal} 个回路 ${circuit.tuple} 得出结果后停止，其余回路 ${remainingTuples.join('、')} 未再分析`);
+  }
+
+  function composeConclusion(firstSentence) {
+    return limitations.length ? `${firstSentence}限制说明：${limitations.join('；')}。` : firstSentence;
+  }
+  function finish(stepName, stepConclusion, stepEvidence, key, firstSentence, extraSuggestions = [], extraChecklist = []) {
+    if (stepName) steps.push(step(stepName, stepConclusion, stepEvidence, 'completed'));
+    return {
+      steps,
+      conclusion: composeConclusion(firstSentence),
+      suggestions: [...suggestions, ...extraSuggestions],
+      checklist: [...checklist, ...extraChecklist],
+      alarm_tags: TYPES[key],
+    };
+  }
+  function examined(name, text, items, complete) {
+    steps.push(step(name, text, items, complete ? 'completed' : 'blocked'));
+  }
+
+  const data = normalize(current, first);
+
+  // 第 2 步：支路工作模式（支持当前台账安全回退）
+  const modeNote = data.modeSource === 'historical' || data.modeSource === 'effective'
+    ? `报警时段生效的支路工作模式为${data.mode}。`
+    : data.modeSource === 'ledger_fallback'
+      ? `历史支路计划未记录工作模式字段，回退采用当前支路台账工作模式：${data.mode}。`
+      : '未能取得报警时段及当前台账的支路工作模式。';
+  if (data.modeSource === 'ledger_fallback') {
+    limitations.push(`历史计划未记录工作模式，本步采用当前支路台账（${data.mode}）判定`);
+  } else if (data.modeSource === 'missing') {
+    limitations.push('支路工作模式缺失，按类型不明处理');
+  }
+  if (data.mode && /景观灯|亮化灯/.test(data.mode)) {
+    return finish(
+      '亮化灯',
+      `支路工作模式为${data.mode}，属于亮化灯，按规则停止后续分析。`,
+      [modeNote],
+      'landscape',
+      `本次回路 ${circuit.tuple} 所属支路工作模式为${data.mode}（属于亮化灯），无需派单、保持运行观察即可。`,
+      ['无需关注与派单，保持运行观察即可。'],
+    );
+  }
+  examined(
+    '核查支路工作模式',
+    data.mode ? `支路工作模式为${data.mode}，不属于亮化灯，继续核查报警前一周运行历史。` : '支路工作模式缺失，按类型不明处理，继续核查报警前一周运行历史。',
+    [modeNote],
+    Boolean(data.mode),
+  );
+
+  // 第 3 步：报警前一周运行历史
+  const week = first - 7 * DAY;
+  const historyComplete = current.historyComplete === true && Array.isArray(current.history)
+    && data.history.every(item => instant(item?.at) >= week && instant(item?.at) < first);
+  const history = historyComplete ? data.history.filter(operating).sort((a, b) => instant(a.at) - instant(b.at)) : [];
+  const onlyOff = data.history.length > 0 && data.history.every(item =>
+    item?.valid === true && item.plannedOn === false && item.actualOn === false && amps(item.current) === 0);
+  const range = `七日查询窗口 ${display(week)} 至 ${display(first)}（不含首报）。`;
+  const rating = amps(circuit.ratedCurrent);
+  if (historyComplete && current.directRoadHasPositive !== true && (data.history.length === 0 || onlyOff)) {
+    const ratingNote = rating ? `当前台账回路额定电流 ${rating}A。` : '该回路未配置或未查到有效回路额定电流。';
+    return finish(
+      '系统初始化或电缆刚上线',
+      '报警前一周无该回路有效运行电流记录，命中系统初始化或电缆刚上线分支。',
+      [range + (onlyOff ? '仅有正常关灯时段的零值。' : '查询成功，未查到该回路电流采样。'), ratingNote],
+      'newLoad',
+      `本次回路 ${circuit.tuple} 报警前一周无有效电流运行历史，符合系统初始化或电缆刚上线特征，建议派单由工区核实是否新增负载及运行情况。`,
+      [`通知工区现场核实回路 ${circuit.tuple} 是否新增负载及实际运行情况${rating ? '' : '，并补齐台账回路额定电流、核查采集与接线'}。`],
+      [`回路 ${circuit.tuple} 现场负载与运行状态`, `回路 ${circuit.tuple} 台账额定电流及采集接线`],
+    );
+  }
+  const before = history.at(-1);
+  const historyEvidence = [range, before
+    ? `窗口内存在有效运行电流记录，首报前最近一次有效运行采样为 ${before.at}，回路 ${circuit.tuple} 电流 ${amps(before.current)}A。`
+    : '缺少首报前有效运行采样或七日窗口覆盖不完整。'];
+  if (!before && current.directRoadHasPositive === true) {
+    historyEvidence.push('同回路明细存在正电流，需核实明细与相巡测的运行状态和采样口径。');
+  }
+  examined('核查报警前一周运行历史', before ? '报警前一周存在有效运行电流历史，不属于系统初始化或电缆刚上线。' : '未能确认一周内有无有效运行历史。', historyEvidence, Boolean(before));
+
+  // 第 4 步：单灯方案触发（含未关联灯杆的 3 天判定 + 7 天断档与同点规律线索）
+  const incomplete = circuit.lampRelation === 'UNLINKED' || circuit.lampRelation === 'INCOMPLETE';
+  const low = before && amps(before.current) < 5;
+  const planEvidence = [];
+  let gapDays = [];
+  let weeklyHits = [];
+  if (incomplete) {
+    limitations.push(`回路 ${circuit.tuple} 未关联灯杆或关联不完整，无法读取所带灯的节能方案时间点`);
+    planEvidence.push(`回路 ${circuit.tuple} 未关联灯杆或灯杆、单灯控制器关联不完整，无法读取所带灯的节能方案时间点。`);
+    suggestions.push(`核实回路 ${circuit.tuple} 的灯杆归属与接线，补录或修正回路、灯杆与单灯控制器的关联关系（排查是否存在接线错位）。`);
+    checklist.push(`回路 ${circuit.tuple} 与灯杆、单灯控制器关联台账及接线对应`);
+    if (before) planEvidence.push(`替代条件一：首报前最近有效回路电流 ${amps(before.current)}A，${low ? '小于 5A，成立' : '不小于 5A，不成立'}。`);
+    if (current.alarmsComplete === true && Array.isArray(current.recentAlarms)) {
+      const days = dailyFirst(data.alarms, first);
+      planEvidence.push(`替代条件二：${days.map(day => day.at === undefined
+        ? `${day.day} 缺少回路首报记录`
+        : `${display(day.at)} 首报偏差 ${day.delta / 1000} 秒（${day.match ? '命中' : '超出'}）`).join('；')}。`);
+      if (low && days.every(day => day.match)) {
+        return finish(
+          '单灯方案触发报警（灯杆关联待核实）',
+          '首报前电流小于 5A 且最近 3 天同点首报，推断可能由单灯节能方案导致，建议现场核实灯杆归属。',
+          planEvidence,
+          'unlinked',
+          `本次回路 ${circuit.tuple} 未关联灯杆但首报前电流小于 5A 且最近 3 天定点首报，推断可能由单灯节能方案触发，建议运维现场核实灯杆归属与接线。`,
+          [`核对回路 ${circuit.tuple} 所带灯具的节能方案及断路报警是否随方案切换出现。`],
+          [`回路 ${circuit.tuple} 所带灯具节能方案与断路报警时点对应关系`],
+        );
+      }
+      // P2：不改变 3 天规则，补充缺报日巡测断档与近 7 天同点报警线索
+      const missingDays = days.filter(d => d.at === undefined).map(d => d.day);
+      gapDays = missingNightTelemetryDays(data.history, data.daily, first, missingDays);
+      weeklyHits = weeklySameTimeDays(data.alarms, first);
+      const hints = [];
+      if (gapDays.length) {
+        hints.push(`${gapDays.join('、')} 对应夜间时段无有效巡测采样（存在巡测数据缺口）`);
+        limitations.push(`${gapDays.join('、')} 存在夜间巡测数据缺口，不能据此判定已排除单灯方案影响`);
+      }
+      if (weeklyHits.length >= 2) {
+        hints.push(`近 7 天内另有 ${weeklyHits.length} 天（${weeklyHits.join('、')}）在首报时刻前后 15 分钟内触发同回路断路报警`);
+      }
+      if (hints.length) planEvidence.push(`补充线索：${hints.join('；')}。`);
+    } else planEvidence.push('缺少完整的逐日报警记录。');
+  } else if (data.plan) {
+    const diffs = data.plan.map(point => ({ ...point, delta: point.at - first }));
+    planEvidence.push(...diffs.map(point => `方案${point.name}的${point.period} ${display(point.at)}${date(point.at) === date(first) ? '' : '（跨日）'}，相对首报 ${point.delta >= 0 ? '+' : ''}${point.delta / 1000} 秒，${Math.abs(point.delta) <= WINDOW ? '命中' : '超出'}时间窗口。`));
+    if (before) planEvidence.push(`首报前最近有效回路电流 ${amps(before.current)}A，${low ? '小于 5A' : '不小于 5A'}。`);
+    if (low && diffs.some(point => Math.abs(point.delta) <= WINDOW)) {
+      planEvidence.push(data.cleared ? '目标支路次日亮灯运行时确认报警已解除。' : '目标支路次日亮灯时的解除情况尚未确认。');
+      return data.cleared
+        ? finish('单灯方案触发报警（次日亮灯时报警解除）', '满足单灯方案触发条件且次日亮灯已解除。', planEvidence, 'plan',
+          `本次回路 ${circuit.tuple} 断路由单灯方案触发且次日亮灯已解除，无需派单，建议【重取分时段额定电流】。`,
+          ['建议【重取分时段额定电流】，并复核单灯方案与回路断路检测的配合关系。'])
+        : finish('单灯方案触发报警（待次日观察）', '满足单灯方案触发条件，待次日亮灯观察是否自动解除。', planEvidence, 'plan',
+          `本次回路 ${circuit.tuple} 断路疑似由单灯方案触发，无需派单，建议次日开灯后观察是否自动解除。`,
+          ['请运维团队在目标支路次日开灯后核实是否再次报警及是否自动解除。']);
+    }
+  } else planEvidence.push('缺少已下发且覆盖该回路单灯的完整方案时间点。');
+
+  examined(
+    '核查是否由单灯方案触发',
+    incomplete
+      ? `未关联灯杆且未能满足最近 3 天定点出现条件${gapDays.length ? `（${gapDays.join('、')} 缺报且存在夜间巡测缺口）` : ''}，不能推断由单灯节能方案导致，保留核实灯杆归属建议。`
+      : '未能确认单灯方案触发，继续核查当晚报警频次。',
+    planEvidence,
+    Boolean(before && (data.plan || (incomplete && current.alarmsComplete === true))),
+  );
+
+  // 第 5 步：当晚报警频次（区分“共 N 条”与“至少 N 条”）
+  const sample = data.alarmSample;
+  const sampleValid = operating(sample) && sample.belongsToAlarm === true;
+  if (data.count >= 6 && sampleValid) {
+    const flash = amps(sample.current) < 3;
+    return finish(
+      '一晚上频繁报警',
+      flash ? '当晚频繁小电流报警，疑似闪灯或外接用电。' : '当晚频繁报警且报警时电流不低于 3A，疑似外接用电。',
+      [`当晚有效运行时段${data.countComplete ? '共' : '至少'}核实 ${data.count} 条独立报警，报警对应采样 ${sample.at} 为 ${amps(sample.current)}A。`],
+      flash ? 'flash' : 'frequency',
+      flash
+        ? `本次回路 ${circuit.tuple} 当晚频繁小电流断路，疑似灯具闪灯或外接用电，建议派单由运维核查负载与接线。`
+        : `本次回路 ${circuit.tuple} 当晚频繁断路且报警时电流不低于 3A，疑似存在外接用电，建议派单由运维核查负载与接线。`,
+      [`通知运维团队核查回路 ${circuit.tuple} 外接负载、接线与保护配合${flash ? '，并核实灯具闪灯情况' : ''}。`],
+      [`回路 ${circuit.tuple} 外接负载与接线情况`, `回路保护配合${flash ? '及灯具闪灯状态' : ''}`],
+    );
+  }
+  const countNote = data.count == null
+    ? '当晚计划、投入状态或报警记录覆盖不足。'
+    : `当晚有效运行时段${data.countComplete ? '共' : '至少'}核实 ${data.count} 条独立回路断路报警记录，未达到 6 次及以上${sampleValid ? '' : '（缺少本报警对应有效电流采样）'}。`;
+  examined('核查当晚报警频次', '未命中一晚上频繁报警。', [countNote], data.count !== null && data.count < 6);
+
+  // 第 6 步：报警前 4 倍大电流 + 报警关联电流变化（不再额外堆叠冗余第 7 步）
+  let max;
+  for (const item of history) {
+    const at = instant(item.at), rated = amps(item.ratedCurrent);
+    if (!data.night || at < data.night.start || at >= data.night.end || item.ratingConfirmed !== true || !rated) continue;
+    const currentA = amps(item.current);
+    if (!max || currentA / rated > max.currentA / max.rated) max = { item, rated, currentA };
+  }
+  const ratingEvidence = [
+    max
+      ? `当晚首报前最大倍数采样为 ${max.item.at}，回路电流 ${max.currentA}A，同回路历史采样额定值 ${max.rated}A，约为 ${(max.currentA / max.rated).toFixed(4)} 倍，${max.currentA >= max.rated * 4 ? '已达 4 倍' : '未达 4 倍'}。`
+      : '缺少可比的当晚首报前采样或有效历史回路额定电流。',
+  ];
+  if (max && max.currentA >= max.rated * 4) {
+    return finish(
+      '报警前出现回路额定电流4倍以上电流',
+      '报警前出现达到回路额定电流 4 倍以上的大电流，疑似电缆短路。',
+      ratingEvidence,
+      'short',
+      `本次回路 ${circuit.tuple} 报警前出现达到历史额定电流 4 倍以上的大电流，疑似电缆短路，建议派单由工区现场核实。`,
+      [`通知工区现场核查回路 ${circuit.tuple} 电缆、线路绝缘及保护装置动作情况（疑似电缆短路）。`],
+      [`回路 ${circuit.tuple} 电缆绝缘与短路点排查`, `回路保护装置动作记录`],
+    );
+  }
+  examined('核查报警前大电流', '报警前未出现回路额定电流 4 倍以上电流。', ratingEvidence, Boolean(max));
+
+  const onsiteEvidence = [];
+  if (sampleValid) {
+    const currentA = amps(sample.current), branch = amps(sample.branchCurrent);
+    onsiteEvidence.push(
+      `报警关联采样 ${sample.at} 为 ${currentA}A${branch === null ? '' : `（同支路总电流 ${branch}A，仅作参考）`}${before && currentA === 0
+        ? (amps(before.current) > 0 ? `，观测到首报前非零电流（${amps(before.current)}A）在报警时降为 0A` : '，首报前与报警关联采样均为 0A')
+        : ''}。`,
+    );
+  } else {
+    onsiteEvidence.push('缺少与本报警及实际投入状态对应的电流采样。');
+  }
+
+  // 动态组装贴合事实的最终建议与核查清单（不盲目追加“补齐采样”）
+  const finalSuggestions = [
+    `通知工区现场核查回路 ${circuit.tuple} 断路原因，重点检查电缆绝缘与接头、所带灯具负载、接线及保护装置动作情况${before && sampleValid && amps(sample.current) === 0 && amps(before.current) > 0 ? `，确认 ${before.at}（${amps(before.current)}A）至 ${sample.at}（0A）电流消失原因` : ''}。`,
+  ];
+  const finalChecklist = [
+    `回路 ${circuit.tuple} 电缆绝缘、接头及线路通断情况`,
+    `回路 ${circuit.tuple} 所带灯具及负载实际运行状态`,
+    `回路保护装置（空开、熔断器）动作与接线状态`,
+  ];
+  if (!before || !max) {
+    finalSuggestions.push(`核实回路 ${circuit.tuple} 台账额定电流及采集配置，补齐首报前有效电流采样。`);
+    finalChecklist.push(`回路 ${circuit.tuple} 额定电流台账与电流采集配置`);
+  }
+  if (gapDays.length || weeklyHits.length >= 2) {
+    finalSuggestions.push(
+      `${gapDays.length ? `核查 ${gapDays.join('、')} 夜间巡测数据缺口及 RTU 通信上报情况` : ''}${gapDays.length && weeklyHits.length >= 2 ? '，并' : ''}${weeklyHits.length >= 2 ? `结合近 7 天另有 ${weeklyHits.length} 天在首报相近时刻触发同回路断路的现象持续观察` : ''}。`,
+    );
+    if (gapDays.length) finalChecklist.push(`${gapDays.join('、')} 夜间 RTU 通信与巡测上报缺口原因`);
+  }
+
+  return finish(
+    '现场核查原因',
+    '各判断节点均未命中，可能是正常灯具损坏或电缆损坏导致的回路断路及其他情况，建议派单由工区现场核实。',
+    onsiteEvidence,
+    'onsite',
+    `本次回路 ${circuit.tuple} 断路各判断节点均未命中，可能是正常灯具损坏或电缆损坏导致的回路断路及其他情况，建议派单由工区现场核实。`,
+    finalSuggestions,
+    finalChecklist,
+  );
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>方案三（P1 配套）：收紧 <code>SKILL.md</code>，杜绝模型多读规则与二次改写 <span class="badge teal">SKILL.md</span></h3>
+        <p>将 <code>SKILL.md</code> 的执行指令改为强约束，明确<strong>禁止预读 <code>references/decision-rules.md</code>、禁止列出目录、禁止改写脚本标准输出 JSON、禁止使用临时文件</strong>（直接通过管道或标准输入交给 <code>run -</code> 即可省掉 <code>write_file</code> 这一步）。</p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-head-meta">SKILL.md · 精简强化版执行说明</span>
+            <button class="copy-btn" data-copy="code-skill">复制内容</button>
+          </div>
+          <pre><code id="code-skill">## Node.js 执行入口（严格遵循，禁止绕行）
+
+收到 RTU 回路断路报警事实或来源报警编号后，**不要列出目录、不要读取 `references/decision-rules.md` 或任何脚本源码、不要创建临时文件**，直接用一次 shell 工具调用执行：
+
+```sh
+node /实际技能目录/scripts/rtu-circuit-break.mjs run - &lt;&lt;'EOF'
+{"number":"rha123", ...本轮完整报警事实JSON...}
+EOF
+```
+
+（若仅收到来源编号，直接运行 `node /实际技能目录/scripts/rtu-circuit-break.mjs run rha123`。）
+
+### 输出要求
+
+1. **调用方要求 JSON 输出协议时**：脚本标准输出已严格满足五字段 JSON 协议（含首句格式、限制说明、字段类型与合法标签），**必须将脚本 stdout 的 JSON 逐字原样作为最终回答**——禁止增删步骤、禁止改写措辞、禁止再跑校验脚本、禁止在 JSON 前后输出“我先读取该 Skill”等任何文字或 Markdown 围栏。
+2. **脚本返回 `blocked` 时**：直接原样输出该 JSON，禁止重试取数或自行拼接证据。
+3. **仅在用户普通自然语言追问规则细节或要求人工解读时**，才按需查阅 `references/decision-rules.md`。</code></pre>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <button class="page-nav-btn" data-goto="rootcause">← 上一章：四大根因深度拆解</button>
+        <button class="page-nav-btn" data-goto="verify">下一章：回归测试与验收清单 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: VERIFY ==================== -->
+    <section class="spa-page" id="page-verify">
+      <div class="page-head">
+        <h2>05 · 回归测试与上线验收清单</h2>
+        <p>修改完成后，先跑本地 Node.js 单元测试验证全部边界，再到贺州联调环境抽测 8 类典型报警，全部通过后再将 <code>lighting-speedup</code> 技能同步至正式 <code>lighting</code> 账号。</p>
+      </div>
+
+      <div class="card">
+        <h3>1. 单元测试更新与新增用例（<code>scripts/rtu-circuit-break.test.mjs</code>） <span class="badge brand">node --test</span></h3>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="code-head-meta">scripts/rtu-circuit-break.test.mjs · 替换第 32–38 行并补充回归测试</span>
+            <button class="copy-btn" data-copy="code-test">复制代码</button>
+          </div>
+          <pre><code id="code-test">// 1) 历史模式优先；历史缺省时允许回退当前支路台账命中亮化灯，非亮化灯不得 blocked
+test('historical mode takes priority; ledger workMode falls back cleanly without blocking', () => {
+  const histHit = analyzeSource(source({ branchPlans: [{ ...branchPlan('2026-12-06'), historical_work_mode: '创业路景观灯' }] }));
+  assert.equal(branch(histHit), '亮化灯');
+  assert.deepEqual(histHit.alarm_tags, ['无需关注', '无需派单', '现场原因', '城市亮化灯', 'AI处理']);
+  assert.equal(histHit.steps.length, 2);
+
+  const ledgerHit = analyzeSource(source({}, { workMode: '亮化灯' }));
+  assert.equal(branch(ledgerHit), '亮化灯');
+  assert.deepEqual(ledgerHit.alarm_tags, ['无需关注', '无需派单', '现场原因', '城市亮化灯', 'AI处理']);
+  assert.match(ledgerHit.conclusion, /当前支路台账（亮化灯）/);
+
+  const ledgerNormal = analyzeSource(source({}, { workMode: '全夜灯' }));
+  assert.equal(ledgerNormal.steps[1].status, 'completed');
+  assert.equal(branch(ledgerNormal), '现场核查原因');
+  assert.deepEqual(ledgerNormal.alarm_tags, ['需派单']);
+  assert.equal(ledgerNormal.steps.at(-1).evidence.length, 1); // 终结步不再重复堆砌前序 13 条证据
+});
+
+// 2) 未关联灯杆缺报日存在夜间巡测断档 + 7 天同点规律补充线索
+test('unlinked circuit surfaces missing-day telemetry gap and weekly same-time pattern', () => {
+  const reports = [
+    '2026-12-06T23:15:59', '2026-12-05T23:15:55',
+    // 2026-12-04 缺报
+    '2026-12-03T23:15:50', '2026-12-02T23:15:52',
+  ].map(firstAlarmAt => ({ firstAlarmAt }));
+  const res = analyzeSource(source({ recentAlarms: reports }, { lampRelation: 'UNLINKED', workMode: '全夜灯' }));
+  assert.deepEqual(res.alarm_tags, ['需派单']);
+  const planStep = res.steps.find(s => s.name === '核查是否由单灯方案触发');
+  assert.match(planStep.evidence.join(' '), /2026-12-04.*巡测数据缺口/);
+  assert.match(planStep.evidence.join(' '), /近 7 天内另有 3 天/);
+  // 首报前有效采样齐全时，不应输出矛盾的“补齐首报前有效电流采样”
+  assert.doesNotMatch(res.suggestions.join(' '), /补齐首报前/);
+});
+
+// 3) 当晚报警完整核实时输出“共 1 条”而非“至少 1 条”
+test('complete night alarm count reports exact count instead of at-least', () => {
+  const res = analyzeSource(source({
+    recentAlarms: [{ alarmNo: 'rha1', firstAlarmAt: facts.firstAlarmAt, sampleAt: facts.firstAlarmAt, sampleValid: true, actualOn: true }],
+  }, { workMode: '全夜灯' }));
+  const freqStep = res.steps.find(s => s.name === '核查当晚报警频次');
+  assert.match(freqStep.evidence[0], /共核实 1 条/);
+});</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. 贺州联调环境回归验收矩阵 <span class="badge teal">点击可勾选验收进度</span></h3>
+        <p>上传修复后的技能包到 <code>lighting-speedup</code> 后，按以下 8 类场景各抽 1 条真实报警复测，全部勾选即达到替换标准：</p>
+        <ul class="check-list" id="verifyChecklist">
+          <li><input type="checkbox"><span class="chk-text"><strong>场景 1 · 原样本复测（<code>rha1246086521400987648</code>）：</strong>全部步骤 <code>completed</code>（无 <code>blocked</code>）、终结步无重复证据堆砌、无“补齐采样”矛盾建议、明确提示 12-08 夜间巡测缺口与 7 天同点规律、总耗时 ≤ 15 秒。</span></li>
+          <li><input type="checkbox"><span class="chk-text"><strong>场景 2 · 真实亮化灯/景观灯报警：</strong>成功回退当前支路台账命中「亮化灯」分支，直接停止并返回 5 项免派单标签（<code>无需关注/无需派单/现场原因/城市亮化灯/AI处理</code>）。</span></li>
+          <li><input type="checkbox"><span class="chk-text"><strong>场景 3 · 系统初始化 / 电缆刚上线（7 日无有效运行电流）：</strong>正确命中并返回 <code>需派单/初步判断原因/疑似新增负载</code>；额定电流缺失时不改走否分支。</span></li>
+          <li><input type="checkbox"><span class="chk-text"><strong>场景 4 · 单灯方案触发（次日已解除 &amp; 待次日观察）：</strong>列出全部方案时间点与秒级偏差；已解除输出 <code>【重取分时段额定电流】</code>，待次日观察不输出该标记但保持同一组免派单标签。</span></li>
+          <li><input type="checkbox"><span class="chk-text"><strong>场景 5 · 未关联灯杆且连续 3 天定点（±959s）：</strong>命中推断分支，返回 <code>需派单/初步判断原因/疑似灯杆归属错误</code> 并立即停止后续步骤。</span></li>
+          <li><input type="checkbox"><span class="chk-text"><strong>场景 6 · 一晚频繁报警（≥6 次，区分 &lt;3A 与 ≥3A）：</strong>分别输出 <code>疑似外接电+疑似闪灯</code> 与 <code>疑似外接电</code>。</span></li>
+          <li><input type="checkbox"><span class="chk-text"><strong>场景 7 · 报警前 4 倍历史额定电流：</strong>命中「疑似电缆短路」分支，确认基准为历史巡测额定值而非当前台账。</span></li>
+          <li><input type="checkbox"><span class="chk-text"><strong>场景 8 · 协议与性能底线核验：</strong>抽查 10 条连续自动调用，<code>read_file</code> 仅读 <code>SKILL.md</code>（不读 <code>decision-rules.md</code>）、工具调用 ≤ 2 次、无开场白泄漏、严格 JSON 解析成功率 100%。</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>3. 核查依据与未核实说明 <span class="badge navy">范围透明</span></h3>
+        <ul>
+          <li><strong>已核实证据</strong>：贺州联调环境数据库两段完整会话与工具轨迹（<code>8c6cb259</code> 与 <code>08775aac</code>）、<code>lighting-speedup</code> 账号 2026-12-10 全量 21 次运行记录、两个账号当前技能目录全部规则文本与 Node.js 脚本源码。</li>
+          <li><strong>边界说明</strong>：能力层服务端 <code>rtu.circuit-break.analysis-context</code> 正在联调中，本报告对其 SQL 口径的判断基于新版技能自带的 <code>references/context.sql</code> 与贺州线上 18 次实测返回交叉验证；如后续能力层在历史计划表中正式补齐并填充了 <code>work_model_id</code>，方案一中的三级优先级会自动无感切换至最高优先级的 <code>historical</code> 模式，无需再次改动技能代码。</li>
+        </ul>
+      </div>
+
+      <div class="page-nav">
+        <button class="page-nav-btn" data-goto="solution">← 上一章：代码级修改方案</button>
+        <button class="page-nav-btn" data-goto="overview">回到第 01 章：总览与判定 ↑</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  const navTabs = Array.from(document.querySelectorAll('.nav-tab'));
+  const pages = Array.from(document.querySelectorAll('.spa-page'));
+
+  function showPage(id, pushHash) {
+    if (!document.getElementById('page-' + id)) id = 'overview';
+    navTabs.forEach(btn => btn.classList.toggle('active', btn.dataset.page === id));
+    pages.forEach(sec => sec.classList.toggle('active', sec.id === 'page-' + id));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (pushHash) history.replaceState(null, '', '#' + id);
+  }
+
+  navTabs.forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.page, true)));
+  document.querySelectorAll('[data-goto]').forEach(btn => {
+    btn.addEventListener('click', () => showPage(btn.dataset.goto, true));
+  });
+
+  const initialHash = (location.hash || '').replace(/^#/, '');
+  if (initialHash) showPage(initialHash, false);
+
+  // JSON viewer tabs
+  const jsonTabs = Array.from(document.querySelectorAll('#jsonTabs .subtab'));
+  const jsonPanes = Array.from(document.querySelectorAll('.json-pane'));
+  jsonTabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.json;
+      jsonTabs.forEach(b => b.classList.toggle('active', b === btn));
+      jsonPanes.forEach(p => p.classList.toggle('active', p.id === 'json-' + target));
+    });
+  });
+
+  // Copy buttons
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const el = document.getElementById(btn.dataset.copy);
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.textContent);
+        const orig = btn.textContent;
+        btn.textContent = '已复制';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1600);
+      } catch (_) {
+        btn.textContent = '请手动复制';
+      }
+    });
+  });
+
+  // Interactive checklist
+  document.querySelectorAll('#verifyChecklist input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', () => cb.closest('li').classList.toggle('done', cb.checked));
+  });
+})();
+</script>
+</body>
+</html>
