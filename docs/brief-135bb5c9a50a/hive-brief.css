@@ -24,7 +24,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .brand,.print,.menu,#contents,#contents a,.actions,.actions a,.pager,.pager a,.hero-tag,.imprint{display:flex;align-items:center}
 .brand{gap:8px;font:750 25px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.045em;margin-left:-4px}
 .brand img{object-fit:contain}
-#contents{gap:clamp(20px,2.5vw,39px);height:100%}
+#contents{gap:clamp(16px,1.85vw,31px);height:100%}
 #contents a{height:100%;font-size:15px;position:relative;font-weight:520;color:#d1d1d4;white-space:nowrap}
 #contents a[aria-current],#contents a:hover,.print:hover,.menu:hover{color:var(--honey)}
 #contents a[aria-current]::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--honey)}
@@ -112,6 +112,28 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
 .answer p{color:var(--sub)}
 .answer .answer-foot{font-size:14px;margin-top:10px;color:var(--gold)}
 .flow{margin:24px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fcfcfa}
+.flow-input{text-align:center;padding:17px 16px 0}
+.flow-input p{font-size:15px;color:var(--sub);margin-top:3px;text-wrap:balance}
+.flow-input a,.flow-source a{display:inline-flex;justify-content:center;align-items:center;gap:6px 18px;flex-wrap:wrap;font-size:19px}
+.flow a span{font-size:14px;font-weight:550;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.flow-source a span{color:#ffd474}
+.flow .intake{padding:12px 10px 14px}
+.ch .source-caption{font-size:15px}
+.catalog.origins{margin:14px 0 22px}
+.catalog.origins>div{padding:12px 0;align-items:baseline}
+.catalog.origins dt{display:block}
+.origins small{display:block;color:var(--gold);font:500 14px/1.4 ui-monospace,monospace}
+.repo-tree{border-radius:13px;border:1px solid var(--line);overflow:hidden;margin:22px 0 25px}
+.repo-head,.repo-tree dl>div{display:grid;grid-template-columns:42% 1fr;gap:14px;padding:5px 22px;align-items:baseline}
+.repo-head{background:var(--ink);color:white;padding-block:13px}
+.repo-head span{color:#ffda93;font-size:14px}
+.repo-tree dl{padding:10px 0;font-size:15px}
+.repo-tree dt,.repo-head strong{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;white-space:pre}
+.repo-tree dd{color:var(--sub)}
+.repo-tree .folder{background:var(--paper)}
+.repo-tree .folder dt{font-weight:650}
+.repo-tree .sample-file{background:var(--soft);color:var(--gold)}
+.repo-tree a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 .flow-source{padding:20px 22px;background:var(--ink);color:white;text-align:center}
 .flow-source b{font-size:19px}
 .flow-source p{text-wrap:balance;font-size:14px;color:#dbdbe0;margin-top:3px}
@@ -174,7 +196,7 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
   #contents{gap:18px}
   #contents a{font-size:14px}
 }
-@media(max-width:925px){
+@media(max-width:1050px){
   :root{--bar:64px}
   .top-inner{gap:8px}
   .brand{margin-right:auto;font-size:23px;gap:6px}
@@ -198,6 +220,14 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
   .catalog>div,.phase{grid-template-columns:155px 1fr;gap:14px}
 }
 @media(max-width:720px){
+  .flow-input{padding:14px}
+  .flow-input a,.flow-source a{font-size:16px}
+  .flow-input p,.ch .source-caption{font-size:14px}
+  .origins small{display:inline;margin-left:10px;font-size:13px}
+  .repo-head,.repo-tree dl>div{grid-template-columns:1fr;gap:2px;padding:8px 14px}
+  .repo-head span{font-size:13px}
+  .repo-tree dl{font-size:14px;padding:4px 0}
+  .repo-tree dd{font-size:13px;margin-left:25px}
   :root{--edge:clamp(19px,5.5vw,34px);--bar:60px}
   .hero{min-height:0}
   .hero-visual,.hero::after{height:clamp(240px,65vw,355px);object-position:93% 48%}
@@ -288,6 +318,18 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
 }
 @page{size:A4;margin:14mm}
 @media print{
+  .flow-input{padding:10px 15px 0}
+  .flow-input a,.flow-source a,.flow-source b{font-size:16px}
+  .flow .intake{padding:5px}
+  .flow a span,.repo-tree a{display:none}
+  .catalog.origins{margin:10px 0 16px}
+  .catalog.origins>div{padding:8px 0;grid-template-columns:158px 1fr}
+  .origins small{font-size:12px}
+  .repo-tree{margin:14px 0 18px}
+  .repo-tree dl>div,.repo-head{grid-template-columns:40% 1fr;gap:10px;padding:4px 15px}
+  .repo-tree dd{margin-left:0}
+  .repo-tree dl{font-size:13px}
+  .sample-file dd::after{content:"原稿与手册样式见下一页"}
   *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .topbar{position:static;background:#fff;color:#111;border:0}
   .top-inner,.container,.ch{width:100%}

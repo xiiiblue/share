@@ -9,7 +9,7 @@
 <title>照明业务知识库建设建议｜蜂巢</title>
 <meta name="description" content="用一个亮灯率案例，说明蜂巢如何将照明业务经验转化为开发、群内答疑和AI分析共同使用的知识。">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="hive-brief.css">
+<link rel="stylesheet" href="hive-brief.css?v=e021ad37af">
 <script src="hive-brief.js" defer></script>
 </head>
 <body>
@@ -129,8 +129,13 @@
     <h2 id="tech-title">知识库应该以什么形式存在？</h2>
     <p><strong>维护人员只改一份原稿，读者有三个入口。</strong>建议单独建立私有Git仓库，用Markdown这种可以直接阅读的纯文本格式编写业务条目。Git记录每次修改的内容、时间和原因，出现错误时可以找回旧版本。</p>
     <figure class="flow" aria-label="照明知识从原稿到三个使用入口的发布流程">
+      <div class="flow-input">
+        <a href="#sources"><b>资料来源</b><span>查阅渠道与依据 →</span></a>
+        <p>照明系统源码、项目数据库、蜂巢现有功能、业务文档和照明同事的确认记录</p>
+      </div>
+      <div class="flow-step intake">↓　AI整理初稿，开发人员复算并标注分歧</div>
       <div class="flow-source">
-        <b>照明知识原稿 · 私有Git仓库</b>
+        <a href="#repository"><b>照明知识原稿 · 私有Git仓库</b><span>查看目录结构 →</span></a>
         <p>统一维护业务规则、适用项目、依据和测试案例</p>
       </div>
       <div class="flow-step">业务复核后，按读者权限从同一版本选取文档</div>
@@ -151,8 +156,58 @@
     <div class="refs">技术参考　<a href="https://vitepress.dev/zh/guide/what-is-vitepress" target="_blank" rel="noopener noreferrer">VitePress官方介绍</a><a href="https://vitepress.dev/zh/reference/default-theme-search" target="_blank" rel="noopener noreferrer">本地搜索</a><a href="https://vitepress.dev/zh/guide/deploy" target="_blank" rel="noopener noreferrer">站点部署</a></div>
   </section>
 
+  <section id="sources" class="ch" data-page="资料来源" aria-labelledby="sources-title">
+    <div class="kicker"><span>04</span><i></i>资料来源<small>照明业务知识库建设建议</small></div>
+    <h2 id="sources-title">业务规则从哪里来，谁来确认？</h2>
+    <p><strong>从代码看系统怎么算，用历史数据核实算出的结果，再请照明部门确认项目要求。</strong>每条知识保留来源、版本、适用范围和核对日期。</p>
+    <h3 class="tech-title">本次调研已经查阅的资料</h3>
+    <p class="source-caption">本次只读查阅了公司GitLab上三套照明源码的dev分支。开发版与现场版本可能不同，应用到具体项目前需核对。</p>
+    <dl class="catalog origins">
+      <div><dt>照明前端<small>webnew</small></dt><dd>看用户能选哪些条件、页面显示什么单位。例如，亮灯率可以按某个时刻或一段时间统计。</dd></div>
+      <div><dt>照明WEB后台<small>smartweb</small></dt><dd>追踪页面调用的接口、查询条件和字段转换。例如，核对报表比例在哪一步转成百分数，避免重复换算。</dd></div>
+      <div><dt>照明后台服务<small>lighting</small></dt><dd>查报表生成程序、计算公式和例外条件。例如，哪些灯源被排除，参与计算的数量为0时程序怎样处理。</dd></div>
+      <div><dt>项目只读数据库</dt><dd>用字段注释、历史日报和分类汇总复算指标，核对真实案例。一个项目的样本只能验证当时的结果。</dd></div>
+      <div><dt>蜂巢已有实现</dt><dd>对照能力接口说明、业务面板和AI分析模板，找出同一指标在不同入口的用法。试点时再核查现有Skill采用的规则。</dd></div>
+    </dl>
+    <h3>试点期间还需补充的资料</h3>
+    <dl class="catalog origins">
+      <div><dt>照明部门与项目资料</dt><dd>收集可提供的操作手册、需求说明、验收或考核文件和项目配置记录，逐项标明适用项目、版本和生效日期。</dd></div>
+      <div><dt>业务答疑与确认记录</dt><dd>从获准使用的群内问答、历史工单和开发咨询中提取常见问题。请照明业务代表核对关键判断，记录确认人、日期和适用范围。</dd></div>
+    </dl>
+    <aside class="note"><strong>资料有冲突时怎么处理？</strong>　例如，程序允许把长期灭灯的灯源排除在外，但某项目考核是否允许这样做，仍需查项目文件并请业务代表确认。确认前保留两种说法及各自依据，列入待确认清单。</aside>
+  </section>
+
+  <section id="repository" class="ch" data-page="仓库目录" aria-labelledby="repository-title">
+    <div class="kicker"><span>05</span><i></i>仓库目录<small>照明业务知识库建设建议</small></div>
+    <h2 id="repository-title">私有Git仓库里放什么？</h2>
+    <p>建议新建独立仓库<strong>lighting-knowledge</strong>，按用途分开保存业务解释、研发依据和待确认问题。下图是建议目录，文件名以亮灯率为例。</p>
+    <figure class="repo-tree">
+      <div class="repo-head"><strong>lighting-knowledge/</strong><span>建议目录结构</span></div>
+      <dl>
+        <div><dt>├─ README.md</dt><dd>说明怎样查阅、编写、审核和发布</dd></div>
+        <div class="folder"><dt>├─ 业务手册/</dt><dd>按项目和读者权限发布已确认条目</dd></div>
+        <div><dt>│  ├─ 设备与术语/</dt><dd>设备名称、别称和关联关系</dd></div>
+        <div><dt>│  ├─ 业务流程/</dt><dd>开关灯计划、巡测、报警与维修</dd></div>
+        <div><dt>│  ├─ 指标与算法/</dt><dd>指标定义、公式和例外情况</dd></div>
+        <div class="sample-file"><dt>│  │  └─ 亮灯率日报.md</dt><dd><a href="#example">查看原稿和手册示例 →</a></dd></div>
+        <div><dt>│  ├─ 常见问题/</dt><dd>脱敏案例、排查方法和容易误判的情况</dd></div>
+        <div><dt>│  └─ 项目差异/</dt><dd>按项目记录配置差异和生效时间</dd></div>
+        <div class="folder"><dt>├─ 研发参考/</dt><dd>供开发人员追查规则的实现依据</dd></div>
+        <div><dt>│  ├─ 数据字典/</dt><dd>表、字段、枚举和关联关系</dd></div>
+        <div><dt>│  ├─ 接口与能力/</dt><dd>照明接口与蜂巢能力的对应关系</dd></div>
+        <div><dt>│  └─ 核对记录/</dt><dd>源码版本、方法位置、复算结果和确认记录</dd></div>
+        <div class="folder"><dt>├─ 待确认事项/</dt><dd>未解问题、分歧及待核实的项目规则</dd></div>
+        <div class="folder"><dt>├─ 验证用例/</dt><dd>合成输入、预期结果和回归测试</dd></div>
+        <div class="folder"><dt>└─ 站点与发布/</dt><dd>VitePress配置、分发清单和版本记录</dd></div>
+      </dl>
+    </figure>
+    <h3>例如，怎样整理“亮灯率为0%”这条知识？</h3>
+    <p>开发人员把程序依据和复算结果放进“研发参考”，把无计划、全部排除、参算灯源全灭写成三条验证用例。照明同事确认适用范围后，再将解释写入“业务手册”。各份材料用同一个条目编号关联。</p>
+    <aside class="note"><strong>按清单发布。</strong>　只从“业务手册”选取已确认且读者有权查看的文件，分别生成内网手册、蜂巢导入目录和QueenBee只读副本。研发依据、待确认事项及原始业务明细不进入答疑资料。</aside>
+  </section>
+
   <section id="example" class="ch" data-page="条目示例" aria-labelledby="example-title">
-    <div class="kicker"><span>04</span><i></i>条目示例<small>照明业务知识库建设建议</small></div>
+    <div class="kicker"><span>06</span><i></i>条目示例<small>照明业务知识库建设建议</small></div>
     <h2 id="example-title">一份原稿怎样变成一页手册？</h2>
       <p>例如，在拟建的<code>lighting-knowledge</code>仓库中，维护人员可以编辑“业务手册 / 指标与算法 / 亮灯率日报.md”。下方用同一段内容展示读者和编辑者分别看到的样子。</p>
       <div class="sample">
@@ -196,7 +251,7 @@
   </section>
 
   <section id="build" class="ch" data-page="知识维护" aria-labelledby="build-title">
-    <div class="kicker"><span>05</span><i></i>知识维护<small>照明业务知识库建设建议</small></div>
+    <div class="kicker"><span>07</span><i></i>知识维护<small>照明业务知识库建设建议</small></div>
     <h2 id="build-title">让照明同事集中确认关键判断</h2>
     <p>由蜂巢团队借助AI整理初稿。先沿着页面、接口、计算程序追查规则，再用只读数据抽样核对。照明同事重点确认规则的业务含义、适用范围和例外情况，减少从头讲解的工作量。</p>
     <dl class="catalog">
@@ -212,7 +267,7 @@
   </section>
 
   <section id="plan" class="ch" data-page="试点计划" aria-labelledby="plan-title">
-    <div class="kicker"><span>06</span><i></i>试点计划<small>照明业务知识库建设建议</small></div>
+    <div class="kicker"><span>08</span><i></i>试点计划<small>照明业务知识库建设建议</small></div>
     <h2 id="plan-title">第2天看手册，第5天验收</h2>
     <p>首轮试点计划用<strong>5个工作日</strong>，覆盖亮灯率、单灯在线率、远程终端（RTU）在线率、节能率、能耗和报警六类问题。AI负责批量整理，业务人员集中核对关键规则和例外。</p>
     <div class="phases">
