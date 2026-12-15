@@ -10,8 +10,8 @@
 <meta name="description" content="用一个亮灯率案例，说明蜂巢如何将照明业务经验转化为开发、群内答疑和AI分析共同使用的知识。">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="style.css?v=0c0fbaa058">
-<link rel="stylesheet" href="hive-brief.css?v=0540f311af">
-<script src="hive-brief.js?v=4550fe7a52" defer></script>
+<link rel="stylesheet" href="hive-brief.css?v=374e3a1929">
+<script src="hive-brief.js?v=842058e101" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -22,24 +22,21 @@
       <span class="brand-sep" aria-hidden="true"></span>
       <span class="brand-sub">照明业务知识库</span>
     </a>
-    <nav class="top-nav" aria-label="主题导航">
-      <a href="#overview">概览</a>
-      <a href="#case">业务应用</a>
-      <a href="#development">建设方案</a>
-      <a href="#repository">知识管理</a>
-      <a href="#refresh">更新与试点</a>
-    </nav>
     <div class="top-actions">
       <button class="menu btn-top-cta" type="button" aria-expanded="false" aria-controls="contents">
-        <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>目录</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>目录</span><span class="menu-position"></span>
       </button>
-      <nav id="contents" aria-label="方案目录" hidden></nav>
       <button class="print btn-top-ghost" id="print" type="button" aria-label="打印全文或存为PDF">
         <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 12h1"/></svg><span>打印 / PDF</span>
       </button>
     </div>
   </div>
 </header>
+<div class="reader-layout">
+  <nav id="contents" aria-label="章节目录">
+    <div class="contents-heading">章节目录<span></span></div>
+  </nav>
+  <div class="document">
 <main>
     <section class="overview" id="overview" data-page="方案概览" aria-labelledby="title">
       <div class="container">
@@ -81,35 +78,11 @@
             </div>
           </div>
         </div>
-        <nav class="points-grid" aria-label="按主题阅读">
-          <div class="point-item">
-            <h3>业务应用</h3>
-            <a href="#case"><span>01</span>业务案例<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-            <a href="#use"><span>02</span>使用方式<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-            <a href="#map"><span>03</span>业务全景<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-          </div>
-          <div class="point-item">
-            <h3>建设方案</h3>
-            <a href="#development"><span>04</span>研发指南<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-            <a href="#tech"><span>05</span>技术方案<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-            <a href="#sources"><span>06</span>资料来源<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-          </div>
-          <div class="point-item">
-            <h3>知识管理</h3>
-            <a href="#repository"><span>07</span>仓库目录<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-            <a href="#example"><span>08</span>条目示例<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-            <a href="#build"><span>09</span>知识维护<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-          </div>
-          <div class="point-item">
-            <h3>更新与试点</h3>
-            <a href="#refresh"><span>10</span>自动更新<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-            <a href="#plan"><span>11</span>试点计划<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-          </div>
-        </nav>
+        <div class="print-index" aria-label="章节目录"></div>
       </div>
     </section>
 
-  <section id="case" class="ch section" data-topic="case" data-page="业务案例" aria-labelledby="case-title">
+  <section id="case" class="ch section" data-page="业务案例" aria-labelledby="case-title">
     <div class="section-head">
       <div class="kicker"><span>01</span>业务案例<small>照明业务知识库建设建议</small></div>
       <h2 id="case-title">报表上亮灯率接近99%，为什么还有人反映灯不亮？</h2>
@@ -144,7 +117,7 @@
     </div>
     <aside class="note"><strong>只看百分比，可能误报故障。</strong>当天没有亮灯计划的道路，日报也可能显示0%。把判断条件写进知识库，开发人员就知道还要查哪些数据，面板和AI也能给出一致的解释。</aside>
   </section>
-  <section id="use" class="ch section" data-topic="case" data-page="使用方式" aria-labelledby="use-title">
+  <section id="use" class="ch section" data-page="使用方式" aria-labelledby="use-title">
     <div class="section-head">
       <div class="kicker"><span>02</span>使用方式<small>照明业务知识库建设建议</small></div>
       <h2 id="use-title">同一条业务规则，三种用法</h2>
@@ -180,7 +153,7 @@
     <aside class="note"><strong>从真实需求中补齐知识。</strong>　每做一个新面板，开发人员和获授权的编程助手先查<a class="topic-link" href="#development">研发指南</a>，把新发现的规则和反例补入原稿。若同类问题反复卡在缺少实时数据，再评估增加相应的只读查询工具。</aside>
   </section>
 
-  <section id="map" class="ch section" data-topic="case" data-page="业务全景" aria-labelledby="map-title">
+  <section id="map" class="ch section" data-page="业务全景" aria-labelledby="map-title">
     <div class="section-head">
       <div class="kicker"><span>03</span>业务全景<small>照明业务知识库建设建议</small></div>
       <h2 id="map-title">从一盏灯出发，<span>看懂九类照明业务</span></h2>
@@ -224,7 +197,7 @@
     <aside class="note"><strong>“集中器掉线了，灯就不亮吗？”</strong>　QueenBee先确认项目和设备类型。若指RTU，就查“RTU离线”和控制策略，再核对巡测记录。设备通信中断本身不能证明灯已熄灭。遇到“单灯”也要分清指灯源还是控制器。</aside>
   </section>
 
-  <section id="development" class="ch section" data-topic="development" data-page="研发指南" aria-labelledby="development-title">
+  <section id="development" class="ch section" data-page="研发指南" aria-labelledby="development-title">
     <div class="section-head">
       <div class="kicker"><span>04</span>研发指南<small>照明业务知识库建设建议</small></div>
       <h2 id="development-title">面板上的98.75%，从哪里来？</h2>
@@ -282,7 +255,7 @@
     </div>
   </section>
 
-  <section id="tech" class="ch section" data-topic="development" data-page="技术方案" aria-labelledby="tech-title">
+  <section id="tech" class="ch section" data-page="技术方案" aria-labelledby="tech-title">
     <div class="section-head">
       <div class="kicker"><span>05</span>技术方案<small>照明业务知识库建设建议</small></div>
       <h2 id="tech-title">知识库应该以什么形式存在？</h2>
@@ -316,7 +289,7 @@
     <div class="refs">技术参考　<a href="https://vitepress.dev/zh/guide/what-is-vitepress" target="_blank" rel="noopener noreferrer">VitePress官方介绍</a><a href="https://vitepress.dev/zh/reference/default-theme-search" target="_blank" rel="noopener noreferrer">本地搜索</a><a href="https://vitepress.dev/zh/guide/deploy" target="_blank" rel="noopener noreferrer">站点部署</a></div>
   </section>
 
-  <section id="sources" class="ch section" data-topic="development" data-page="资料来源" aria-labelledby="sources-title">
+  <section id="sources" class="ch section" data-page="资料来源" aria-labelledby="sources-title">
     <div class="section-head">
       <div class="kicker"><span>06</span>资料来源<small>照明业务知识库建设建议</small></div>
       <h2 id="sources-title">业务规则从哪里来，谁来确认？</h2>
@@ -339,7 +312,7 @@
     <aside class="note"><strong>资料说法不一致，听谁的？</strong>程序允许排除长期灭灯的灯源，项目考核时能否排除，仍要查项目文件并请业务代表确认。在此之前，把两种说法和各自依据一并记入待确认清单。</aside>
   </section>
 
-  <section id="repository" class="ch section" data-topic="repository" data-page="仓库目录" aria-labelledby="repository-title">
+  <section id="repository" class="ch section" data-page="仓库目录" aria-labelledby="repository-title">
     <div class="section-head">
       <div class="kicker"><span>07</span>仓库目录<small>照明业务知识库建设建议</small></div>
       <h2 id="repository-title">私有Git仓库里放什么？</h2>
@@ -373,7 +346,7 @@
     <aside class="note"><strong>业务手册和研发参考分别按清单发布。</strong>按清单生成内网手册、蜂巢导入目录和QueenBee只读副本。普通业务群只能查阅本项目已确认的业务内容。待确认清单不发布，凭据和原始业务明细不入库。</aside>
   </section>
 
-  <section id="example" class="ch section" data-topic="repository" data-page="条目示例" aria-labelledby="example-title">
+  <section id="example" class="ch section" data-page="条目示例" aria-labelledby="example-title">
     <div class="section-head">
       <div class="kicker"><span>08</span>条目示例<small>照明业务知识库建设建议</small></div>
       <h2 id="example-title">一份原稿怎样变成一页手册？</h2>
@@ -423,7 +396,7 @@
       <aside class="note"><strong>先验证目录导入。</strong>试点时按相对路径导入，检查不同项目的同名文件是否相互覆盖，再核对文件改名、撤回后的结果以及权限和版本。检查通过后，再自动分发已批准的版本。<a class="topic-link" href="#refresh">查看自动更新方案<svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></aside>
   </section>
 
-  <section id="build" class="ch section" data-topic="repository" data-page="知识维护" aria-labelledby="build-title">
+  <section id="build" class="ch section" data-page="知识维护" aria-labelledby="build-title">
     <div class="section-head">
       <div class="kicker"><span>09</span>知识维护<small>照明业务知识库建设建议</small></div>
       <h2 id="build-title">哪些可以自动更新，哪些必须请人确认？</h2>
@@ -445,7 +418,7 @@
     <aside class="note"><strong>普通业务群只读已确认的业务手册。</strong>授权研发群另可查研发参考。需要深入查源码时，交给有权限的研发人员或研发助手核查。手册和搜索索引按权限分开生成，待确认事项不参与正式答疑。</aside>
   </section>
 
-  <section id="refresh" class="ch section" data-topic="refresh" data-page="自动更新" aria-labelledby="refresh-title">
+  <section id="refresh" class="ch section" data-page="自动更新" aria-labelledby="refresh-title">
     <div class="section-head">
       <div class="kicker"><span>10</span>自动更新<small>照明业务知识库建设建议</small></div>
       <h2 id="refresh-title">系统变了，知识库怎样跟上？</h2>
@@ -478,7 +451,7 @@
     <aside class="note"><strong>检查失败或资料过期怎么办？</strong>检查失败就提醒维护人，从上次成功的位置重试。若关键来源超过24小时未成功检查、条目已过期或发布版本不一致，建议暂停引用受影响的结论，标明最后核对时间和待核实原因。复查通过后再恢复引用。</aside>
   </section>
 
-  <section id="plan" class="ch section" data-topic="refresh" data-page="试点计划" aria-labelledby="plan-title">
+  <section id="plan" class="ch section" data-page="试点计划" aria-labelledby="plan-title">
     <div class="section-head">
       <div class="kicker"><span>11</span>试点计划<small>照明业务知识库建设建议</small></div>
       <h2 id="plan-title">第2天看手册，第5天用真实问题盲测</h2>
@@ -511,5 +484,7 @@
   <span class="position"></span>
   <a rel="next"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 </nav>
+  </div>
+</div>
 </body>
 </html>

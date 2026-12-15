@@ -4,7 +4,10 @@
   const header = document.querySelector('.topbar');
   const menu = header.querySelector('.menu');
   const contents = document.getElementById('contents');
-  const topics = header.querySelectorAll('.top-nav a');
+  const narrow = window.matchMedia('(max-width: 999px)');
+  const printIndex = document.querySelector('.print-index');
+  const count = pages.length - 1;
+  contents.querySelector('.contents-heading span').textContent = '共' + count + '章';
   const pager = document.querySelector('.pager');
   const previous = pager.querySelector('[rel=prev]');
   const next = pager.querySelector('[rel=next]');
@@ -20,6 +23,7 @@
     if (counter) counter.textContent = num(index);
     link.textContent = page.dataset.page;
     contents.append(link);
+    if (index) printIndex.append(link.cloneNode(true));
     const heading = page.querySelector('h1,h2');
     heading.tabIndex = -1;
     return link;
@@ -27,17 +31,37 @@
 
   function toggleMenu(open) {
     menu.setAttribute('aria-expanded', String(open));
-    contents.hidden = !open;
+    contents.classList.toggle('expanded', open);
   }
 
-  menu.addEventListener('click', () => toggleMenu(contents.hidden));
+  function revealChapter() {
+    const link = links[current];
+    if (contents.scrollHeight <= contents.clientHeight) return;
+    const top = link.offsetTop;
+    if (top < contents.scrollTop || top + link.offsetHeight > contents.scrollTop + contents.clientHeight) {
+      contents.scrollTop = top - (contents.clientHeight - link.offsetHeight) / 2;
+    }
+  }
+
+  menu.addEventListener('click', () => {
+    const open = !contents.classList.contains('expanded');
+    toggleMenu(open);
+    if (open) {
+      revealChapter();
+      links[current].focus({preventScroll:true});
+    }
+  });
   document.addEventListener('click', event => {
     if (!menu.contains(event.target)) toggleMenu(false);
     const anchor = event.target.closest('a[href^="#"]');
     if (anchor && anchor.hash === location.hash) render(false);
   });
-  header.addEventListener('focusout', event => {
-    if (event.relatedTarget && !header.contains(event.relatedTarget)) toggleMenu(false);
+  document.addEventListener('focusin', event => {
+    if (!menu.contains(event.target) && !contents.contains(event.target)) toggleMenu(false);
+  });
+  narrow.addEventListener('change', () => {
+    toggleMenu(false);
+    if (!narrow.matches) revealChapter();
   });
 
   function select(group, button) {
@@ -67,12 +91,8 @@
       const option = [...page.querySelectorAll('.tabs button')].find(b => b.getAttribute('aria-controls') === detail.id);
       if (option) select(option.closest('.tabs'), option);
     }
-    for (const topic of topics) {
-      const selected = topic.hash === '#' + (page.dataset.topic || page.id);
-      topic.classList.toggle('is-active', selected);
-      if (selected) topic.setAttribute('aria-current', 'true');
-      else topic.removeAttribute('aria-current');
-    }
+    menu.querySelector('.menu-position').textContent = current ? num(current) + ' / ' + count : '共' + count + '章';
+    if (!narrow.matches) revealChapter();
     document.title = current ? page.dataset.page + ' · ' + title : title;
     pager.hidden = current === 0;
     if (current) {
@@ -92,13 +112,13 @@
   window.addEventListener('hashchange', () => render(false));
   document.getElementById('print').addEventListener('click', () => window.print());
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !contents.hidden) {
+    if (event.key === 'Escape' && contents.classList.contains('expanded')) {
       toggleMenu(false);
       menu.focus();
       return;
     }
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.defaultPrevented ||
-        event.target.closest('input,textarea,select,button,[contenteditable]') || !contents.hidden) return;
+        event.target.closest('input,textarea,select,button,[contenteditable]') || contents.classList.contains('expanded')) return;
     const direction = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
     if (direction && pages[current + direction]) {
       event.preventDefault();
