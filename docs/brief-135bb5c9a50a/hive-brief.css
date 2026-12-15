@@ -24,7 +24,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .brand,.print,.menu,#contents,#contents a,.actions,.actions a,.pager,.pager a,.hero-tag,.imprint{display:flex;align-items:center}
 .brand{gap:8px;font:750 25px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.045em;margin-left:-4px}
 .brand img{object-fit:contain}
-#contents{gap:clamp(14px,1.55vw,27px);height:100%}
+#contents{gap:clamp(13px,1.23vw,19px);height:100%}
 #contents a{height:100%;font-size:15px;position:relative;font-weight:520;color:#d1d1d4;white-space:nowrap}
 #contents a[aria-current],#contents a:hover,.print:hover,.menu:hover{color:var(--honey)}
 #contents a[aria-current]::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--honey)}
@@ -200,10 +200,12 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
   .summary{grid-template-columns:1.1fr 1fr;gap:24px}
   .stats div{padding-left:20px}
   .stats dd{font-size:31px}
-  #contents{gap:14px}
+}
+@media(max-width:1320px){
+  #contents{gap:13px}
   #contents a{font-size:14px}
 }
-@media(max-width:1090px){
+@media(max-width:1210px){
   :root{--bar:64px}
   .top-inner{gap:8px}
   .brand{margin-right:auto;font-size:23px;gap:6px}
@@ -217,6 +219,8 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
   #contents a{min-height:49px;border-bottom:1px solid #ffffff14;font-size:15px;gap:14px}
   #contents a::before{content:attr(data-num);font:500 13px ui-monospace,monospace;opacity:.75}
   #contents a[aria-current]::after{inset:auto 4px auto auto;width:7px;height:7px;border-radius:50%}
+}
+@media(max-width:1090px){
   .summary{grid-template-columns:1fr;gap:28px}
   .stats div:first-child{border:0;padding-left:0}
   .stats div{padding-left:5vw}
@@ -405,4 +409,90 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
   .steps li{padding:6px 0 6px 32px}
   .note{padding:10px 14px;margin-top:14px}
   .ask,.note,.figure,.group,.phase,.catalog>div,.answer,.reader,.measure{break-inside:avoid}
+}
+
+/* 业务全景、术语对照和研发参考 */
+#map-title span{display:inline-block}
+.atlas,.lineage,.guide{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:23px 0 25px}
+.atlas-band{display:grid;grid-template-columns:21% 1fr}
+.atlas-band+.atlas-band{border-top:1px solid var(--line)}
+.atlas-band h3{background:var(--ink);color:white;margin:0;display:flex;flex-direction:column;justify-content:center;text-wrap:pretty;padding:18px 21px;line-height:1.55;font-size:17px}
+.atlas-band h3 span{font:550 14px/1.4 ui-monospace,monospace;color:var(--honey);margin-bottom:6px}
+.atlas-band dl{display:grid;grid-template-columns:repeat(3,1fr);padding:17px 0}
+.atlas-band dl>div{padding:0 19px}
+.atlas-band dl>div+div{border-left:1px solid var(--line)}
+.atlas dt,.terms dt,.guide dt{font-weight:620}
+.atlas dd,.terms dd,.guide dd,.guide p,.lineage p{color:var(--sub);font-size:15px;line-height:1.68}
+.atlas dd{margin-top:3px}
+.atlas figcaption,.lineage figcaption{padding:12px 20px;background:var(--paper)}
+.terms{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;margin-top:15px}
+.terms>div,.guide dl>div{display:grid;grid-template-columns:150px 1fr;gap:9px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.terms dt,.guide dt{color:var(--gold);font-size:15px}
+.lineage-head{display:flex;justify-content:space-between;align-items:baseline;padding:13px 22px;gap:6px;background:var(--ink);color:white}
+.lineage-head span{color:#ffda93;font-size:14px}
+.lineage ol{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;list-style:none;margin:0;padding:19px 22px 23px}
+.lineage li{position:relative}
+.lineage li+li::before{content:"→";position:absolute;left:-32px;top:22px;font-size:21px;line-height:1.45;color:#b37800}
+.lineage li span{font-size:14px;color:var(--gold);display:block}
+.lineage b{display:block;margin:4px 0 6px;font-size:17px;line-height:1.45}
+.guide{margin-top:16px}
+.guide .tabs{background:var(--paper);padding:0 22px}
+.guide [aria-live]>div{padding:6px 22px}
+.guide h4{display:none}
+.guide p{padding:12px 0}
+.guide dl>div{grid-template-columns:128px 1fr}
+.guide h4+dl>div:first-child{border-top:none}
+@media screen and (max-width:960px){
+ .atlas-band{grid-template-columns:1fr}
+ .atlas-band h3{display:block;font-size:16px;padding:9px 16px}
+ .atlas-band h3 span{margin-right:12px}
+ .terms{grid-template-columns:1fr}
+ .lineage ol{gap:29px;padding:16px}
+ .lineage li+li::before{left:-23px;font-size:18px;top:25px}
+ .lineage b{font-size:16px}
+}
+@media screen and (max-width:720px){
+ .atlas-band dl{grid-template-columns:1fr;padding:9px 15px}
+ .atlas-band dl>div,.lineage li{display:grid;grid-template-columns:91px 1fr;gap:5px;align-items:baseline;padding:5px 0}
+ .atlas-band dl>div+div{border-left:0}
+ .atlas dd{margin:0;font-size:14px}
+ .atlas dt,.lineage b,.lineage-head strong{font-size:15px}
+ .atlas figcaption,.lineage figcaption{padding:12px 15px}
+ .terms>div,.guide dl>div{grid-template-columns:1fr;gap:0;padding:9px 0}
+ .lineage-head{flex-wrap:wrap;padding:11px 15px}
+ .lineage-head span,.lineage li span{font-size:13px}
+ .lineage ol{grid-template-columns:1fr;gap:8px;padding:10px 15px}
+ .lineage li{grid-template-columns:93px 1fr;gap:3px}
+ .lineage b{margin:0}
+ .lineage p{grid-column:2;font-size:14px}
+ .lineage li+li::before{left:4px;top:-29px;content:"↓";font-size:17px}
+ .guide .tabs,.guide [aria-live]>div{padding:0 14px}
+ .guide .tabs button{font-size:13px}
+}
+@media print{
+ .atlas,.lineage,.guide{margin:12px 0 16px}
+ .atlas-band{grid-template-columns:22% 1fr}
+ .atlas-band h3{font-size:15px;padding:12px}
+ .atlas-band dl>div{padding:0 10px}
+ .atlas dd,.atlas dt,.terms dd,.terms dt,.guide dt,.guide dd,.lineage li span,.lineage-head span,
+ .atlas figcaption,.lineage figcaption,#development .lineage p,#development .guide p{font-size:13px;line-height:1.5}
+ .terms{grid-template-columns:1fr}
+ .terms>div{padding:5px 0}
+ .lineage ol{gap:20px;padding:10px 12px}
+ .lineage b{font-size:14px}
+ .lineage li+li::before{font-size:15px;left:-19px;top:21px}
+ .lineage-head,.lineage figcaption{padding:6px 12px}
+ .guide [aria-live]>div,.guide [aria-live]>div[hidden]{display:block!important;padding:0 12px 4px}
+ .guide dl>div{grid-template-columns:93px 1fr;padding:2px 0}
+ #development>h3{display:none}
+ .lineage{margin-bottom:9px}
+ .guide{margin:0}
+ .lineage ol{grid-template-columns:1fr 1.08fr 1fr 1.16fr}
+ .guide h4{display:block;background:var(--soft);margin:0 -12px 2px;padding:4px 12px;color:var(--gold);font-size:14px}
+ .guide p{padding:3px 0}
+ #example .article p+p{margin-top:4px}
+ #example .article p,#example .steps li{font-size:13px}
+ #example .steps li{padding-block:5px}
+ #example .article strong{display:inline;margin-right:6px}
+ #example .note{margin-top:9px}
 }
