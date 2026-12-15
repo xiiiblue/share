@@ -49,12 +49,12 @@
     <div class="container summary">
       <div class="summary-text">
         <h2>让一次业务确认，服务开发、答疑和分析</h2>
-        <p>跨部门开发时，同一条规则常常需要反复咨询。建议用Git管理原稿，用VitePress生成在线手册，让蜂巢和QueenBee按权限查阅同一批规则。</p>
+        <p>建议用5个工作日完成首轮试点。前两天由AI整理规则，蜂巢团队核对数据并生成手册预览。后三天集中确认业务口径、接入蜂巢和QueenBee，用真实问题验收。</p>
       </div>
       <dl class="stats">
-        <div><dt>试点周期</dt><dd>1<span>个月</span></dd></div>
+        <div><dt>试点周期</dt><dd>5<span>个工作日</span></dd></div>
         <div><dt>高频问题</dt><dd>6<span>类</span></dd></div>
-        <div><dt>首批知识</dt><dd>30–50<span>条</span></dd></div>
+        <div><dt>首批初稿</dt><dd>30–50<span>条</span></dd></div>
       </dl>
     </div>
     <div class="container imprint"><span>调研建议稿</span><time datetime="2026-12-15">2026年12月15日</time></div>
@@ -213,14 +213,16 @@
 
   <section id="plan" class="ch" data-page="试点计划" aria-labelledby="plan-title">
     <div class="kicker"><span>06</span><i></i>试点计划<small>照明业务知识库建设建议</small></div>
-    <h2 id="plan-title">先试一个月，用真实问题检验效果</h2>
-    <p>从蜂巢已经涉及的<strong>亮灯率、单灯在线率、远程终端（RTU）在线率、节能率、能耗和报警</strong>六类问题开始。首批以30～50条高频知识为整理目标，优先保证已有条目的准确性。</p>
+    <h2 id="plan-title">第2天看手册，第5天验收</h2>
+    <p>首轮试点计划用<strong>5个工作日</strong>，覆盖亮灯率、单灯在线率、远程终端（RTU）在线率、节能率、能耗和报警六类问题。AI负责批量整理，业务人员集中核对关键规则和例外。</p>
     <div class="phases">
-      <div class="phase"><b><small>第1周</small>选题与摸底</b><p><strong>蜂巢团队搭建样本手册</strong>建私有Git仓库，用亮灯率样稿验证VitePress目录和搜索。收集高频问题并留出验收题，记录目前查找用时和跨部门咨询次数。</p></div>
-      <div class="phase"><b><small>第2～3周</small>编写与核对</b><p><strong>蜂巢团队起草，照明业务代表核对</strong>每条知识配上依据和容易误判的反例。将已确认条目发布到内网手册，按权限导入蜂巢、接入QueenBee，抽查不同用户能看到的内容。</p></div>
-      <div class="phase"><b><small>第4周</small>小范围试用</b><p><strong>邀请开发和业务人员共同验收</strong>让人员和AI分别回答验收题。对照业务代表的判断，记录误答、漏答、查找用时和仍需咨询的问题。演练一次规则更新，核对三个入口的版本和引用。</p></div>
+      <div class="phase"><b><small>第1天</small>梳理问题</b><p>AI按六类问题查找页面、接口和计算代码。蜂巢团队同步建私有Git仓库，留出一组真实问题，记录现有查找用时和咨询次数。</p></div>
+      <div class="phase"><b><small>第2天</small>预览手册</b><p>AI整理30～50条初稿，附上依据和反例。蜂巢团队用只读数据抽查关键指标，生成可搜索的VitePress手册预览和待确认清单。</p></div>
+      <div class="phase"><b><small>第3天</small>确认规则</b><p>照明业务代表集中核对计算口径、项目差异和例外情况。蜂巢团队同步修订。仍有分歧的条目保留在研发侧。</p></div>
+      <div class="phase"><b><small>第4天</small>小范围试用</b><p>将已确认条目发布到内网手册，按权限导入蜂巢并接入QueenBee。检查不同用户的可见范围，演练一次更新，核对三个入口的版本和引用。</p></div>
+      <div class="phase"><b><small>第5天</small>对照验收</b><p>开发人员和AI分别回答首日留出的题目，照明业务代表复核。双方汇总结果和待解决问题，决定是否扩大试用范围。</p></div>
     </div>
-    <h3>一个月后，看三项结果</h3>
+    <h3>首轮验收看三项结果</h3>
     <ul class="measure">
       <li><strong>能否减少重复咨询？</strong> 对比同类问题的平均查找用时，以及每十个问题中需要跨部门咨询的数量。</li>
       <li><strong>回答是否可靠？</strong> 由业务代表核对答案及来源，分别统计答对、答错和资料不足的情况，优先处理可能误导现场判断的错误。</li>
@@ -229,7 +231,7 @@
     <p>若查找用时和重复咨询下降、关键规则经核对无误，再扩大使用范围。后续可用于新人培训、需求评审，以及照明系统升级后检查哪些面板和Skill需要同步调整。</p>
     <aside class="ask">
       <h3>建议协调的事项</h3>
-      <p>蜂巢团队指定一名维护人，负责整理、验证和更新。请照明部门指定一名业务对接人，每周集中核对一次疑问。试点结束后，双方依据验收结果决定是否扩大范围。</p>
+      <p>蜂巢团队指定一名维护人，负责整理、验证和接入。请照明部门指定一名业务对接人，提前预留第3天的规则核对和第5天的验收时间。</p>
     </aside>
   </section>
 </main>
