@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0a0c0f">
+  <title>员工端主界面与左侧导航重构设计提案｜HiveOS</title>
+  <meta name="description" content="从企业级 AI 员工操作系统的视角重构 HiveOS 员工端主界面与左侧导航，含可交互原型对比、体验细节与三阶段落地路线。">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#overview" aria-label="HiveOS，返回封面">
+        <img class="dark-logo" src="assets/hive-logo-dark.png" width="32" height="32" alt="">
+        <img class="light-logo" src="assets/hive-logo.png" width="32" height="32" alt="">
+        <span>HiveOS</span>
+      </a>
+      <nav class="top-nav" aria-label="页面导航">
+        <a href="#overview" class="is-active">概览</a>
+        <a href="#diagnosis">现状诊断</a>
+        <a href="#prototype">交互原型</a>
+        <a href="#compare">方案对比</a>
+        <a href="#details">五大细节</a>
+        <a href="#roadmap">落地路线</a>
+      </nav>
+      <div class="top-actions">
+        <a class="btn-top-cta" href="#prototype">体验交互原型</a>
+        <button class="btn-top-ghost" type="button" id="btnPrint">打印 / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 封面概览 -->
+    <section class="overview" id="overview">
+      <div class="hero">
+        <img class="hero-visual" src="assets/hive-glass.webp" width="1942" height="809" fetchpriority="high" alt="">
+        <div class="container">
+          <div class="hero-tag">HiveOS 体验升级<span></span>产品设计讨论稿</div>
+          <h1>重新定义员工端主界面<br><em>让业务现场与 AI 自然融合</em></h1>
+          <p>跳出“通用聊天框 + 传统企业后台菜单”的拼接惯性，以企业级 AI 员工操作系统的第一性原理，重构左侧导航架构、空间层次与双屏协同体验。</p>
+          <div class="hero-actions">
+            <a class="btn-hero-primary" href="#prototype">
+              <span>直接体验交互原型</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn-hero-link" href="#compare">查看方案对比与决策建议 →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container summary">
+        <div class="summary-text">
+          <h2>核心判断：不是“改好看一点”，而是解决结构性拥挤</h2>
+          <p>随着业务面板、技能广场、定时自动化和历史会话持续增长，单栏上下分割的左侧结构已经触及天花板。建议采用<strong>「极窄图标主轨 + 场景副栏」</strong>作为新骨架，并逐步打通<strong>「业务面板右侧 AI 副驾」</strong>，让一线员工在同一视野里既能看业务、又能随时指挥 AI 干活。</p>
+        </div>
+        <dl class="stats">
+          <div><dt>稳定顶层世界</dt><dd>4<span>个</span></dd></div>
+          <div><dt>上下拖拽分割线</dt><dd>0<span>条</span></dd></div>
+          <div><dt>平滑演进阶段</dt><dd>3<span>步</span></dd></div>
+        </dl>
+      </div>
+      <div class="container imprint">
+        <span>HiveOS 员工端界面重构提案（含可交互原型）</span>
+        <time datetime="2026-12-15">2026年12月15日</time>
+      </div>
+    </section>
+
+    <!-- 01 现状诊断 -->
+    <section class="section" id="diagnosis">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker"><span>01</span><i></i>现状诊断<small>为什么需要跳出旧框架</small></div>
+          <h2>通用聊天侧栏，装不下企业级 AI 操作系统</h2>
+          <p>ChatGPT、Claude 等工具只有“聊天”一件事，所以一条竖栏足够好用。但 HiveOS 员工端同时承载了<strong>四种完全不同的工作心智</strong>，当前全部挤在一条 240px 宽的侧栏里互相争抢空间。</p>
+        </div>
+
+        <div class="mental-compare">
+          <div class="mental-box">
+            <span class="mental-badge">通用聊天工具 · 1 种心智</span>
+            <h3>只有「新建对话 + 历史记录」</h3>
+            <p>结构天然单一，左侧栏只需要垂直列出对话标题，不存在目录膨胀或跨场景切换压力。</p>
+            <div class="pill-row">
+              <span class="pill-chip">＋ 新建对话</span>
+              <span class="pill-chip">🔍 历史对话列表</span>
+              <span class="pill-chip">👤 个人设置</span>
+            </div>
+          </div>
+
+          <div class="mental-box highlight">
+            <span class="mental-badge">HiveOS 员工端 · 4 种心智同台</span>
+            <h3>集看业务、派任务、养能力、管文件于一体</h3>
+            <p>员工在 HiveOS 里不是单纯“聊天”，而是在一个统一工作操作系统里完成全天工作：</p>
+            <div class="mental-grid-4">
+              <div class="mental-mini">
+                <strong>1. 业务现场</strong>
+                <span>固定首页、多套系统面板与个人面板、业务范围切换</span>
+              </div>
+              <div class="mental-mini">
+                <strong>2. AI 协作流</strong>
+                <span>新建对话、文件夹分组、历史搜索、运行中/排队状态</span>
+              </div>
+              <div class="mental-mini">
+                <strong>3. 能力与自动化</strong>
+                <span>技能广场、我的技能、定时任务与失败提醒、知识库</span>
+              </div>
+              <div class="mental-mini">
+                <strong>4. 空间与运行环境</strong>
+                <span>个人工作空间、文件预览管理、终端、默认助手引擎</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pain-grid">
+          <article class="pain-card">
+            <span class="pain-num">症结 01</span>
+            <h3>上下拉扯的布局妥协</h3>
+            <p>依靠中间拖拽分割条切分菜单与对话。业务面板一展开，上面出滚动条、下面对话被压扁；收起时上面又空出大块留白。</p>
+          </article>
+          <article class="pain-card">
+            <span class="pain-num">症结 02</span>
+            <h3>五种粒度混排成一列</h3>
+            <p>具体首页、面板目录、瞬时动作“新建对话”、一级功能模块、对话流以同等权重竖排，大脑每次点击都要重新辨认层级。</p>
+          </article>
+          <article class="pain-card">
+            <span class="pain-num">症结 03</span>
+            <h3>业务上下文藏得太深</h3>
+            <p>“当前业务范围”和“默认助手引擎”藏在左下角头像的二级菜单里，跨业务干活时缺乏一眼可见的上下文锚点。</p>
+          </article>
+          <article class="pain-card">
+            <span class="pain-num">症结 04</span>
+            <h3>看业务与用 AI 硬割裂</h3>
+            <p>员工在业务看板看到异常数据，必须切走页面再找“新建对话”重新描述背景，无法在业务现场直接召唤 AI 协同分析。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 高保真可交互原型 -->
+    <section class="section alt proto-section" id="prototype">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker"><span>02</span><i></i>交互原型演练<small>会议室可全屏演示</small></div>
+          <h2>三套形态现场切换，直接点一点感受差异</h2>
+          <p>下方是高保真可交互工作台原型。建议按顺序试玩：<strong>切换左侧「方案 A / 方案 B / 现状对照」</strong>、点击主轨的 4 个世界、收起副栏看大屏、点击业务表格里的<strong>「问 AI」</strong>体验右侧副驾，以及按 <strong>⌘K / Ctrl+K</strong> 呼出全局快搜。</p>
+        </div>
+
+        <div class="proto-toolbar">
+          <div class="mode-tabs" role="tablist" aria-label="切换布局方案" id="mainModeTabs">
+            <button type="button" class="mode-tab is-active" data-mode="schemeA" role="tab" aria-selected="true">
+              方案 A · 双轨 + 场景副栏 <span class="mode-tag">主推</span>
+            </button>
+            <button type="button" class="mode-tab" data-mode="schemeB" role="tab" aria-selected="false">
+              方案 B · 单栏无分割流
+            </button>
+            <button type="button" class="mode-tab" data-mode="legacy" role="tab" aria-selected="false">
+              现状对照 · 上下分屏
+            </button>
+          </div>
+
+          <div class="proto-controls">
+            <button type="button" class="ctrl-btn is-accent" id="btnToggleSidecar">
+              <span>✨ 问 AI 副驾</span>
+            </button>
+            <button type="button" class="ctrl-btn" id="btnOpenCmdk">
+              <span>全局快搜</span>
+              <span class="kbd">⌘K</span>
+            </button>
+            <button type="button" class="ctrl-btn" id="btnToggleTheme">
+              <span>深色外观</span>
+            </button>
+            <button type="button" class="ctrl-btn" id="btnFullscreen">
+              <span>⛶ 全屏演示</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="proto-shell-wrap" id="protoShellWrap">
+          <!-- 全屏模式专用顶部控制条 -->
+          <div class="proto-fs-bar">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <strong style="color:#fff">HiveOS 员工端原型演示</strong>
+              <div class="mode-tabs" id="fsModeTabs">
+                <button type="button" class="mode-tab is-active" data-mode="schemeA">方案 A · 双轨（主推）</button>
+                <button type="button" class="mode-tab" data-mode="schemeB">方案 B · 单栏无分割</button>
+                <button type="button" class="mode-tab" data-mode="legacy">现状对照</button>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <button type="button" class="ctrl-btn" id="btnFsSidecar" style="background:#242832;border-color:#343a48;color:#f3f4f6">✨ 切换 AI 副驾</button>
+              <button type="button" class="ctrl-btn" id="btnFsTheme" style="background:#242832;border-color:#343a48;color:#f3f4f6">切换深浅色</button>
+              <button type="button" class="proto-fs-exit" id="btnExitFullscreen">退出全屏 (Esc)</button>
+            </div>
+          </div>
+
+          <!-- 工作台模拟器窗口 -->
+          <div class="wb-window mode-schemeA" id="wbWindow">
+            <div class="wb-chrome">
+              <div class="wb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="wb-url" id="wbUrlBar">hive.enterprise.local / panels / lighting-workbench</div>
+              <div class="wb-chrome-hint">交互原型 · 点击任意菜单与按钮体验</div>
+            </div>
+
+            <div class="wb-body">
+              <!-- 方案 A 专属：56px 极窄主轨 -->
+              <aside class="wb-rail" id="wbRail" aria-label="顶层导航主轨"></aside>
+
+              <!-- 场景副栏 / 单栏 / 现状栏 -->
+              <aside class="wb-sidebar" id="wbSidebar" aria-label="侧边导航栏"></aside>
+
+              <!-- 主内容画布 + 右侧 AI 副驾 -->
+              <div class="wb-main-wrap">
+                <section class="wb-canvas" id="wbCanvas" aria-label="主工作画布"></section>
+                <aside class="wb-sidecar" id="wbSidecar" hidden aria-label="情境 AI 副驾"></aside>
+              </div>
+
+              <!-- 后台运行态浮层 -->
+              <div class="wb-popover" id="wbLivePopover" hidden></div>
+
+              <!-- 个人账号浮层 -->
+              <div class="wb-popover" id="wbAccountPopover" hidden></div>
+
+              <!-- ⌘K 全局命令面板 -->
+              <div class="cmdk-backdrop" id="wbCmdk" hidden>
+                <div class="cmdk-box" role="dialog" aria-label="全局快搜与命令面板">
+                  <div class="cmdk-input-row">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" id="cmdkInput" placeholder="搜索业务面板、历史对话、技能、文件，或输入动作…" autocomplete="off">
+                    <span class="kbd">ESC</span>
+                  </div>
+                  <div class="cmdk-list" id="cmdkList"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 动态模式解读条 -->
+        <div class="proto-note-bar" id="protoNoteBar"></div>
+      </div>
+    </section>
+
+    <!-- 03 方案深度对比 -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker"><span>03</span><i></i>方案对比与建议<small>辅助拍板</small></div>
+          <h2>从扩展性、门槛和协同效率看三套方案</h2>
+          <p>不同方案不是审美偏好之争，而是对“HiveOS 未来 1~2 年业务复杂度”的架构押注。以下按 6 个核心维度横向对照：</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th style="width:16%">评估维度</th>
+                <th style="width:20%">现状：单栏上下分屏</th>
+                <th style="width:21%">方案 B：单栏无分割流</th>
+                <th style="width:23%" class="is-rec">方案 A：双轨 + 场景副栏（主推）</th>
+                <th style="width:20%">叠加方案 C：右侧 AI 副驾</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>大屏空间利用率</strong></td>
+                <td><span class="score-low">一般</span><br>侧栏收起后无法一键在核心模块与最近会话间切换。</td>
+                <td><span class="score-mid">良好</span><br>单栏统一滚动，纵向视野比现状舒服。</td>
+                <td class="is-rec"><span class="score-good">极佳</span><br>看业务大屏可收起副栏仅留 56px 主轨，释放 95% 视口。</td>
+                <td><span class="score-good">按需唤出</span><br>平时 0 占用，需要问 AI 时右滑分屏。</td>
+              </tr>
+              <tr>
+                <td><strong>多业务面板扩展性</strong></td>
+                <td><span class="score-low">较差</span><br>超过 6 个面板就会挤占下方对话区高度。</td>
+                <td><span class="score-mid">中等</span><br>面板多时需折叠或长滚，与对话共享一列。</td>
+                <td class="is-rec"><span class="score-good">极强</span><br>20 个面板与 200 条对话各占整栏，互不挤压。</td>
+                <td><span class="score-good">天然适配</span><br>任何新接入业务面板均可统一获得 AI 副驾。</td>
+              </tr>
+              <tr>
+                <td><strong>普通员工上手门槛</strong></td>
+                <td><span class="score-mid">中等</span><br>上下分割线与混合层级需要适应。</td>
+                <td><span class="score-good">极低</span><br>最接近熟悉的单栏文档/聊天形态。</td>
+                <td class="is-rec"><span class="score-good">低</span><br>与飞书、钉钉、微信电脑端一致的左轨心智，一秒看懂。</td>
+                <td><span class="score-good">极低</span><br>看到异常直接点右上角“问 AI”，比切页更直觉。</td>
+              </tr>
+              <tr>
+                <td><strong>桌面与移动端同构</strong></td>
+                <td><span class="score-low">割裂</span><br>桌面与手机导航结构差异较大。</td>
+                <td><span class="score-mid">部分一致</span><br>底部工具栏仍与手机底栏有映射差异。</td>
+                <td class="is-rec"><span class="score-good">100% 同构</span><br>桌面 4 个主轨图标即手机底部 4 个主 Tab。</td>
+                <td><span class="score-good">可对应</span><br>手机端表现为底部半屏弹出浮层。</td>
+              </tr>
+              <tr>
+                <td><strong>前端改造范围</strong></td>
+                <td>—</td>
+                <td>仅改左侧栏组件与视觉壳层，改动最小。</td>
+                <td class="is-rec"><strong>仅改壳层与导航路由映射</strong>，不碰后端接口与现有页面内核。</td>
+                <td>需在业务面板壳层注入上下文协议与抽屉容器。</td>
+              </tr>
+              <tr>
+                <td><strong>适用判断</strong></td>
+                <td>仅适合早期单业务试运行。</td>
+                <td>若未来长期只有 1~2 个面板、追求最保守迭代。</td>
+                <td class="is-rec"><strong>强烈推荐作为正式目标架构</strong>，一次解决未来 2 年扩展问题。</td>
+                <td><strong>第二/三阶段必做护城河</strong>，真正区别于通用 AI 工具。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rec-banner">
+          <div>
+            <strong>推荐拍板组合：方案 A（双轨导航 + 场景副栏）为主骨架 + 方案 C（右侧 AI 副驾）为协同引擎</strong>
+            <p>先用纯前端改造快速落地「方案 A」壳层与五大体验细节，立即消除拥挤感并统一桌面/手机心智；随后在业务面板上线「右侧 AI 副驾」，打通“看业务 → 问 AI → 沉淀技能/巡检”的完整闭环。</p>
+          </div>
+          <a class="btn-top-cta" href="#roadmap">查看三阶段排期 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 拉开产品质感的五大灵魂细节 -->
+    <section class="section alt" id="details">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker"><span>04</span><i></i>五大体验细节<small>把“能用”做成“好用且高级”</small></div>
+          <h2>决定产品高级感的，往往是这五个克制的细节</h2>
+          <p>好的企业软件不是把按钮堆满屏幕，而是把高频信息放到刚好顺手的位置、把噪音藏进恰当的时机。</p>
+        </div>
+
+        <div class="details-grid">
+          <article class="detail-card">
+            <div>
+              <span class="detail-idx">细节 01</span>
+              <h3>全局命令面板（⌘K / Ctrl+K）</h3>
+              <p>用一个悬浮快搜框替代散落在各处的放大镜：搜一句话即可直达业务面板、历史对话、技能广场或工作空间文件，也能直接执行“切深色 / 新建对话 / 唤出副驾”等快捷指令。</p>
+            </div>
+            <button type="button" class="try-link" data-demo-action="cmdk">在上方原型中试一试 ⌘K →</button>
+          </article>
+
+          <article class="detail-card">
+            <div>
+              <span class="detail-idx">细节 02</span>
+              <h3>后台运行态微胶囊（平时隐形、有事轻柔浮现）</h3>
+              <p>HiveOS 最大的价值是 AI 在后台异步替员工跑长任务与定时巡检。把“正在生成的对话 + 定时任务异常提醒”统一收进左下角微胶囊，无事零打扰，有事一眼掌控。</p>
+            </div>
+            <button type="button" class="try-link" data-demo-action="live">在上方原型中点开运行态浮层 →</button>
+          </article>
+
+          <article class="detail-card">
+            <div>
+              <span class="detail-idx">细节 03</span>
+              <h3>语义时间分组，去掉成排重复的日期尾巴</h3>
+              <p>用「进行中 → 文件夹 → 今天 / 近 7 天 / 更早」替代每行右侧机械重复的 <code>12/07</code>，把横向宝贵空间还给完整的对话标题，具体时间与快捷操作在鼠标悬停时再轻柔浮现。</p>
+            </div>
+            <button type="button" class="try-link" data-demo-action="chat-list">在上方原型中查看对话列表 →</button>
+          </article>
+
+          <article class="detail-card">
+            <div>
+              <span class="detail-idx">细节 04</span>
+              <h3>新对话升级为“每日开工台” + 上下文显性化</h3>
+              <p>把原本藏在头像二级菜单里的“业务范围”和“默认助手引擎”直接放到输入框下方作为轻量胶囊；空白页下方给出昨晚定时巡检摘要、常用技能与最近业务入口，早上打开立刻知道从哪下手。</p>
+            </div>
+            <button type="button" class="try-link" data-demo-action="new-chat">在上方原型中查看每日开工台 →</button>
+          </article>
+
+          <article class="detail-card is-wide">
+            <div>
+              <span class="detail-idx">细节 05</span>
+              <h3>暖灰底座 + 圆角悬浮主画布，且桌面与手机 100% 同构</h3>
+              <p>告别传统后台“一条硬竖线切豆腐块”的生硬感：左侧导航落于极浅暖灰底座，主工作区是一张带 12px 圆角和极细描边的纯白画布，视觉立刻透气舒展。更重要的是，桌面最左侧的 <strong>业务 / 对话 / 能力 / 空间</strong> 四个入口，直接对应手机端底部四个主 Tab，员工在电脑和手机间切换无需重新适应。</p>
+            </div>
+            <div class="isomorph-demo" aria-label="桌面左轨与手机底栏四世界同构示意图">
+              <div class="iso-desktop">
+                <div class="iso-rail">
+                  <i class="on">业务</i>
+                  <i>对话</i>
+                  <i>能力</i>
+                  <i>空间</i>
+                </div>
+                <div class="iso-screen">
+                  <span></span>
+                  <span></span>
+                  <span style="width:82%"></span>
+                  <span style="width:68%"></span>
+                </div>
+              </div>
+              <div class="iso-arrow" aria-hidden="true">⇄</div>
+              <div class="iso-mobile">
+                <div class="iso-mob-body">
+                  <span style="width:62%;background:#dedee4"></span>
+                  <span></span>
+                  <span style="width:76%"></span>
+                </div>
+                <div class="iso-mob-bar">
+                  <i class="on">业务</i>
+                  <i>对话</i>
+                  <i>能力</i>
+                  <i>空间</i>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 三阶段稳健落地路线 -->
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker"><span>05</span><i></i>落地路线与待决策项<small>不推倒重写，小步快跑</small></div>
+          <h2>分三阶段平滑演进，每阶段都可独立交付验收</h2>
+          <p>现有业务组件（面板渲染、对话流、技能广场、工作空间、个人设置）均可完整复用，不需要重构底层业务逻辑，只需先换“壳层与导航”，再逐层叠加效率与协同能力。</p>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="phase-card">
+            <span class="phase-tag">第一阶段 · 纯前端壳层重构</span>
+            <h3>落地新导航与画布材质</h3>
+            <ul>
+              <li>移除上下拖拽分割条，上线方案 A 双轨 + 可收起场景副栏</li>
+              <li>升级暖灰底座 + 圆角悬浮主画布，统一全站线性图标</li>
+              <li>对话列表改用「进行中 / 文件夹 / 今天 / 近 7 天」语义分组</li>
+              <li>移动端底栏同步对齐 4 大顶层入口，不动任何后端接口</li>
+            </ul>
+          </article>
+
+          <article class="phase-card">
+            <span class="phase-tag">第二阶段 · 效率中枢升级</span>
+            <h3>快搜、运行态与开工台</h3>
+            <ul>
+              <li>上线 <code>⌘K / Ctrl+K</code> 全局命令面板（聚合面板/对话/技能/文件）</li>
+              <li>左下角新增「后台运行态微胶囊」，聚合运行中任务与定时告警</li>
+              <li>输入框工具栏显性透出“业务范围”与“默认助手引擎”微切换</li>
+              <li>新对话空白页升级为“每日开工台”（定时摘要 + 高频技能）</li>
+            </ul>
+          </article>
+
+          <article class="phase-card">
+            <span class="phase-tag">第三阶段 · 核心差异化护城河</span>
+            <h3>业务现场 + 右侧 AI 副驾融合</h3>
+            <ul>
+              <li>业务面板与知识库右上角统一接入「问 AI（⌘J）」右侧滑出抽屉</li>
+              <li>自动携带当前业务系统、当前面板与选中条目上下文发起追问</li>
+              <li>支持在副驾里一键“生成工单 / 建定时巡检 / 展开为完整对话”</li>
+              <li>真正实现“边看业务数据、边指挥数字员工干活”的闭环</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="decision-box">
+          <h3>建议本次讨论优先拍板的 3 个问题</h3>
+          <div class="decision-list">
+            <div class="decision-item">
+              <strong>1. 左侧主结构选型</strong>
+              <p>确认采用 <strong>方案 A（双轨 + 场景副栏）</strong> 还是保守采用 <strong>方案 B（单栏无分割）</strong>？</p>
+            </div>
+            <div class="decision-item">
+              <strong>2. 顶层四大世界命名</strong>
+              <p>「业务 / 对话 / 能力 / 空间」四个词是否贴合公司一线员工日常表达？是否需要微调为更业务的叫法？</p>
+            </div>
+            <div class="decision-item">
+              <strong>3. AI 副驾（方案 C）优先级</strong>
+              <p>是否同意第一阶段先跑通新导航壳层，第二阶段紧接推进“业务面板右侧 AI 副驾”？</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container">HiveOS 员工端主界面设计提案 · 内部产品讨论材料 · 2026年12月</div>
+  </footer>
+</body>
+</html>
