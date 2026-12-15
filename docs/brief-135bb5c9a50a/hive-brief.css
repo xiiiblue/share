@@ -24,7 +24,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .brand,.print,.menu,#contents,#contents a,.actions,.actions a,.pager,.pager a,.hero-tag,.imprint{display:flex;align-items:center}
 .brand{gap:8px;font:750 25px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.045em;margin-left:-4px}
 .brand img{object-fit:contain}
-#contents{gap:clamp(16px,1.85vw,31px);height:100%}
+#contents{gap:clamp(14px,1.55vw,27px);height:100%}
 #contents a{height:100%;font-size:15px;position:relative;font-weight:520;color:#d1d1d4;white-space:nowrap}
 #contents a[aria-current],#contents a:hover,.print:hover,.menu:hover{color:var(--honey)}
 #contents a[aria-current]::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--honey)}
@@ -189,14 +189,21 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
 .ask{background:#18181b;padding:24px 28px 26px;border-radius:14px;margin-top:26px}
 .ask h3{color:#ffce62}
 .ask p{font-size:16px;color:#dbdbe0}
-@media(max-width:1060px){
+.topic-link{color:var(--gold);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.change-demo{margin:20px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.change-demo h3{background:#18181b;color:#ffda93;font-size:17px;padding:16px 22px;margin:0}
+.change-demo .tabs{padding:0 22px}
+.change-demo .tabs button{padding:12px 0}
+.change-demo p{padding:16px 22px 19px;color:var(--sub)}
+.watch dt{color:var(--gold)}
+@media(max-width:1160px){
   .summary{grid-template-columns:1.1fr 1fr;gap:24px}
   .stats div{padding-left:20px}
   .stats dd{font-size:31px}
-  #contents{gap:18px}
+  #contents{gap:14px}
   #contents a{font-size:14px}
 }
-@media(max-width:1050px){
+@media(max-width:1090px){
   :root{--bar:64px}
   .top-inner{gap:8px}
   .brand{margin-right:auto;font-size:23px;gap:6px}
@@ -220,6 +227,10 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
   .catalog>div,.phase{grid-template-columns:155px 1fr;gap:14px}
 }
 @media(max-width:720px){
+  .change-demo h3{padding:14px 16px;font-size:16px}
+  .change-demo .tabs{padding:0 14px;gap:8px}
+  .change-demo .tabs button{font-size:13px}
+  .change-demo p{padding:14px 16px;font-size:15px}
   .flow-input{padding:14px}
   .flow-input a,.flow-source a{font-size:16px}
   .flow-input p,.ch .source-caption{font-size:14px}
@@ -318,6 +329,14 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
 }
 @page{size:A4;margin:14mm}
 @media print{
+  .topic-link{color:inherit;text-decoration:none}
+  .change-demo{margin:12px 0 0;break-inside:avoid}
+  .change-demo h3{padding:8px 14px;font-size:15px}
+  .change-demo p,.change-demo p[hidden]{display:block!important;padding:6px 14px}
+  .change-demo p+p{border-top:1px solid var(--line)}
+  .watch.catalog{margin:12px 0 16px}
+  .watch.catalog>div{padding:7px 0}
+  #refresh .steps li{padding-block:5px}
   .flow-input{padding:10px 15px 0}
   .flow-input a,.flow-source a,.flow-source b{font-size:16px}
   .flow .intake{padding:5px}

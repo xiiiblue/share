@@ -9,7 +9,7 @@
 <title>照明业务知识库建设建议｜蜂巢</title>
 <meta name="description" content="用一个亮灯率案例，说明蜂巢如何将照明业务经验转化为开发、群内答疑和AI分析共同使用的知识。">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="hive-brief.css?v=e021ad37af">
+<link rel="stylesheet" href="hive-brief.css?v=21622467f7">
 <script src="hive-brief.js" defer></script>
 </head>
 <body>
@@ -152,7 +152,7 @@
     <h3>为什么有了蜂巢，还需要VitePress？</h3>
     <p><strong>VitePress负责把文档做成一本可以连续阅读的在线手册。</strong>它把Markdown文件生成静态网页，可部署在公司内网，通过现有登录入口控制访问。读者可以从设备关系一路读到指标算法，也能在浏览器里搜索“亮灯率”。蜂巢则把相同规则带进工作对话，让AI在回答具体问题时按需查阅。</p>
     <h3 class="tech-title">哪些工作可以复用，哪些需要新做？</h3>
-    <p>蜂巢已有目录导入、按能力组分配、关键词搜索和来源引用功能。试点需要新建文档仓库、配置VitePress、为QueenBee接入受限文档，并验证三处结果一致。先用高频问题检验搜索效果。若换个问法就经常找不到，再评估按语义检索的向量库。</p>
+    <p>蜂巢已有目录导入、按能力组分配、关键词搜索和来源引用功能。试点需新建文档仓库，配置VitePress，接入QueenBee，并为亮灯率试做<a class="topic-link" href="#refresh">变更检测与自动更新</a>。先用高频问题检验搜索效果，再决定是否需要按语义检索的向量库。</p>
     <div class="refs">技术参考　<a href="https://vitepress.dev/zh/guide/what-is-vitepress" target="_blank" rel="noopener noreferrer">VitePress官方介绍</a><a href="https://vitepress.dev/zh/reference/default-theme-search" target="_blank" rel="noopener noreferrer">本地搜索</a><a href="https://vitepress.dev/zh/guide/deploy" target="_blank" rel="noopener noreferrer">站点部署</a></div>
   </section>
 
@@ -198,6 +198,7 @@
         <div><dt>│  └─ 核对记录/</dt><dd>源码版本、方法位置、复算结果和确认记录</dd></div>
         <div class="folder"><dt>├─ 待确认事项/</dt><dd>未解问题、分歧及待核实的项目规则</dd></div>
         <div class="folder"><dt>├─ 验证用例/</dt><dd>合成输入、预期结果和回归测试</dd></div>
+        <div class="folder"><dt>├─ 更新检查/</dt><dd>条目与来源的对应表、检查脚本和复核期限</dd></div>
         <div class="folder"><dt>└─ 站点与发布/</dt><dd>VitePress配置、分发清单和版本记录</dd></div>
       </dl>
     </figure>
@@ -245,9 +246,9 @@
       <ol class="steps">
         <li><strong>只改原稿。</strong>维护人在Git里修改对应条目，记录适用项目、生效日期和修改依据。照明同事复核后，选定本次发布的版本。</li>
         <li><strong>分别发布。</strong>用VitePress重新生成内网手册，向蜂巢按原目录导入修订文件，更新QueenBee的只读副本。手册正文和搜索索引按相同的阅读权限分别生成。</li>
-        <li><strong>核对新旧版本。</strong>记录三个入口采用的版本，抽查同一个问题的答案和来源，逐项清理撤回或改名的旧文档。发现错误时，从Git取回上版原稿，重新发布并复查。</li>
+        <li><strong>核对新旧版本。</strong>检查三个入口的版本、答案和引用，清理已撤回或改名的旧文档。发布出错时，只有上版规则仍适用于该项目，才可恢复上版并复查。</li>
       </ol>
-      <aside class="note"><strong>试点先由维护人按清单发布。</strong>等流程稳定后，再把文档生成、版本比对和更新提醒交给自动化任务。业务判断仍由照明同事复核。</aside>
+      <aside class="note"><strong>试点先验证一条规则。</strong>以亮灯率为例，自动检查变化、生成修订草稿，维护人按清单发布。验证可靠后，再把已批准版本的分发和核对交给定时任务。<a class="topic-link" href="#refresh">查看自动更新方案 →</a></aside>
   </section>
 
   <section id="build" class="ch" data-page="知识维护" aria-labelledby="build-title">
@@ -259,29 +260,63 @@
       <div><dt><span>02</span>研发参考</dt><dd>单独保存数据字典、接口说明、代码依据、适用版本和测试用例。开发人员能追查每个字段从哪来，改动后能验证结果。</dd></div>
       <div><dt><span>03</span>待确认清单</dt><dd>把程序、文档和业务说法的分歧单列。例如，面板颜色门槛和AI提示中的目标值是否相同？哪个适用于项目考核？确认前保留疑问。</dd></div>
     </dl>
-    <h3>怎样保证知识不过时？</h3>
-    <p>每条规则记录来源、项目、版本和核对日期，分别标记“源码已核对”“数据已验证”“业务已确认”。程序或配置变化时，提示维护人复核相关条目。群里答不清的问题，也进入下一轮整理清单。</p>
+    <h3>每条规则要记录哪些信息？</h3>
+    <p>用条目编号关联代码文件及方法、数据表及字段、配置项和验证用例。保留适用项目、现场版本、生效时段、负责人和下次复核日期。分别记录“源码已核对”“数据已验证”“业务已确认”，自动检查成功不会改写业务确认日期。</p>
+    <h3 class="tech-title">AI答疑时，怎么知道该用哪一版？</h3>
+    <p>建议为蜂巢和QueenBee增加引用前检查。系统按项目、业务日期和规则有效期筛选条目，再核对发布版本与复核状态。项目不清楚时先追问，条目已失效或状态无法核实时提示“待核实”。内网手册同步标明有效期，撤下失效内容并重建搜索索引。</p>
     <h3 class="tech-title">一次业务确认可以解决哪些问题？</h3>
     <p>以长期灭灯为例，程序允许按配置排除部分灯源。蜂巢团队先核对计算方法和历史样本，再请照明同事确认哪些项目适用、从何时生效、是否用于考核。确认一次，就能同时补充手册说明、面板提示和AI分析的判断条件。</p>
     <aside class="note"><strong>按用途分开管理。</strong>业务手册只发布确认过的解释。源码位置、数据库字段和验证记录留在研发参考中。待确认事项只供内部核对，不参与群内答疑。知识库不保存凭据和原始业务明细。</aside>
   </section>
 
+  <section id="refresh" class="ch" data-page="自动更新" aria-labelledby="refresh-title">
+    <div class="kicker"><span>08</span><i></i>自动更新<small>照明业务知识库建设建议</small></div>
+    <h2 id="refresh-title">系统变了，知识库怎样跟上？</h2>
+    <p><strong>让程序自动发现变化，让AI起草修订，让业务人员确认规则。</strong>建议在内网运行定时任务，按项目保留上次成功检查的版本和结果。以下频率为试点建议，可根据发布节奏调整。</p>
+    <dl class="catalog watch">
+      <div><dt>每小时 · 查代码</dt><dd>只读检查三个GitLab仓库的新提交，对比改动文件和方法。开发分支有变化就生成预警，核实项目上线版本和生效日期后再切换规则。</dd></div>
+      <div><dt>每晚 · 查数据库</dt><dd>只读比对表、字段、类型、枚举及获准读取的关键配置，抽样复算最新日报。新增业务记录按需查询，结构或配置变化、复算结果不符才触发复核。</dd></div>
+      <div><dt>每周 · 查遗漏</dt><dd>复查未关联到条目的改动、到期条目和答疑中发现的矛盾。对考核文件、口头约定等系统看不到的变化，由业务对接人补充。项目升级时加查一次。</dd></div>
+    </dl>
+    <h3>发现变化后，哪些内容会自动更新？</h3>
+    <ol class="steps">
+      <li><strong>定位影响。</strong>按来源对应表找出相关条目、Skill、面板和AI分析任务。没有匹配到的变更进入维护清单，避免漏掉新增逻辑。</li>
+      <li><strong>起草与验证。</strong>AI在私有Git仓库提交修订建议，列出新旧差异和证据，自动运行相关用例。公式、阈值或适用范围有变化时，请照明业务代表确认。</li>
+      <li><strong>发布与核验。</strong>正式运行后，批准的版本自动分发到VitePress、蜂巢和QueenBee。逐一核对版本、引用和代表性问题，全部通过才登记为发布成功。</li>
+    </ol>
+    <div class="change-demo">
+      <h3>示例 · 某项目调整了长期灭灯的排除天数</h3>
+      <div class="tabs" role="group" aria-label="查看不同时点的答疑方式">
+        <button type="button" aria-pressed="true" aria-controls="change-dev">开发版修改</button>
+        <button type="button" aria-pressed="false" aria-controls="change-live">现场已变</button>
+        <button type="button" aria-pressed="false" aria-controls="change-done">复核通过</button>
+      </div>
+      <div aria-live="polite">
+        <p id="change-dev"><strong>开发版修改</strong>　维护人收到差异和草稿。若现场确认仍用旧版，QueenBee继续按现场规则答复，注明适用项目和核对日期。</p>
+        <p id="change-live" hidden><strong>现场已变</strong>　新口径尚未确认，暂停引用该项目旧阈值。询问当前天数时，提示“项目配置已调整，具体天数待核实”。</p>
+        <p id="change-done" hidden><strong>复核通过</strong>　新版按项目和生效日期启用。追问上月报表时，按报表日期查当时的规则，其他项目不受影响。</p>
+      </div>
+    </div>
+    <aside class="note"><strong>检查失败或资料过期怎么办？</strong>　失败即提醒维护人，从上次成功位置重试。建议关键来源超过24小时未成功检查、条目过期或发布版本不一致时，暂停引用受影响的结论，显示最后核对时间和待核实原因。复查通过后再恢复。</aside>
+  </section>
+
   <section id="plan" class="ch" data-page="试点计划" aria-labelledby="plan-title">
-    <div class="kicker"><span>08</span><i></i>试点计划<small>照明业务知识库建设建议</small></div>
+    <div class="kicker"><span>09</span><i></i>试点计划<small>照明业务知识库建设建议</small></div>
     <h2 id="plan-title">第2天看手册，第5天验收</h2>
     <p>首轮试点计划用<strong>5个工作日</strong>，覆盖亮灯率、单灯在线率、远程终端（RTU）在线率、节能率、能耗和报警六类问题。AI负责批量整理，业务人员集中核对关键规则和例外。</p>
     <div class="phases">
       <div class="phase"><b><small>第1天</small>梳理问题</b><p>AI按六类问题查找页面、接口和计算代码。蜂巢团队同步建私有Git仓库，留出一组真实问题，记录现有查找用时和咨询次数。</p></div>
-      <div class="phase"><b><small>第2天</small>预览手册</b><p>AI整理30～50条初稿，附上依据和反例。蜂巢团队用只读数据抽查关键指标，生成可搜索的VitePress手册预览和待确认清单。</p></div>
+      <div class="phase"><b><small>第2天</small>预览手册</b><p>AI整理30～50条初稿，附上依据和反例。蜂巢团队只读抽查指标，生成VitePress预览，并为亮灯率登记代码、字段和配置来源。</p></div>
       <div class="phase"><b><small>第3天</small>确认规则</b><p>照明业务代表集中核对计算口径、项目差异和例外情况。蜂巢团队同步修订。仍有分歧的条目保留在研发侧。</p></div>
-      <div class="phase"><b><small>第4天</small>小范围试用</b><p>将已确认条目发布到内网手册，按权限导入蜂巢并接入QueenBee。检查不同用户的可见范围，演练一次更新，核对三个入口的版本和引用。</p></div>
+      <div class="phase"><b><small>第4天</small>小范围试用</b><p>按权限把确认过的内容发布到三个入口。用模拟的代码和配置变化演练自动发现、生成草稿、人工确认和发布，再模拟一次检查中断。</p></div>
       <div class="phase"><b><small>第5天</small>对照验收</b><p>开发人员和AI分别回答首日留出的题目，照明业务代表复核。双方汇总结果和待解决问题，决定是否扩大试用范围。</p></div>
     </div>
-    <h3>首轮验收看三项结果</h3>
+    <h3>首轮验收看四项结果</h3>
     <ul class="measure">
       <li><strong>能否减少重复咨询？</strong> 对比同类问题的平均查找用时，以及每十个问题中需要跨部门咨询的数量。</li>
       <li><strong>回答是否可靠？</strong> 由业务代表核对答案及来源，分别统计答对、答错和资料不足的情况，优先处理可能误导现场判断的错误。</li>
       <li><strong>能否用于真实开发？</strong> 用同一组案例检查Skill、面板和AI的结论是否一致，记录发现并纠正了哪些口径差异。</li>
+      <li><strong>过期答案能否及时停用？</strong> 核对演练中发现变化的耗时、受影响条目是否找全、过期规则是否停用，以及恢复后三个入口的版本和引用是否一致。</li>
     </ul>
     <p>若查找用时和重复咨询下降、关键规则经核对无误，再扩大使用范围。后续可用于新人培训、需求评审，以及照明系统升级后检查哪些面板和Skill需要同步调整。</p>
     <aside class="ask">
