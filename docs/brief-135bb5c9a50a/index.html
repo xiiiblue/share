@@ -88,6 +88,45 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
 .answer h3{font-size:17px}
 .answer p{color:var(--sub)}
 .answer .answer-foot{font-size:14px;margin-top:10px;color:var(--green)}
+.flow{margin:24px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fbfcfa}
+.flow-source{padding:20px 22px;background:var(--ink);color:white;text-align:center}
+.flow-source b{font-size:19px}
+.flow-source p{font-size:14px;color:#d8e7ec;margin-top:3px}
+.flow-step{text-align:center;color:var(--green);font-size:14px;font-weight:600;padding:14px 10px 0}
+.flow-branches{display:block;width:100%;height:30px;color:#66a89b}
+.outputs{display:grid;grid-template-columns:repeat(3,1fr);padding:0 14px 19px}
+.output{padding:3px 16px 0;text-align:center}
+.output+.output{border-left:1px solid var(--line)}
+.output b{display:block;font-size:18px}
+.output span{display:block;color:var(--green);font-size:14px;font-weight:600}
+.output p{font-size:15px;color:var(--sub);text-align:left;margin-top:8px}
+.flow figcaption{padding:13px 22px;background:#f1f5f3}
+.tech-title{margin-top:24px}
+.tech-example{margin-top:32px;padding-top:32px;border-top:1px solid var(--line)}
+.refs{margin-top:16px;font-size:14px;color:var(--sub)}
+.refs a{color:var(--green);text-decoration:underline;text-underline-offset:3px;display:inline-block;margin-right:14px}
+.sample{border:1px solid var(--line);border-radius:12px;margin:20px 0 25px;overflow:hidden}
+.sample .tabs{background:#f4f8f6;padding:0 20px;gap:24px}
+.sample .tabs span{font-size:13px;color:var(--sub);margin-left:auto}
+.manual{display:grid;grid-template-columns:183px 1fr}
+.side{background:#f8faf9;color:var(--sub);padding:22px 17px;line-height:2.15;font-size:14px;border-right:1px solid var(--line)}
+.side b,.side span{display:block}
+.side b{color:var(--ink);margin-bottom:10px;font-size:16px}
+.side .selected{color:var(--green);font-weight:600;background:var(--soft);padding:2px 10px;border-radius:5px}
+.article{padding:23px 26px}
+.article .path{font-size:13px;color:var(--green);margin-bottom:8px}
+.article h3{font-size:21px;margin-bottom:14px}
+.article p{color:var(--sub);font-size:15px}
+.article p+p{margin-top:10px}
+.article strong{display:block}
+.raw{margin:0;background:#102f3c;color:#edf7f8;padding:20px 24px;font:14px/1.8 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.raw b{color:#ffda93;font-weight:500}
+.sample [hidden]{display:none}
+.print-source{display:none}
+.steps{list-style:none;margin:14px 0 0;padding:0;counter-reset:stage}
+.steps li{counter-increment:stage;padding:12px 0 12px 38px;position:relative;border-top:1px solid var(--line);color:var(--sub)}
+.steps li::before{content:counter(stage,decimal-leading-zero);position:absolute;left:0;font-weight:600;color:var(--green)}
+.steps strong{color:var(--ink)}
 .catalog{margin:28px 0 22px}
 .catalog>div,.phase{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
 .catalog dt{font-weight:600;display:flex;gap:11px;align-items:baseline}
@@ -107,6 +146,7 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
 .ask p{color:#f0f4f4;font-size:17px}
 .ending{justify-content:space-between;gap:12px;padding:20px var(--pad);color:#536671;font-size:13px;background:var(--paper)}
 @media(max-width:820px){
+ .output{padding:3px 10px 0}
  .cover-art{width:56%}
  .cover-content{padding-bottom:45px}
  .nav-inner{gap:0;justify-content:space-between}
@@ -118,6 +158,23 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
  .labels{gap:5px 10px}
 }
 @media(max-width:680px){
+ .flow-source{padding:17px}
+ .flow-source b,.output b{font-size:16px}
+ .flow-step{padding:10px 13px;background:var(--soft)}
+ .flow-branches,.side,.sample .tabs span{display:none}
+ .outputs{grid-template-columns:1fr;padding:0 17px}
+ .output+.output{border-left:0;border-top:1px solid var(--line)}
+ .output{text-align:left;padding:13px 0}
+ .output p{margin-top:3px}
+ .output span{font-size:13px}
+ .flow figcaption{padding:12px 16px}
+ .manual{grid-template-columns:1fr}
+ .article,.raw{padding:17px}
+ .article h3{font-size:18px}
+ .sample .tabs{padding:0 16px}
+ .raw{font-size:13px}
+ .steps li{font-size:15px;padding-left:29px}
+ .refs{font-size:13px}
  :root{--pad:clamp(18px,5.4vw,30px)}
  html{scroll-padding-top:60px}
  .cover-content{padding:22px var(--pad) 0}
@@ -158,6 +215,7 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
  .ending{flex-wrap:wrap;gap:4px}
 }
 @media(max-width:380px){
+ .nav a{font-size:13px;letter-spacing:-.02em}
  .eyebrow{font-size:12px;gap:6px;letter-spacing:0;white-space:nowrap}
  .eyebrow time{letter-spacing:0}
  .brand{font-size:14px;gap:5px}
@@ -193,7 +251,29 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
  .catalog>div,.phase{grid-template-columns:140px 1fr;padding:11px 0;gap:12px}
  .catalog dt,.phase b{font-size:15px}
  .ask{padding:20px var(--pad)}
- #use,#plan,#build{break-before:page;border:0}
+ #use,#tech,.tech-example,#plan,#build{break-before:page;border:0}
+ .tech-example{padding-top:4px;margin:0}
+ .tech-example>p{font-size:14px}
+ .tech-example .note{padding:9px 14px;margin-top:10px;font-size:13px}
+ #tech{padding-bottom:0}
+ .flow{margin:18px 0}
+ .flow-source{padding:14px}
+ .output{padding:3px 11px 0}
+ .output p,.article p,.steps li,.flow figcaption{font-size:14px}
+ .output b{font-size:16px}
+ .tech-title{margin-top:19px}
+ .article{padding:10px 14px}
+ .article .path{margin-bottom:3px}
+ .article h3{font-size:18px}
+ .article p+p{margin-top:6px}
+ .sample{margin:11px 0 12px}
+ .sample .manual[hidden]{display:grid}
+ .sample .raw[hidden],.print-source{display:block}
+ .raw{font-size:12px;line-height:1.42;padding:8px 18px}
+ .print-source{margin-top:0;background:#102f3c;font-size:13px;color:#ffda93;padding:8px 18px 0}
+ .steps{margin-top:8px}
+ .steps li{padding:6px 0 6px 32px}
+ .refs{font-size:13px}
  .cover-content{padding:14px var(--pad) 19px}
  .cover-art{width:45%}
  h1{margin:13px 0 8px}
@@ -274,6 +354,7 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
   <div class="nav-inner">
     <a href="#case" aria-current="location">业务案例</a>
     <a href="#use">使用方式</a>
+    <a href="#tech">技术方案</a>
     <a href="#build">知识维护</a>
     <a href="#plan">试点计划</a>
     <button type="button" class="print" id="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg>打印 / 存为PDF</button>
@@ -281,7 +362,7 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
 </nav>
 <div class="inside">
   <div class="lead">
-    <p><b>建议用一个月做小范围试点。</b>先整理亮灯率、在线率等六类高频问题，复用蜂巢已有的知识库，让一次业务确认可以同时用于开发、答疑和AI分析。</p>
+    <p><b>建议用一个月做小范围试点。</b>先整理亮灯率、在线率等六类高频问题。用Git统一维护原稿，用VitePress生成在线手册，同一批规则供蜂巢和QueenBee查阅。</p>
     <p class="sub">蜂巢开发团队和照明业务团队分属不同部门。现在，开发人员遇到统计规则、异常情况或项目差异，经常需要临时找人问。答案散落在聊天和个人笔记里，下一位同事还得重新问，面板和AI也可能给出不同的解释。</p>
   </div>
 
@@ -349,8 +430,78 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
     <p>例如“近期亮灯率很高，为什么投诉增加了？”知识库提供指标解释，Skill提供可重复的查询和处理步骤。AI可以通过已授权的业务接口查询排除比例和离线趋势，再按路段、时段对照投诉记录。若没有投诉数据，就明确说明关联尚未证实。</p>
   </section>
 
+  <section id="tech" class="ch">
+    <div class="kicker"><span>03</span><i></i>技术方案</div>
+    <h2>知识库应该以什么形式存在？</h2>
+    <p><strong>维护人员只改一份原稿，读者有三个入口。</strong>建议单独建立私有Git仓库，用Markdown这种可以直接阅读的纯文本格式编写业务条目。Git记录每次修改的内容、时间和原因，出现错误时可以找回旧版本。</p>
+    <figure class="flow" aria-label="照明知识从原稿到三个使用入口的发布流程">
+      <div class="flow-source">
+        <b>照明知识原稿 · 私有Git仓库</b>
+        <p>业务规则、适用项目、核对依据和测试案例一起维护</p>
+      </div>
+      <div class="flow-step">业务复核后，按读者权限从同一版本选取文档</div>
+      <svg class="flow-branches" viewBox="0 0 900 30" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M450 2V24M155 24V14Q155 10 159 10H741Q745 10 745 14V24M150 19l5 5 5-5M445 19l5 5 5-5M740 19l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="outputs">
+        <div class="output"><span>开发与业务人员</span><b>VitePress在线手册</b><p>用浏览器按目录翻阅、全文搜索、分享具体章节。适合系统学习，也方便核对规则原文。</p></div>
+        <div class="output"><span>蜂巢员工与AI</span><b>蜂巢知识库</b><p>管理员按目录导入文档，分配给相应的员工组。AI按关键词查找、读取相关段落，回答时附上来源。</p></div>
+        <div class="output"><span>获准使用的工作群</span><b>QueenBee群内答疑</b><p>为每类群准备获准阅读的只读文档。按项目和问题查找规则，缺少项目或日期时先追问。</p></div>
+      </div>
+      <figcaption>知识库保存规则和脱敏案例。要回答“昨晚哪些路灯没亮”，仍需通过已有授权接口查询业务数据。阅读手册不会获得数据库权限。</figcaption>
+    </figure>
+    <h3>为什么有了蜂巢，还需要VitePress？</h3>
+    <p><strong>VitePress负责把文档做成一本可以连续阅读的在线手册。</strong>它把Markdown文件生成静态网页，可部署在公司内网，通过现有登录入口控制访问。读者可以从设备关系一路读到指标算法，也能在浏览器里搜索“亮灯率”。蜂巢则把相同规则带进工作对话，让AI在回答具体问题时按需查阅。</p>
+    <h3 class="tech-title">哪些工作可以复用，哪些需要新做？</h3>
+    <p>蜂巢已有目录导入、按能力组分配、关键词搜索和来源引用功能。试点需要新建文档仓库、配置VitePress、为QueenBee接入受限文档，并验证三处结果一致。先用高频问题检验搜索效果。若换个问法就经常找不到，再评估按语义检索的向量库。</p>
+    <div class="refs">技术参考　<a href="https://vitepress.dev/zh/guide/what-is-vitepress" target="_blank" rel="noopener noreferrer">VitePress官方介绍</a><a href="https://vitepress.dev/zh/reference/default-theme-search" target="_blank" rel="noopener noreferrer">本地搜索</a><a href="https://vitepress.dev/zh/guide/deploy" target="_blank" rel="noopener noreferrer">站点部署</a></div>
+    <div class="tech-example" id="example">
+      <div class="kicker"><span>03</span><i></i>技术方案 · 条目示例</div>
+      <h2>一份原稿怎样变成一页手册？</h2>
+      <p>例如，在拟建的<code>lighting-knowledge</code>仓库中，维护人员可以编辑“业务手册 / 指标与算法 / 亮灯率日报.md”。下方用同一段内容展示读者和编辑者分别看到的样子。</p>
+      <div class="sample">
+        <div class="tabs" role="group" aria-label="比较手册页面与知识原稿">
+          <button type="button" aria-controls="manual-demo" aria-pressed="true">在线手册</button>
+          <button type="button" aria-controls="source-demo" aria-pressed="false">Markdown原稿</button>
+          <span>VitePress页面示意 · 待业务确认</span>
+        </div>
+        <div aria-live="polite">
+          <div class="manual" id="manual-demo">
+            <div class="side" aria-label="手册目录示意"><b>照明业务手册</b><span>设备与术语</span><span>业务流程</span><span>指标与算法</span><span class="selected">亮灯率日报</span><span>常见问题</span><span>项目差异</span></div>
+            <div class="article">
+              <div class="path">指标与算法　/　样稿 · 待业务确认</div>
+              <h3>道路亮灯率为0%，整条路都没亮吗？</h3>
+              <p><strong>先看有多少盏灯参与计算</strong>从计划亮灯数中扣除不参与计算数。剩下的数量为0时，日报也可能记为0%。</p>
+              <p><strong>举例</strong>计划亮灯10盏，10盏都被排除。此时应查看排除原因，不能断定整条路全灭。</p>
+              <p><strong>适用范围</strong>道路亮灯率日报。实时地图和月报需另查。</p>
+            </div>
+          </div>
+          <div class="print-source">对应的Markdown原稿</div>
+          <pre class="raw" id="source-demo" hidden><b># 道路亮灯率为0%，整条路都没亮吗？</b>
+&gt; 指标与算法 / 样稿 · 待业务确认
+
+<b>## 先看有多少盏灯参与计算</b>
+从计划亮灯数中扣除不参与计算数。剩下的数量为0时，日报也可能记为0%。
+
+<b>## 举例</b>
+计划亮灯10盏，10盏都被排除。此时应查看排除原因，不能断定整条路全灭。
+
+<b>## 适用范围</b>
+道路亮灯率日报。实时地图和月报需另查。</pre>
+        </div>
+      </div>
+      <h3>一条规则变了，怎样让三个入口一起更新？</h3>
+      <ol class="steps">
+        <li><strong>只改原稿。</strong>维护人在Git里修改对应条目，记录适用项目、生效日期和修改依据。照明同事复核后，选定本次发布的版本。</li>
+        <li><strong>分别发布。</strong>用VitePress重新生成内网手册，向蜂巢按原目录导入修订文件，更新QueenBee的只读副本。手册正文和搜索索引按相同的阅读权限分别生成。</li>
+        <li><strong>核对新旧版本。</strong>记录三个入口采用的版本，抽查同一个问题的答案和来源，逐项清理撤回或改名的旧文档。发现错误时，从Git取回上版原稿，重新发布并复查。</li>
+      </ol>
+      <aside class="note"><strong>试点先由维护人按清单发布。</strong>等流程稳定后，再把文档生成、版本比对和更新提醒交给自动化任务。业务判断仍由照明同事复核。</aside>
+    </div>
+  </section>
+
   <section id="build" class="ch">
-    <div class="kicker"><span>03</span><i></i>知识维护</div>
+    <div class="kicker"><span>04</span><i></i>知识维护</div>
     <h2>让照明同事集中确认关键判断</h2>
     <p>由蜂巢团队借助AI整理初稿。先沿着页面、接口、计算程序追查规则，再用只读数据抽样核对。照明同事重点确认规则的业务含义、适用范围和例外情况，减少从头讲解的工作量。</p>
     <dl class="catalog">
@@ -362,17 +513,17 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
     <p>每条规则记录来源、项目、版本和核对日期，分别标记“源码已核对”“数据已验证”“业务已确认”。程序或配置变化时，提示维护人复核相关条目。群里答不清的问题，也进入下一轮整理清单。</p>
     <h3 style="margin-top:22px">一次业务确认可以解决哪些问题？</h3>
     <p>以长期灭灯为例，程序允许按配置排除部分灯源。蜂巢团队先核对计算方法和历史样本，再请照明同事确认哪些项目适用、从何时生效、是否用于考核。确认一次，就能同时补充手册说明、面板提示和AI分析的判断条件。</p>
-    <aside class="note"><strong>复用现有工具</strong>　用独立的私有Git仓库保存Markdown文档和修订历史。蜂巢已有目录导入、按组授权、搜索和来源引用功能，可用于试点。QueenBee另行接入获准使用的内容。现场查询继续沿用原有权限，知识库不保存凭据和原始业务明细。</aside>
+    <aside class="note"><strong>按用途分开管理。</strong>业务手册只发布确认过的解释。源码位置、数据库字段和验证记录留在研发参考中。待确认事项只供内部核对，不参与群内答疑。知识库不保存凭据和原始业务明细。</aside>
   </section>
 
   <section id="plan" class="ch">
-    <div class="kicker"><span>04</span><i></i>试点计划</div>
+    <div class="kicker"><span>05</span><i></i>试点计划</div>
     <h2>先试一个月，用真实问题检验效果</h2>
     <p>从蜂巢已经涉及的<strong>亮灯率、单灯在线率、远程终端（RTU）在线率、节能率、能耗和报警</strong>六类问题开始。首批以30～50条高频知识为整理目标，优先保证已有条目的准确性。</p>
     <div class="phases">
-      <div class="phase"><b><small>第1周</small>选题与摸底</b><p><strong>蜂巢团队梳理问题和资料</strong>收集开发与答疑中反复出现的问题，选取一组保留到最后验收的题目。记录目前找答案的用时和需要跨部门咨询的次数。</p></div>
-      <div class="phase"><b><small>第2～3周</small>编写与核对</b><p><strong>蜂巢团队起草，照明业务代表核对</strong>每条知识配上实际案例、依据和容易误判的反例。集中确认有分歧的规则，未确认内容保留在研发侧。</p></div>
-      <div class="phase"><b><small>第4周</small>小范围试用</b><p><strong>邀请开发和业务人员共同验收</strong>在授权的试用范围内，让人员和AI分别回答验收题。对照业务代表的判断，记录误答、漏答、查找用时和仍需咨询的问题。</p></div>
+      <div class="phase"><b><small>第1周</small>选题与摸底</b><p><strong>蜂巢团队搭建样本手册</strong>建私有Git仓库，用亮灯率样稿验证VitePress目录和搜索。收集高频问题并留出验收题，记录目前查找用时和跨部门咨询次数。</p></div>
+      <div class="phase"><b><small>第2～3周</small>编写与核对</b><p><strong>蜂巢团队起草，照明业务代表核对</strong>每条知识配上依据和容易误判的反例。将已确认条目发布到内网手册，按权限导入蜂巢、接入QueenBee，抽查不同用户能看到的内容。</p></div>
+      <div class="phase"><b><small>第4周</small>小范围试用</b><p><strong>邀请开发和业务人员共同验收</strong>让人员和AI分别回答验收题。对照业务代表的判断，记录误答、漏答、查找用时和仍需咨询的问题。演练一次规则更新，核对三个入口的版本和引用。</p></div>
     </div>
     <h3>一个月后，看三项结果</h3>
     <ul class="measure">
@@ -390,14 +541,16 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
 <footer class="ending"><span>蜂巢 · 照明业务知识库建设建议</span><span>调研建议稿　2026年12月15日</span></footer>
 </main>
 <script>
-const sceneButtons = [...document.querySelectorAll('.tabs button')];
-for (const button of sceneButtons) {
-  button.addEventListener('click', () => {
-    for (const item of sceneButtons) {
-      item.setAttribute('aria-pressed', String(button === item));
-      document.getElementById(item.getAttribute('aria-controls')).hidden = button !== item;
-    }
-  });
+for (const group of document.querySelectorAll('.tabs')) {
+  const buttons = group.querySelectorAll('button');
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const item of buttons) {
+        item.setAttribute('aria-pressed', String(button === item));
+        document.getElementById(item.getAttribute('aria-controls')).hidden = button !== item;
+      }
+    });
+  }
 }
 const anchors = [...document.querySelectorAll('.nav a')];
 const sections = anchors.map(a => document.querySelector(a.hash));
