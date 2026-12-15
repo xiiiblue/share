@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c2634">
+<title>照明业务知识库建设建议｜蜂巢</title>
+<meta name="description" content="用一个亮灯率案例，说明蜂巢如何将照明业务经验转化为开发、群内答疑和AI分析共同使用的知识。">
+<style>
+:root{--paper:#f6f6f2;--ink:#102d39;--sub:#47606b;--line:#d7dfdd;--green:#007467;--orange:#ffc15a;--gold:#955510;--soft:#e7f2ed;--pad:clamp(20px,5.8vw,68px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,figure,dl,dd{margin:0}
+h1,h2,h3{line-height:1.35;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid #158fca;outline-offset:3px}
+b,strong,h3{font-weight:650}
+main,.wrap{max-width:1100px;margin:auto}
+main{background:#fff}
+.cover{position:relative;isolation:isolate;background:#0c2634;overflow:hidden;color:white}
+.cover-art{position:absolute;bottom:0;right:0;width:59%;height:auto;z-index:-1}
+.cover-content{padding:33px var(--pad) 62px;position:relative}
+.eyebrow,.row,.brand,.nav-inner,.tabs,.labels,.ending{display:flex;align-items:center}
+.eyebrow{font-size:14px;letter-spacing:.075em;color:#d9e7e8;gap:12px}
+.brand{color:#fff;gap:8px;font-size:17px;font-weight:600}
+.brand svg{width:23px;height:24px}
+.eyebrow .rule{width:1px;height:14px;background:#789098}
+.eyebrow time{font-size:13px;color:#d2dfe4;letter-spacing:.035em}
+h1{margin:54px 0 17px;font-size:clamp(34px,4.3vw,53px);letter-spacing:.015em;font-weight:690;line-height:1.23}
+.cover-content>p{color:#dfebee;max-width:50%;font-size:clamp(16px,1.7vw,19px);line-height:1.85;text-wrap:pretty}
+.nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.nav-inner{padding:0 var(--pad);gap:clamp(20px,4.8vw,59px)}
+.nav a,.print{padding:16px 0;font-size:15px;font-weight:550;color:var(--sub);position:relative;white-space:nowrap}
+.nav a[aria-current],.nav a:hover{color:var(--green)}
+.nav a[aria-current]::after{content:"";position:absolute;height:3px;bottom:-1px;left:0;right:0;background:var(--green)}
+.print{border:0;background:none;display:flex;align-items:center;gap:7px;margin-left:auto;font-size:14px}
+.print svg{width:17px}
+.print:hover{text-decoration:underline}
+.inside{padding:0 var(--pad)}
+.lead{padding:35px 0 32px}
+.lead p{font-size:clamp(18px,2vw,22px);line-height:1.75;letter-spacing:.01em}
+.lead b{color:var(--green)}
+.lead .sub{color:var(--sub);margin:12px 0 0;font-size:16px}
+.ch{padding:44px 0;border-top:1px solid var(--line)}
+.kicker{color:var(--green);font-size:14px;font-weight:600;letter-spacing:.08em;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.kicker span{font:600 15px/1.25 ui-monospace,monospace}
+.kicker i{height:1px;width:26px;background:#76a99f}
+h2{font-size:clamp(24px,2.9vw,32px);letter-spacing:.005em;margin-bottom:15px}
+h3{font-size:19px;margin-bottom:10px}
+.ch>p{color:var(--sub);max-width:58em}
+.ch p strong{color:var(--ink)}
+.figure{margin:25px 0 23px;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);background:#fbfcfa}
+.figure-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.figure-top strong{font-size:19px}
+.small,figcaption,.scope{font-size:14px;color:var(--sub)}
+.example{display:grid;grid-template-columns:.95fr 1fr;gap:clamp(25px,5vw,58px);align-items:center;margin:25px 0}
+.lights{display:grid;grid-template-columns:repeat(20,1fr);gap:clamp(3px,.55vw,7px)}
+.lights i,.legend i{display:block;aspect-ratio:1;border-radius:50%;background:#0b8876}
+.lights i.off,.legend i.off{background:#cc5b27;border-radius:2px}
+.lights i.out,.legend i.out{background:#d6dedb}
+.labels{flex-wrap:wrap;gap:6px 16px;margin-top:15px}
+.legend{display:flex;align-items:center;gap:6px;font-size:14px}
+.legend i{width:10px}
+.calc{display:grid;gap:12px}
+.math{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.math small{font-size:14px;display:block;color:var(--sub)}
+.math b{font-size:clamp(26px,3vw,33px);letter-spacing:-.035em;white-space:nowrap;line-height:1.35}
+.math:first-child{border-bottom:1px solid var(--line);padding-bottom:13px}
+.math:last-child b{color:var(--green)}
+figcaption{border-top:1px solid var(--line);padding-top:15px}
+.group{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:25px}
+.group>div{border-top:3px solid #94b8ae;padding-top:15px}
+.group p{font-size:15px;color:var(--sub)}
+.group>div:last-child{border-color:#da9348}
+.note{margin-top:24px;border-left:3px solid var(--green);background:var(--soft);padding:16px 22px;color:#163f3a}
+.reader{margin:22px 0 24px;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.question{background:#102f3c;color:#fff;padding:22px 28px;font-size:20px;font-weight:600;line-height:1.5}
+.question span{display:block;color:#fbd390;font-size:13px;font-weight:500;letter-spacing:.08em;margin-bottom:5px}
+.tabs{border-bottom:1px solid var(--line);padding:0 28px;gap:32px}
+.tabs button{padding:14px 0;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--sub);font-weight:550;font-size:15px}
+.tabs button[aria-pressed=true]{color:var(--green);border-bottom-color:var(--green)}
+.tabs button:hover{color:var(--green)}
+.answer{padding:23px 28px 26px;min-height:162px}
+.answer h3{font-size:17px}
+.answer p{color:var(--sub)}
+.answer .answer-foot{font-size:14px;margin-top:10px;color:var(--green)}
+.catalog{margin:28px 0 22px}
+.catalog>div,.phase{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.catalog dt{font-weight:600;display:flex;gap:11px;align-items:baseline}
+.catalog dt span{color:var(--green);font-size:13px}
+.catalog dd,.phase p,.ask p{color:var(--sub)}
+.catalog>div:last-child,.phase:last-child{border-bottom:1px solid var(--line)}
+.phase b,.catalog dt{font-size:17px}
+.phase b small{display:block;font-size:14px;color:var(--green);font-weight:550}
+.phase p strong{display:block;margin-bottom:2px;font-weight:600}
+.phases{margin:23px 0 29px}
+.measure{padding:20px 23px;border-radius:12px;background:#f1f5f3;margin:20px 0;list-style:none}
+.measure li{position:relative;padding-left:19px}
+.measure li+li{margin-top:10px}
+.measure li:before{content:"";position:absolute;top:.75em;left:0;width:7px;height:7px;border-radius:50%;background:#168574}
+.ask{padding:32px var(--pad) 38px;background:#102f3c;color:#fff}
+.ask h2{color:#ffcf80;font-size:23px}
+.ask p{color:#f0f4f4;font-size:17px}
+.ending{justify-content:space-between;gap:12px;padding:20px var(--pad);color:#536671;font-size:13px;background:var(--paper)}
+@media(max-width:820px){
+ .cover-art{width:56%}
+ .cover-content{padding-bottom:45px}
+ .nav-inner{gap:0;justify-content:space-between}
+ .print{margin-left:0}
+ .group{gap:16px}
+ .catalog>div,.phase{grid-template-columns:155px 1fr;gap:14px}
+ .example{gap:25px}
+ .lights{grid-template-columns:repeat(10,1fr);max-width:196px}
+ .labels{gap:5px 10px}
+}
+@media(max-width:680px){
+ :root{--pad:clamp(18px,5.4vw,30px)}
+ html{scroll-padding-top:60px}
+ .cover-content{padding:22px var(--pad) 0}
+ .eyebrow{font-size:13px;gap:9px}
+ .eyebrow time{font-size:12px}
+ .brand{font-size:15px}
+ h1{font-size:clamp(24px,7.55vw,40px);margin:26px 0 10px}
+ .cover-content>p{max-width:100%;line-height:1.7}
+ .cover-art{position:relative;display:block;width:100%;height:auto;margin-top:-3%}
+ .nav a{padding:13px 0;font-size:14px}
+ .print{display:none}
+ .lead{padding:24px 0}
+ .lead .sub,.ch>p,.answer p,.catalog dd,.phase p,.measure li,.note,.ask p{font-size:15px}
+ .ch{padding:30px 0}
+ h2{font-size:23px;margin-bottom:12px}
+ h3{font-size:17px}
+ .figure{margin:18px 0}
+ .figure-top{gap:3px}
+ .figure-top strong{font-size:17px}
+ .example{grid-template-columns:1fr;margin:16px 0;gap:18px}
+ .lights{grid-template-columns:repeat(20,1fr);max-width:none;gap:4px}
+ .labels{justify-content:space-between;margin-top:11px}
+ .legend{font-size:13px;gap:4px}
+ .legend i{width:8px}
+ .math small,figcaption,.scope{font-size:13px}
+ .math b{font-size:26px}
+ .group{grid-template-columns:1fr;margin-top:18px;gap:15px}
+ .group>div{padding:0 0 0 13px;border-top:none;border-left:3px solid #94b8ae}
+ .group h3{margin-bottom:3px}
+ .note{padding:13px 15px}
+ .question{font-size:18px;padding:17px}
+ .tabs{gap:0;justify-content:space-between;padding:0 17px}
+ .tabs button{font-size:14px;padding:12px 0}
+ .answer{padding:18px;min-height:0}
+ .catalog>div,.phase{grid-template-columns:1fr;gap:4px;padding:13px 0}
+ .phase b{display:flex;align-items:baseline;gap:12px}
+ .measure{padding:17px}
+ .ending{flex-wrap:wrap;gap:4px}
+}
+@media(max-width:380px){
+ .eyebrow{font-size:12px;gap:6px;letter-spacing:0;white-space:nowrap}
+ .eyebrow time{letter-spacing:0}
+ .brand{font-size:14px;gap:5px}
+ .brand svg{width:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:A4;margin:14mm 14mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ :root{--pad:24px}
+ body{background:white;font-size:11pt;line-height:1.6}
+ main{max-width:none}
+ .nav,.tabs{display:none}
+ .cover-content{padding:23px var(--pad) 30px}
+ .cover-art{position:absolute;width:53%}
+ h1{font-size:30px;margin:26px 0 13px}
+ .cover-content>p{font-size:14px;max-width:52%}
+ .lead{padding:18px 0}
+ .lead p{font-size:16px}
+ .lead .sub,.ch>p,.answer p,.catalog dd,.phase p,.measure li,.note,.group p,.ask p{font-size:14px}
+ .ch{padding:20px 0}
+ h2{font-size:23px}
+ h3{font-size:16px}
+ .figure{padding:15px;margin:14px 0}
+ .example{margin:12px 0;grid-template-columns:1fr 1fr}
+ .lights{grid-template-columns:repeat(20,1fr);max-width:none;gap:4px}
+ .group{gap:15px}
+ .question{font-size:17px;padding:12px 20px}
+ .answer[hidden],.answer{display:block;min-height:0;border-top:1px solid var(--line);padding:12px 18px}
+ .answer h3{font-size:15px;margin-bottom:3px}
+ .answer .answer-foot{margin-top:5px;font-size:13px}
+ .ask,.note,.figure,.group,.phase,.catalog>div,.answer,.reader,.measure{break-inside:avoid}
+ .catalog>div,.phase{grid-template-columns:140px 1fr;padding:11px 0;gap:12px}
+ .catalog dt,.phase b{font-size:15px}
+ .ask{padding:20px var(--pad)}
+ #use,#plan,#build{break-before:page;border:0}
+ .cover-content{padding:14px var(--pad) 19px}
+ .cover-art{width:45%}
+ h1{margin:13px 0 8px}
+ .lead{padding:14px 0}
+ .lead .sub{margin-top:7px}
+ #case{padding:13px 0 0}
+ #case .note{margin-top:12px;padding:10px 14px}
+ .kicker,h2,h3{margin-bottom:7px}
+ .figure{padding:10px 15px;margin:10px 0}
+ .group{margin-top:14px}
+ .group>div{padding-top:8px}
+ figcaption{padding-top:8px}
+ #build .catalog>div{padding:19px 0}
+ #build .catalog{margin-bottom:28px}
+ #build h3{margin:20px 0 8px}
+ #use .answer{padding:18px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="cover">
+  <div class="cover-content">
+    <div class="eyebrow">
+      <span class="brand"><svg viewBox="0 0 26 26" fill="none" stroke="#ffca6a" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 1 23 7v12l-10 6-10-6V7Z"/><path d="m3 7 10 6 10-6M13 13v12M8 4l10 6"/></svg>蜂巢</span>
+      <span class="rule"></span>业务调研与建议<span class="rule"></span><time datetime="2026-12-15">2026年12月15日</time>
+    </div>
+    <h1>照明业务知识库建设建议</h1>
+    <p>把分散在代码、报表和同事经验中的业务规则，整理成开发人员和AI都能查阅的照明业务手册。</p>
+  </div>
+  <svg class="cover-art" viewBox="0 0 660 325" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="mist" x2="0" y2="1">
+        <stop stop-color="#0c2634"/><stop offset="1" stop-color="#255164"/>
+      </linearGradient>
+      <linearGradient id="fade"><stop stop-color="#0c2634"/><stop offset=".44" stop-color="#0c2634" stop-opacity="0"/></linearGradient>
+      <linearGradient id="beam" x2="0" y2="1">
+        <stop stop-color="#ffe1a1" stop-opacity=".57"/><stop offset=".38" stop-color="#ffcf75" stop-opacity=".17"/><stop offset="1" stop-color="#ffd785" stop-opacity=".025"/>
+      </linearGradient>
+      <radialGradient id="halo"><stop stop-color="#fff2c4" stop-opacity=".97"/><stop offset=".22" stop-color="#ffce74" stop-opacity=".46"/><stop offset="1" stop-color="#ffc768" stop-opacity="0"/></radialGradient>
+      <radialGradient id="roadlight"><stop stop-color="#ffdb92" stop-opacity=".45"/><stop offset="1" stop-color="#fdd273" stop-opacity="0"/></radialGradient>
+      <pattern id="windows" x="0" y="0" width="22" height="28" patternUnits="userSpaceOnUse">
+        <path d="M1 5h4M12 5h4M12 13h4M1 22h4" stroke="#9dc5cb" stroke-width="2.7" opacity=".33"/>
+        <path d="M1 13h4M12 22h4" stroke="#ffda8f" stroke-width="2.6" opacity=".75"/>
+      </pattern>
+      <path id="city" d="M90 232v-9h80v-18h39v-24h23v50h18v-35h44v-28h11v-13h12v13h9v59h30v-46h44v-32h14v-8h12v8h6v56h21v-21h36v48h22v-75h18v-31h30v82h14v-21h15v-39h29v62h8v-42h35v89H90Z"/>
+      <g id="streetlamp">
+        <path d="M0 0v-202q0-18-29-18h-49" stroke="#061b27" stroke-width="6"/>
+        <path d="M-2 0v-202q0-15-27-15h-49" stroke="#6a837f" stroke-width="1.1"/>
+        <path d="M-4 0v-31h8V0" fill="#071d27"/>
+        <path d="M-97-214q1-13 31-11l14 5-5 6Z" fill="#0a202b"/>
+        <path d="M-94-213h36L33 7h-225Z" fill="url(#beam)"/>
+        <ellipse cx="-76" cy="-213" rx="71" ry="59" fill="url(#halo)"/>
+        <path d="M-93-213h34" stroke="#fff1bb" stroke-width="4.8" stroke-linecap="round"/>
+        <ellipse cx="-73" cy="6" rx="124" ry="18" fill="url(#roadlight)"/>
+      </g>
+    </defs>
+    <path fill="url(#mist)" d="M0 0h660v248H0Z"/>
+    <g fill="#a1bfc3"><circle cx="350" cy="69" r="1.2"/><circle cx="624" cy="45" r="1.5"/><circle cx="581" cy="95" r="1"/><circle cx="268" cy="130" r="1.1"/><circle cx="416" cy="39" r="1.1"/></g>
+    <path d="M96 224 210 166l39 7 47-25 28 8 50-45 55 27 26-8 35 13 60-31 71 17 39-29v150H96Z" fill="#204554"/>
+    <use href="#city" fill="#123342"/><use href="#city" fill="url(#windows)" opacity=".7"/>
+    <path d="M0 225h160l60 12 120-10 66 6 107-12 147 5v99H0Z" fill="#0a2532"/>
+    <path d="M0 267q111-18 226-27 143-9 434 27v58H0Z" fill="#173440"/>
+    <path d="M0 283q147-39 271-40 109 0 389 38" stroke="#6f8c8f" opacity=".62" stroke-width="1.8"/>
+    <path d="M184 325q60-58 105-69 49-14 112 1 62 13 164 68Z" fill="#1e3b46"/>
+    <path d="M382 325q-39-59-58-65-14-6-34-6" stroke="#c0b998" stroke-width="2" stroke-dasharray="19 15 11 9 7 5 4 3" opacity=".62"/>
+    <path d="M177 325q59-59 121-73M291 252q132-14 305 73" stroke="#a9b5a5" stroke-width="2" opacity=".7"/>
+    <use href="#streetlamp" transform="translate(307 241) scale(.105)"/>
+    <use href="#streetlamp" transform="translate(336 242) scale(.16)"/>
+    <use href="#streetlamp" transform="translate(377 244) scale(.24)"/>
+    <use href="#streetlamp" transform="translate(434 250) scale(.375)"/>
+    <use href="#streetlamp" transform="translate(501 257) scale(.58)"/>
+    <use href="#streetlamp" transform="translate(603 274) scale(1.01)"/>
+    <path fill="url(#fade)" d="M0 0h660v325H0Z"/>
+  </svg>
+</header>
+<nav class="nav" aria-label="章节">
+  <div class="nav-inner">
+    <a href="#case" aria-current="location">业务案例</a>
+    <a href="#use">使用方式</a>
+    <a href="#build">知识维护</a>
+    <a href="#plan">试点计划</a>
+    <button type="button" class="print" id="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg>打印 / 存为PDF</button>
+  </div>
+</nav>
+<div class="inside">
+  <div class="lead">
+    <p><b>建议用一个月做小范围试点。</b>先整理亮灯率、在线率等六类高频问题，复用蜂巢已有的知识库，让一次业务确认可以同时用于开发、答疑和AI分析。</p>
+    <p class="sub">蜂巢开发团队和照明业务团队分属不同部门。现在，开发人员遇到统计规则、异常情况或项目差异，经常需要临时找人问。答案散落在聊天和个人笔记里，下一位同事还得重新问，面板和AI也可能给出不同的解释。</p>
+  </div>
+
+  <section id="case" class="ch">
+    <div class="kicker"><span>01</span><i></i>业务案例</div>
+    <h2>亮灯率接近99%，为什么还有人反映灯不亮？</h2>
+    <p>照明日报会把部分灯源排除在计算之外。特殊灯源、单灯离线、长期灭灯，都可能成为排除原因。<strong>要解释亮灯率，首先得知道哪些灯参与了计算。</strong></p>
+    <figure class="figure">
+      <div class="figure-top"><strong>同一组灯，两种算法</strong><span class="small">模拟示例 · 计划亮灯100盏</span></div>
+      <div class="example">
+        <div>
+          <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i></div>
+          <div class="labels">
+            <span class="legend"><i></i>实亮79盏</span>
+            <span class="legend"><i class="off"></i>灭灯1盏</span>
+            <span class="legend"><i class="out"></i>排除20盏</span>
+          </div>
+        </div>
+        <div class="calc">
+          <div class="math"><div>按全部计划灯源计算<small>79 ÷ 100</small></div><b>79%</b></div>
+          <div class="math"><div>按日报规则计算<small>79 ÷（100 − 20）</small></div><b>98.75%</b></div>
+        </div>
+      </div>
+      <figcaption>日报中的98.75%只描述参与计算的80盏灯。要了解另外20盏的现场情况，还需查排除原因、巡测记录和具体路段。</figcaption>
+    </figure>
+    <h3>反过来，亮灯率为0%也有三种可能</h3>
+    <p>对照照明报表程序和一个项目的历史日报，我们在同一天的不同道路上看到了以下三种情况。</p>
+    <div class="group">
+      <div><h3>没有计划亮灯</h3><p>当天未安排亮灯。需要先核对开关灯计划。</p></div>
+      <div><h3>全部被排除</h3><p>原本有亮灯计划，但没有一盏参与计算。应先查排除原因。</p></div>
+      <div><h3>参与计算的灯全部判为灭灯</h3><p>这类道路值得优先核查，再结合巡测和报警记录判断原因。</p></div>
+    </div>
+    <aside class="note"><strong>对业务的影响</strong>　如果AI只按百分比筛选，就可能把没有亮灯计划的道路也报成故障。把判断条件写清楚，开发人员才能取齐数据，值班人员才能看懂原因。</aside>
+  </section>
+  <section id="use" class="ch">
+    <div class="kicker"><span>02</span><i></i>使用方式</div>
+    <h2>同一条业务规则，三种用法</h2>
+    <p>让开发人员先有据可查，再把经过确认的条目提供给群内助手QueenBee和蜂巢。下面展示同一个问题在三个场景中的用法。</p>
+    <div class="reader">
+      <div class="question"><span>知识条目示例　/　照明日报</span>一条道路亮灯率为0%，整条路都没亮吗？</div>
+      <div class="tabs" role="group" aria-label="切换使用场景">
+        <button type="button" aria-controls="reply" aria-pressed="true">群内答疑</button>
+        <button type="button" aria-controls="dev" aria-pressed="false">开发参考</button>
+        <button type="button" aria-controls="analysis" aria-pressed="false">AI分析</button>
+      </div>
+      <div aria-live="polite">
+        <div class="answer" id="reply">
+          <h3>QueenBee可以这样回答</h3>
+          <p>不一定。当天没有安排亮灯，或者计划亮灯的灯源全部被排除，日报也可能显示0%。请告诉我项目、日期和道路，我们可以先核对有多少盏灯参与了计算。</p>
+          <p class="answer-foot">附上业务手册中的依据，方便提问人自行核对。</p>
+        </div>
+        <div class="answer" id="dev" hidden>
+          <h3>开发人员据此编写Skill和业务面板</h3>
+          <p>查询时同时取得计划亮灯数、不参与计算数、实际亮灯数和报表日期。面板分别标明“暂无日报”“未计划亮灯”“无灯源参与计算”和“参与计算的灯全部判为灭灯”。</p>
+          <p class="answer-foot">把四种情况分别做成测试用例，避免后续改动把它们合并成一个0%。</p>
+        </div>
+        <div class="answer" id="analysis" hidden>
+          <h3>AI把核查对象分清楚</h3>
+          <p>优先列出有灯参与计算且实亮数为0的道路。另列全部被排除的道路，按原因汇总。缺少必要记录时，标明暂时无法判断，避免直接推断停电或设备损坏。</p>
+          <p class="answer-foot">分析时区分历史日报和当前状态，并列出还需核实的数据。</p>
+        </div>
+      </div>
+    </div>
+    <h3>遇到现有业务技能（Skill）没覆盖的问题怎么办？</h3>
+    <p>例如“近期亮灯率很高，为什么投诉增加了？”知识库提供指标解释，Skill提供可重复的查询和处理步骤。AI可以通过已授权的业务接口查询排除比例和离线趋势，再按路段、时段对照投诉记录。若没有投诉数据，就明确说明关联尚未证实。</p>
+  </section>
+
+  <section id="build" class="ch">
+    <div class="kicker"><span>03</span><i></i>知识维护</div>
+    <h2>让照明同事集中确认关键判断</h2>
+    <p>由蜂巢团队借助AI整理初稿。先沿着页面、接口、计算程序追查规则，再用只读数据抽样核对。照明同事重点确认规则的业务含义、适用范围和例外情况，减少从头讲解的工作量。</p>
+    <dl class="catalog">
+      <div><dt><span>01</span>业务手册</dt><dd>按问题组织设备关系、业务流程、指标算法、常见案例和项目差异。员工可以搜索，QueenBee按群的授权范围引用已确认内容。</dd></div>
+      <div><dt><span>02</span>研发参考</dt><dd>单独保存数据字典、接口说明、代码依据、适用版本和测试用例。开发人员能追查每个字段从哪来，改动后能验证结果。</dd></div>
+      <div><dt><span>03</span>待确认清单</dt><dd>把程序、文档和业务说法的分歧单列。例如，面板颜色门槛和AI提示中的目标值是否相同？哪个适用于项目考核？确认前保留疑问。</dd></div>
+    </dl>
+    <h3>怎样保证知识不过时？</h3>
+    <p>每条规则记录来源、项目、版本和核对日期，分别标记“源码已核对”“数据已验证”“业务已确认”。程序或配置变化时，提示维护人复核相关条目。群里答不清的问题，也进入下一轮整理清单。</p>
+    <h3 style="margin-top:22px">一次业务确认可以解决哪些问题？</h3>
+    <p>以长期灭灯为例，程序允许按配置排除部分灯源。蜂巢团队先核对计算方法和历史样本，再请照明同事确认哪些项目适用、从何时生效、是否用于考核。确认一次，就能同时补充手册说明、面板提示和AI分析的判断条件。</p>
+    <aside class="note"><strong>复用现有工具</strong>　用独立的私有Git仓库保存Markdown文档和修订历史。蜂巢已有目录导入、按组授权、搜索和来源引用功能，可用于试点。QueenBee另行接入获准使用的内容。现场查询继续沿用原有权限，知识库不保存凭据和原始业务明细。</aside>
+  </section>
+
+  <section id="plan" class="ch">
+    <div class="kicker"><span>04</span><i></i>试点计划</div>
+    <h2>先试一个月，用真实问题检验效果</h2>
+    <p>从蜂巢已经涉及的<strong>亮灯率、单灯在线率、远程终端（RTU）在线率、节能率、能耗和报警</strong>六类问题开始。首批以30～50条高频知识为整理目标，优先保证已有条目的准确性。</p>
+    <div class="phases">
+      <div class="phase"><b><small>第1周</small>选题与摸底</b><p><strong>蜂巢团队梳理问题和资料</strong>收集开发与答疑中反复出现的问题，选取一组保留到最后验收的题目。记录目前找答案的用时和需要跨部门咨询的次数。</p></div>
+      <div class="phase"><b><small>第2～3周</small>编写与核对</b><p><strong>蜂巢团队起草，照明业务代表核对</strong>每条知识配上实际案例、依据和容易误判的反例。集中确认有分歧的规则，未确认内容保留在研发侧。</p></div>
+      <div class="phase"><b><small>第4周</small>小范围试用</b><p><strong>邀请开发和业务人员共同验收</strong>在授权的试用范围内，让人员和AI分别回答验收题。对照业务代表的判断，记录误答、漏答、查找用时和仍需咨询的问题。</p></div>
+    </div>
+    <h3>一个月后，看三项结果</h3>
+    <ul class="measure">
+      <li><strong>能否减少重复咨询？</strong> 对比同类问题的平均查找用时，以及每十个问题中需要跨部门咨询的数量。</li>
+      <li><strong>回答是否可靠？</strong> 由业务代表核对答案及来源，分别统计答对、答错和资料不足的情况，优先处理可能误导现场判断的错误。</li>
+      <li><strong>能否用于真实开发？</strong> 用同一组案例检查Skill、面板和AI的结论是否一致，记录发现并纠正了哪些口径差异。</li>
+    </ul>
+    <p>若查找用时和重复咨询下降、关键规则经核对无误，再扩大使用范围。后续可用于新人培训、需求评审，以及照明系统升级后检查哪些面板和Skill需要同步调整。</p>
+  </section>
+</div>
+<section class="ask">
+  <h2>建议协调的事项</h2>
+  <p>由蜂巢团队指定一名维护人，负责整理、验证和更新。请照明部门指定一名业务对接人，每周集中核对一次疑问。试点结束后，双方依据验收结果决定是否扩大范围。</p>
+</section>
+<footer class="ending"><span>蜂巢 · 照明业务知识库建设建议</span><span>调研建议稿　2026年12月15日</span></footer>
+</main>
+<script>
+const sceneButtons = [...document.querySelectorAll('.tabs button')];
+for (const button of sceneButtons) {
+  button.addEventListener('click', () => {
+    for (const item of sceneButtons) {
+      item.setAttribute('aria-pressed', String(button === item));
+      document.getElementById(item.getAttribute('aria-controls')).hidden = button !== item;
+    }
+  });
+}
+const anchors = [...document.querySelectorAll('.nav a')];
+const sections = anchors.map(a => document.querySelector(a.hash));
+function highlight() {
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+  let active = 0;
+  sections.forEach((section, i) => {
+    if (section.getBoundingClientRect().top <= 106 || atEnd) active = i;
+  });
+  anchors.forEach((a, i) => {
+    if (i === active) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', highlight, {passive:true});
+window.addEventListener('resize', highlight);
+highlight();
+document.getElementById('print').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>
