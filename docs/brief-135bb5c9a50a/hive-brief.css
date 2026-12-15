@@ -3,74 +3,33 @@ html{scroll-behavior:auto}
 body{overflow-wrap:anywhere}
 h1:focus,h2:focus{outline:none}
 a,button{-webkit-tap-highlight-color:transparent}
-/* 桌面常驻目录和窄屏展开目录共用同一组章节链接。 */
-.top-inner{position:relative;width:min(1256px,100% - 2 * var(--edge))}
-.menu-position{font-size:12px;letter-spacing:.01em;color:#d9ddea}
-.contents-heading{display:flex;align-items:center;justify-content:space-between;padding:5px 13px 12px;font-weight:640;font-size:14px}
-.contents-heading span{font-size:12px;color:var(--sub);font-weight:450}
-#contents a,.print-index a{display:flex;align-items:center;gap:13px;font-size:14px;color:var(--ink-2)}
-#contents a{padding:0 13px;min-height:clamp(36px,5.25dvh,46px);border-radius:9px}
-#contents a::before,.print-index a::before{content:attr(data-num);font:500 12px ui-monospace,monospace;color:var(--sub);width:2ch;text-align:center}
-#contents a:hover{background:var(--bg-subtle);color:var(--ink)}
-#contents a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:620}
-#contents a[aria-current]::before{color:inherit}
-#contents a[aria-current]::after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;margin-left:auto}
-#contents{display:grid;position:relative;gap:2px;overscroll-behavior:contain;scrollbar-width:thin}
-#contents a:focus-visible{outline-offset:-2px}
+/* 顶栏只列出五个完整页面，手机上另起一行，所有入口都可见。 */
 .print-index{display:none}
-@media screen and (min-width:1000px){
-  .menu{display:none}
-  .reader-layout{
-    width:min(1256px,100% - 2 * var(--edge));margin:auto;display:grid;align-items:start;
-    grid-template-columns:clamp(178px,15vw,204px) minmax(0,1fr);gap:clamp(34px,4vw,60px)
-  }
-  #contents{
-    position:sticky;top:calc(var(--bar) + 21px);margin-top:clamp(36px,4vw,64px);
-    padding:0 16px 6px 0;border-right:1px solid var(--line);
-    max-height:calc(100dvh - var(--bar) - clamp(36px,4vw,64px) - 20px);overflow:auto
-  }
-  #contents a:first-of-type{margin-bottom:6px}
-  .document .ch,.document .pager,.overview .container{width:100%}
-  .reader-layout:has(.overview:not([hidden])) .overview{background:none;border:0;padding-top:clamp(44px,5vw,80px)}
-  body:has(.overview:not([hidden])){
-    background:radial-gradient(60% 58% at 22% 0%,#2f54eb10,transparent 65%),
-               radial-gradient(48% 52% at 86% 12%,#d9912610,transparent 68%),
-               radial-gradient(#1113180d 1px,transparent 1px) 0 0/24px 24px,var(--bg)
-  }
-  .overview .exec-strip{grid-template-columns:1fr 1.08fr}
-  .overview .metric-card{padding-inline:14px}
-  .overview .metric-card:last-child .metric-val{font-size:clamp(27px,2.2vw,32px)}
+@media screen{
+  html{scroll-padding-top:calc(var(--bar) + 1px)}
+  #contents{display:flex;overflow:visible;padding:0 2px}
+  #contents a{font-size:14px;min-height:36px;transition:none}
+  #contents a[aria-current]{color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent-border);font-weight:620}
+  .ch + .ch{border-top:1px solid var(--line-strong)}
+  .kicker small::before{content:"/";margin-right:10px;color:var(--muted)}
 }
-@media screen and (min-width:1000px) and (max-height:680px){
-  #contents{margin-top:20px;max-height:calc(100dvh - var(--bar) - 36px)}
-  #contents a{min-height:clamp(30px,5.65dvh,36px)}
-  .contents-heading{padding-block:0 5px}
+@media screen and (max-width:920px){
+  .brand-sub,.brand-sep{display:none}
+  .top-inner{gap:8px}
+  #contents a{padding:0 9px}
 }
-@media screen and (min-width:1000px) and (max-width:1240px){
-  .overview .exec-strip{grid-template-columns:1fr}
-  .ch .phases.roadmap-grid{grid-template-columns:repeat(3,1fr)}
-}
-@media screen and (max-width:999px){
-  .top-actions .menu{padding-inline:11px}
-  #contents{display:none}
-  #contents.expanded{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:4px;position:fixed;top:calc(var(--bar) + 9px);
-    right:var(--edge);width:min(480px,100% - 2 * var(--edge));max-height:calc(100dvh - var(--bar) - 22px);
-    overflow:auto;z-index:45;padding:10px;border:1px solid var(--line-strong);
-    border-radius:16px;background:var(--surface);box-shadow:var(--shadow-md)
-  }
-  .contents-heading{grid-column:1/-1;border-bottom:1px solid var(--line);margin-bottom:5px}
-  #contents a{min-height:44px;gap:9px;padding:0 9px}
-  #contents a[aria-current]::after{display:none}
-}
-@media screen and (max-width:530px){
-  #contents.expanded{grid-template-columns:repeat(2,1fr)}
+@media screen and (max-width:760px){
+  :root{--bar:100px}
+  .top-inner{display:grid;grid-template-columns:1fr auto;grid-template-rows:54px 46px;gap:0}
+  .top-inner .brand{width:fit-content}
+  .top-actions{grid-area:1 / 2}
+  .top-inner .print{height:36px}
+  #contents{grid-column:1/-1;justify-content:space-between;gap:0;align-self:start;padding:0}
+  #contents a{padding:0 clamp(4px,1.6vw,12px);font-size:clamp(12px,3.55vw,14px);min-height:38px}
+  #contents a:focus-visible{outline-offset:-2px}
 }
 @media screen and (max-width:365px){
-  .brand{gap:5px;font-size:16px}
-  .top-actions .menu{padding-inline:9px;gap:5px}
-  .top-actions{gap:5px}
-  #contents a{font-size:13px}
+  #contents a{padding-inline:3px}
 }
 .overview{min-height:calc(100svh - var(--bar) - 1px)}
 .metric-val{white-space:nowrap}
@@ -78,7 +37,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .metric-sub,.hero-eyebrow time,.kicker small{color:var(--sub)}
 
 .ch,.pager{width:min(992px,100% - 2 * var(--edge));margin:auto}
-.ch{padding:clamp(36px,4vw,64px) 0 34px;min-height:calc(100svh - var(--bar) - 108px);border:0}
+.ch{padding:clamp(36px,4vw,64px) 0 34px;border:0}
 .section-head{max-width:900px}
 h3{font-size:18px;margin-bottom:10px}
 .ch>p{font-size:15.5px;color:var(--sub)}
@@ -233,7 +192,7 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
   .repo-head span{font-size:13px}
   .repo-tree dl{font-size:14px;padding:4px 0}
   .repo-tree dd{font-size:13px;margin-left:25px}
-  :root{--edge:clamp(19px,5.5vw,34px);--bar:60px}
+  :root{--edge:clamp(19px,5.5vw,34px)}
   .ch{padding:27px 0;min-height:calc(100svh - var(--bar) - 99px)}
   .ch h2{font-size:clamp(23px,6.1vw,31px);margin-bottom:14px}
   .pager{gap:6px;padding:19px 0 30px}
@@ -259,7 +218,7 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
  .raw{font-size:13px}
  .steps li{font-size:15px;padding-left:29px}
  .refs{font-size:13px}
- html{scroll-padding-top:60px}
+
  .ch>p,.answer p,.catalog dd,.phase p,.measure li,.note,.ask p{font-size:15px}
 
  h3{font-size:17px}
@@ -326,8 +285,9 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
   .overview h1 em{background:none;color:var(--accent)}
   .exec-strip{grid-template-columns:1fr;margin-top:28px}
   .exec-metrics{grid-template-columns:repeat(3,1fr)}
-  .print-index{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px;border-top:1px solid var(--line);padding-top:20px}
-  .print-index a::before{color:var(--accent)}
+  .print-index{display:grid;grid-template-columns:repeat(4,1fr);font-size:14px;gap:12px;margin-top:32px;border-top:1px solid var(--line);padding-top:20px}
+  .print-index strong{display:block;color:var(--accent);margin-bottom:6px}
+  .print-index a{display:block;color:var(--sub);line-height:2.1}
   .ch.section{min-height:0;padding:0;break-before:page;break-inside:auto}
   .showcase-frame{margin:16px 0}
   .showcase-inner{margin:0;min-height:0}
@@ -403,7 +363,7 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
 .guide p{padding:12px 0}
 .guide dl>div{grid-template-columns:128px 1fr}
 .guide h4+dl>div:first-child{border-top:none}
-@media screen and (max-width:1240px){
+@media screen and (max-width:960px){
  .atlas-band{grid-template-columns:1fr}
  .atlas-band h3{display:block;font-size:16px;padding:9px 16px}
  .atlas-band h3 span{margin-right:12px}
@@ -482,7 +442,6 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
  .metric-val,.metric-card:last-child .metric-val{font-size:32px}
 }
 @media screen and (max-width:720px){
- .top-inner{gap:8px}
  .brand-sub,.brand-sep{display:none}
  .print span{display:none}
  .print{padding:0 10px}
@@ -509,7 +468,6 @@ figcaption{border-top:1px solid var(--line);padding-top:15px}
  h3{font-size:17px}
  .showcase-frame{padding:6px;border-radius:18px;margin:18px 0}
  .showcase-inner{margin:0}
- .menu,.print{height:38px}
 }
 @media screen and (max-width:365px){
  .hero-actions a{padding-inline:10px;font-size:12px}
