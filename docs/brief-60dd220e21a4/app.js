@@ -1,27 +1,33 @@
 (() => {
   'use strict';
 
-  // 轻量内联 SVG 图标（统一 1.75px 线性风格）
+  // 统一 1.75px 线性 SVG 图标库（全界面零 Emoji）
   const ICON = {
-    business: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
-    chat: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
-    capability: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
-    workspace: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
-    search: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
-    plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    business: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+    chat: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    capability: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
+    workspace: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
+    search: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+    plus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
     collapse: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>',
-    home: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
-    panel: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>',
-    clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-    book: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
-    terminal: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>',
-    close: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    home: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+    panel: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>',
+    clock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    book: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+    terminal: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>',
+    close: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
     chevronDown: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>',
     chevronRight: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>',
-    star: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>',
+    star: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>',
+    bolt: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+    spark: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
+    compass: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+    cpu: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>',
+    file: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+    link: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
   };
 
-  // 示例数据（全部为脱敏示例，无任何内部地址或真实业务敏感信息）
+  // 脱敏示例数据
   const DATA = {
     scopes: ['智慧照明系统', '城市设施运维'],
     engines: ['Hive Pi · 推荐模型', 'OpenCode · 工程模式'],
@@ -34,7 +40,7 @@
     ],
     conversations: [
       { id: 'c-live', title: '排查高新区RTU回路离线', group: 'live', time: '运行中', live: true, user: '帮我查一下高新区今天 10 点后突然离线的 3 条 RTU 回路，对比昨晚电流和巡测记录，看是集中停电还是单箱故障。', ai: '正在汇总 3 条离线回路的最近 24 小时巡测数据，已排除计划停电，初步指向同一条 10kV 支线波动：', bullets: ['RTU-104（兴业路东段）：10:12 起三相电压同时跌零，属前端供电中断。', 'RTU-108（科创大道北）：10:12 同秒离线，与 RTU-104 共用同一配电台区。', 'RTU-215（滨河步道）：信号断续但电压正常，更偏向通信模块抖动。'], artifact: '高新区离线回路初诊清单.md' },
-      { id: 'c-f1', title: '单灯夜间异常核查', group: 'folder-lamp', time: '今天 09:42', user: '为什么昨晚日报显示科创路亮灯率 98.75%，但现场同事反馈路口有几盏灯没亮？', ai: '按照明日报口径，有 20 盏灯因“特殊灯源 / 单灯长期离线”被排除在统计分母之外，因此日报只统计参与计算的 80 盏灯。建议同时核查这 20 盏被排除灯源的巡测状态。', bullets: ['参与计算灯源：80 盏（实亮 79、灭灯 1）→ 日报亮灯率 98.75%', '未参与计算灯源：20 盏（其中 4 盏位于路口东侧，已列入核查名单）'], artifact: '科创路亮灯率口径对照表.xlsx' },
+      { id: 'c-f1', title: '单灯夜间异常核查', group: 'folder-lamp', time: '今天 09:42', user: '为什么昨晚日报显示科创路亮灯率 98.75%，但现场同事反馈路口有几盏灯没亮？', ai: '按照日报口径，有 20 盏灯因“特殊灯源 / 单灯长期离线”被排除在统计分母之外，因此日报只统计参与计算的 80 盏灯。建议同时核查这 20 盏被排除灯源的巡测状态。', bullets: ['参与计算灯源：80 盏（实亮 79、灭灯 1）→ 日报亮灯率 98.75%', '未参与计算灯源：20 盏（其中 4 盏位于路口东侧，已列入核查名单）'], artifact: '科创路亮灯率口径对照表.xlsx' },
       { id: 'c-f2', title: '告警延时参数对比', group: 'folder-lamp', time: '昨天 16:20', user: '开灯后前 15 分钟误报比较多，帮我对比延时 3 分钟和 8 分钟的误报降幅。', ai: '基于近 7 天开灯时段数据测算，将告警判定延时从 3 分钟调至 8 分钟，可过滤约 68% 的瞬态启动误报，且不延迟真实断路告警发现。', bullets: ['3 分钟阈值：日均触发 41 条（其中 28 条在 5 分钟内自恢复）', '8 分钟阈值：日均触发 13 条（真实故障召回率保持 100%）'], artifact: '开灯时段告警延时测算.md' },
       { id: 'c-today1', title: '蜂巢能力查询RTU告警记录', group: 'today', time: '今天 10:54', user: '列出今天上午告警次数最多的前 5 个控制箱。', ai: '已通过业务能力接口查询今日 00:00–10:50 的告警流水，排名前 5 的控制箱集中在高新区和滨河片区，已按频次整理如下。', bullets: ['控制箱 #104：离线告警 6 次', '控制箱 #215：通信超时 4 次', '控制箱 #088：回路电流偏低 3 次'], artifact: '今日高频告警控制箱Top5.csv' },
       { id: 'c-today2', title: '早间亮灯率复盘', group: 'today', time: '今天 08:30', user: '把昨晚全市亮灯率异常的 3 条道路整理成发给运维群的简短通报。', ai: '已生成适合直接转发的精简通报（约 180 字），突出受影响路段、排查进展和预计恢复时间，未带冗余技术字段。', bullets: ['全市综合亮灯率 98.75%，环比持平', '兴业路、滨河步道已派单核查，预计中午前复测'], artifact: '早间亮灯率通报草稿.txt' },
@@ -59,7 +65,7 @@
   const MODE_NOTES = {
     schemeA: {
       title: '方案 A · 极窄图标主轨 + 场景副栏（主推）',
-      desc: '用 56px 固定主轨锁定「业务 / 对话 / 能力 / 空间」四个稳定世界，第二列只呈现当前场景列表，彻底告别上下分割条；看业务大屏时点副栏右上角即可收起副栏，留出 95% 视口。',
+      desc: '用 58px 固定主轨锁定「业务 / 对话 / 能力 / 空间」四个稳定世界，第二列只呈现当前场景列表，彻底告别上下分割条；看业务大屏时点副栏右上角即可收起副栏，留出 95% 视口。',
       tags: ['0 条上下分割线', '多面板扩展无上限', '95% 大屏模式', '与手机底栏 100% 同构'],
     },
     schemeB: {
@@ -75,10 +81,10 @@
   };
 
   const state = {
-    mode: 'schemeA',       // schemeA | schemeB | legacy
-    world: 'business',     // business | chat | capability | space
+    mode: 'schemeA',
+    world: 'business',
     panelId: 'lighting-home',
-    chatId: 'c-live',      // or 'new'
+    chatId: 'c-live',
     capId: 'skill-square',
     spaceId: 'ws-overview',
     scopeIdx: 0,
@@ -99,7 +105,6 @@
     cmdkOpen: false,
   };
 
-  // DOM 引用
   const elWindow = document.getElementById('wbWindow');
   const elRail = document.getElementById('wbRail');
   const elSidebar = document.getElementById('wbSidebar');
@@ -130,7 +135,6 @@
     return `hive.enterprise.local / workspace / ${state.spaceId}`;
   }
 
-  // 渲染 56px 主轨（方案 A）
   function renderRail() {
     if (state.mode !== 'schemeA') {
       elRail.hidden = true;
@@ -161,12 +165,11 @@
       </div>
       <div class="rail-spacer"></div>
       <button type="button" class="rail-util" data-act="open-cmdk" title="全局快搜 (⌘K)">${ICON.search}</button>
-      <button type="button" class="rail-util is-live" data-act="toggle-live" title="查看后台运行态与定时提醒">⚡2</button>
+      <button type="button" class="rail-util is-live" data-act="toggle-live" title="查看后台运行态与定时提醒">${ICON.bolt}<span>2</span></button>
       <button type="button" class="rail-avatar" data-act="toggle-account" title="张三 · ${esc(DATA.scopes[state.scopeIdx])}">张</button>
     `;
   }
 
-  // 渲染侧边栏（按 Scheme A / Scheme B / Legacy 差异化）
   function renderSidebar() {
     elSidebar.classList.toggle('is-collapsed', state.sidebarCollapsed);
     elWindow.classList.toggle('is-sb-collapsed', state.sidebarCollapsed);
@@ -187,7 +190,7 @@
           </button>
           <div class="sb-scroll">
             <div class="sb-group-label"><span>星标置顶</span></div>
-            ${pinned.map(p => `<button type="button" class="sb-item ${state.panelId === p.id ? 'is-active' : ''}" data-panel="${p.id}">${ICON.home}<span class="sb-item-text">${esc(p.name)}</span><span class="sb-item-meta" style="color:#d99a00">${ICON.star}</span></button>`).join('')}
+            ${pinned.map(p => `<button type="button" class="sb-item ${state.panelId === p.id ? 'is-active' : ''}" data-panel="${p.id}">${ICON.home}<span class="sb-item-text">${esc(p.name)}</span><span class="sb-item-meta" style="color:var(--wb-accent)">${ICON.star}</span></button>`).join('')}
             <div class="sb-group-label"><span>系统面板</span><span>${sys.length}</span></div>
             ${sys.map(p => `<button type="button" class="sb-item ${state.panelId === p.id ? 'is-active' : ''}" data-panel="${p.id}">${ICON.panel}<span class="sb-item-text">${esc(p.name)}</span></button>`).join('')}
             <div class="sb-group-label"><span>我创建的</span><span>${personal.length}</span></div>
@@ -210,7 +213,7 @@
           </div>
           <div class="sb-scroll">
             <div class="sb-group-label"><span>进行中</span><span>${live.length}</span></div>
-            ${live.map(c => `<button type="button" class="sb-item ${state.chatId === c.id ? 'is-active' : ''}" data-chat="${c.id}"><i class="sb-live-dot"></i><span class="sb-item-text">${esc(c.title)}</span><span class="sb-item-meta" style="color:#2563eb">生成中</span></button>`).join('')}
+            ${live.map(c => `<button type="button" class="sb-item ${state.chatId === c.id ? 'is-active' : ''}" data-chat="${c.id}"><i class="sb-live-dot"></i><span class="sb-item-text">${esc(c.title)}</span><span class="sb-item-meta" style="color:var(--wb-accent)">生成中</span></button>`).join('')}
             <div class="sb-group-label"><span>文件夹</span></div>
             <button type="button" class="sb-folder-btn" data-act="toggle-folder">${state.folderExpanded ? ICON.chevronDown : ICON.chevronRight}<span>灯杆问题排查 (${folder.length})</span></button>
             ${state.folderExpanded ? `<div class="sb-folder-children">${folder.map(c => `<button type="button" class="sb-item hover-meta ${state.chatId === c.id ? 'is-active' : ''}" data-chat="${c.id}"><span class="sb-item-text">${esc(c.title)}</span><span class="sb-item-meta">${esc(c.time)}</span></button>`).join('')}</div>` : ''}
@@ -260,7 +263,6 @@
 
     const logoSrc = state.dark ? 'assets/hive-logo-dark.png' : 'assets/hive-logo.png';
 
-    // 方案 B：单栏无分割统一流
     if (state.mode === 'schemeB') {
       const today = DATA.conversations.filter(c => c.group === 'today');
       const week = DATA.conversations.filter(c => c.group === 'week');
@@ -276,8 +278,8 @@
         </div>
         <div class="sb-scroll">
           <div class="sb-group-label"><span>常用固定</span></div>
-          <button type="button" class="sb-item ${state.world === 'business' && state.panelId === 'lighting-home' ? 'is-active' : ''}" data-panel="lighting-home">${ICON.home}<span class="sb-item-text">照明AI工作台</span><span class="sb-item-meta" style="color:#d99a00">${ICON.star}</span></button>
-          <button type="button" class="sb-item ${state.world === 'chat' && state.chatId === 'c-live' ? 'is-active' : ''}" data-chat="c-live"><i class="sb-live-dot"></i><span class="sb-item-text">排查高新区RTU回路离线</span><span class="sb-item-meta" style="color:#2563eb">生成中</span></button>
+          <button type="button" class="sb-item ${state.world === 'business' && state.panelId === 'lighting-home' ? 'is-active' : ''}" data-panel="lighting-home">${ICON.home}<span class="sb-item-text">照明AI工作台</span><span class="sb-item-meta" style="color:var(--wb-accent)">${ICON.star}</span></button>
+          <button type="button" class="sb-item ${state.world === 'chat' && state.chatId === 'c-live' ? 'is-active' : ''}" data-chat="c-live"><i class="sb-live-dot"></i><span class="sb-item-text">排查高新区RTU回路离线</span><span class="sb-item-meta" style="color:var(--wb-accent)">生成中</span></button>
 
           <div class="sb-group-label">
             <button type="button" data-act="toggle-panels-b" style="display:inline-flex;align-items:center;gap:4px;font-weight:600;color:inherit">${state.panelsExpandedB ? ICON.chevronDown : ICON.chevronRight}<span>业务面板</span></button>
@@ -295,23 +297,23 @@
         </div>
         <div class="sb-foot">
           <div class="sb-tool-strip">
-            <button type="button" class="sb-tool-chip ${state.world === 'capability' && state.capId !== 'automation' ? 'is-active' : ''}" data-cap="skill-square">✨ 技能</button>
-            <button type="button" class="sb-tool-chip ${state.world === 'capability' && state.capId === 'automation' ? 'is-active' : ''}" data-cap="automation">⏰ 定时<span class="sb-item-badge" style="padding:0 4px;font-size:10px">1</span></button>
-            <button type="button" class="sb-tool-chip ${state.world === 'space' ? 'is-active' : ''}" data-space="ws-overview">📁 空间</button>
+            <button type="button" class="sb-tool-chip ${state.world === 'capability' && state.capId !== 'automation' ? 'is-active' : ''}" data-cap="skill-square">${ICON.spark}<span>技能</span></button>
+            <button type="button" class="sb-tool-chip ${state.world === 'capability' && state.capId === 'automation' ? 'is-active' : ''}" data-cap="automation">${ICON.clock}<span>定时</span><span class="sb-item-badge" style="padding:0 4px;font-size:10px">1</span></button>
+            <button type="button" class="sb-tool-chip ${state.world === 'space' ? 'is-active' : ''}" data-space="ws-overview">${ICON.workspace}<span>空间</span></button>
           </div>
           <div class="sb-account-row">
             <button type="button" class="sb-account-bar" data-act="toggle-account">
               <span class="rail-avatar">张</span>
               <span class="sb-account-copy"><strong>张三</strong><small>${esc(DATA.scopes[state.scopeIdx])} · ${esc(DATA.engines[state.engineIdx].split(' · ')[0])}</small></span>
             </button>
-            <button type="button" class="sb-live-pill" data-act="toggle-live" title="查看后台运行态与定时提醒">⚡2</button>
+            <button type="button" class="sb-live-pill" data-act="toggle-live" title="查看后台运行态与定时提醒">${ICON.bolt}<span>2</span></button>
           </div>
         </div>
       `;
       return;
     }
 
-    // 现状对照：经典单栏上下分屏
+    // 现状对照
     elSidebar.innerHTML = `
       <div class="sb-head">
         <div class="sb-title"><img src="${logoSrc}" alt=""><span>${esc(DATA.scopes[state.scopeIdx])}</span></div>
@@ -347,7 +349,6 @@
     `;
   }
 
-  // 渲染主工作画布
   function renderCanvas() {
     const expandBtn = state.sidebarCollapsed
       ? `<button type="button" class="sb-icon-btn" data-act="toggle-sb" title="展开侧边栏">${ICON.collapse}</button>`
@@ -364,7 +365,7 @@
           </div>
           <div class="canvas-head-right">
             <button type="button" class="btn-ask-ai ${state.sidecarOpen ? 'is-active' : ''}" data-act="toggle-sidecar">
-              <span>✨ 问 AI（带当前上下文）</span>
+              ${ICON.spark}<span>问 AI（带当前上下文）</span>
             </button>
           </div>
         </header>
@@ -386,22 +387,22 @@
                 <tr>
                   <td><strong>RTU-104</strong></td><td>兴业路东段</td>
                   <td><span class="status-tag err">回路离线</span></td><td>2 小时 23 分</td>
-                  <td><button type="button" class="mini-ai-link" data-ask-row="RTU-104（兴业路东段）离线">✨ 问 AI 归因</button></td>
+                  <td><button type="button" class="mini-ai-link" data-ask-row="RTU-104（兴业路东段）离线">${ICON.spark}<span>问 AI 归因</span></button></td>
                 </tr>
                 <tr>
                   <td><strong>RTU-108</strong></td><td>科创大道北</td>
                   <td><span class="status-tag err">回路离线</span></td><td>2 小时 23 分</td>
-                  <td><button type="button" class="mini-ai-link" data-ask-row="RTU-108（科创大道北）与 RTU-104 是否共台区停电">✨ 问 AI 关联查</button></td>
+                  <td><button type="button" class="mini-ai-link" data-ask-row="RTU-108（科创大道北）与 RTU-104 是否共台区停电">${ICON.spark}<span>关联排查</span></button></td>
                 </tr>
                 <tr>
                   <td><strong>RTU-215</strong></td><td>滨河步道西</td>
                   <td><span class="status-tag warn">通信抖动</span></td><td>48 分钟</td>
-                  <td><button type="button" class="mini-ai-link" data-ask-row="RTU-215 通信抖动历史记录">✨ 问 AI 看历史</button></td>
+                  <td><button type="button" class="mini-ai-link" data-ask-row="RTU-215 通信抖动历史记录">${ICON.spark}<span>看历史</span></button></td>
                 </tr>
                 <tr>
                   <td><strong>RTU-062</strong></td><td>经十路南侧</td>
                   <td><span class="status-tag ok">已自恢复</span></td><td>6 分钟</td>
-                  <td><button type="button" class="mini-ai-link" data-ask-row="RTU-062 短暂波动复盘">✨ 问 AI 摘要</button></td>
+                  <td><button type="button" class="mini-ai-link" data-ask-row="RTU-062 短暂波动复盘">${ICON.spark}<span>生成摘要</span></button></td>
                 </tr>
               </tbody>
             </table>
@@ -420,7 +421,7 @@
             <span class="canvas-sub-pill">每日开工台</span>
           </div>
           <div class="canvas-head-right">
-            <button type="button" class="ctrl-btn" data-act="open-cmdk" style="height:28px;font-size:12px">⌘K 快搜</button>
+            <button type="button" class="sb-search-btn" data-act="open-cmdk" style="height:28px">${ICON.search}<span>⌘K 快搜</span></button>
           </div>
         </header>
         <div class="canvas-body">
@@ -431,25 +432,25 @@
               <textarea class="composer-input" id="deskInput" rows="2" placeholder="输入问题、粘贴告警编号，或点击下方快捷卡片直接开工…"></textarea>
               <div class="composer-bar">
                 <div class="composer-pills">
-                  <button type="button" class="ctx-pill" data-act="cycle-scope" title="点击切换业务范围">🧭 ${esc(DATA.scopes[state.scopeIdx])} ▾</button>
-                  <button type="button" class="ctx-pill" data-act="cycle-engine" title="点击切换默认助手引擎">⚙️ ${esc(DATA.engines[state.engineIdx])} ▾</button>
+                  <button type="button" class="ctx-pill" data-act="cycle-scope" title="点击切换业务范围">${ICON.compass}<span>${esc(DATA.scopes[state.scopeIdx])}</span>${ICON.chevronDown}</button>
+                  <button type="button" class="ctx-pill" data-act="cycle-engine" title="点击切换默认助手引擎">${ICON.cpu}<span>${esc(DATA.engines[state.engineIdx])}</span>${ICON.chevronDown}</button>
                 </div>
                 <button type="button" class="composer-send" data-act="start-sample-chat">发送 ↵</button>
               </div>
             </div>
             <div class="desk-cards">
               <button type="button" class="desk-card" data-chat="c-live">
-                <small>⚡ 后台任务动态</small>
+                <small>${ICON.bolt}<span>后台任务动态</span></small>
                 <strong>高新区 RTU 离线排查</strong>
                 <span>已有 1 条任务正在汇总巡测记录，点此查看实时进度。</span>
               </button>
               <button type="button" class="desk-card" data-chat="c-f1">
-                <small>✨ 常用技能</small>
+                <small>${ICON.spark}<span>常用技能</span></small>
                 <strong>亮灯率口径核查助手</strong>
                 <span>一键比对日报统计灯源与排除灯源，快速解释现场差异。</span>
               </button>
               <button type="button" class="desk-card" data-panel="lighting-home">
-                <small>🏠 业务直达</small>
+                <small>${ICON.home}<span>业务直达</span></small>
                 <strong>打开照明AI工作台</strong>
                 <span>查看当前 3 条待核查异常回路，并可用右侧副驾随时追问。</span>
               </button>
@@ -471,7 +472,7 @@
             ${conv.live ? '<span class="status-tag warn">生成中</span>' : ''}
           </div>
           <div class="canvas-head-right">
-            <button type="button" class="ctrl-btn" data-chat="new" style="height:28px;font-size:12px">＋ 新对话</button>
+            <button type="button" class="sb-search-btn" data-chat="new" style="height:28px">${ICON.plus}<span>新对话</span></button>
           </div>
         </header>
         <div class="canvas-body">
@@ -483,7 +484,7 @@
                 <p>${esc(conv.ai)}</p>
                 <ul>${conv.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
               </div>
-              <div class="artifact-chip">📄 产物文件：<strong>${esc(conv.artifact)}</strong>（已存工作空间）</div>
+              <div class="artifact-chip">${ICON.file}<span>产物文件：<strong>${esc(conv.artifact)}</strong>（已存工作空间）</span></div>
             </div>
           </div>
         </div>
@@ -516,8 +517,7 @@
           <div class="grid-cards-3">
             ${items.map(it => `
               <div class="cap-card">
-                <strong>${esc(it.t)}</strong>
-                <p>${esc(it.d)}</p>
+                <div><strong>${esc(it.t)}</strong><p>${esc(it.d)}</p></div>
                 <div class="cap-card-foot"><span>${esc(it.f)}</span><button type="button" class="mini-ai-link" data-chat="new">打开</button></div>
               </div>
             `).join('')}
@@ -527,7 +527,6 @@
       return;
     }
 
-    // 工作空间
     const sp = DATA.spaces.find(s => s.id === state.spaceId) || DATA.spaces[0];
     elCanvas.innerHTML = `
       <header class="canvas-header">
@@ -540,24 +539,23 @@
       <div class="canvas-body">
         <p style="font-size:12.5px;color:var(--wb-muted);margin-bottom:14px">${esc(sp.desc)}</p>
         <div class="grid-cards-3">
-          <div class="cap-card"><strong>高新区离线回路初诊清单.md</strong><p>由当前对话自动生成，支持一键复制或下载交付。</p><div class="cap-card-foot"><span>12 KB</span><span>刚刚</span></div></div>
-          <div class="cap-card"><strong>科创路亮灯率口径对照表.xlsx</strong><p>包含参与计算灯源与排除灯源明细。</p><div class="cap-card-foot"><span>48 KB</span><span>今天 09:45</span></div></div>
-          <div class="cap-card"><strong>nightly_patrol_v2.py</strong><p>优化后的并发巡检脚本，稳定耗时 24 秒。</p><div class="cap-card-foot"><span>4.2 KB</span><span>12/09</span></div></div>
+          <div class="cap-card"><div><strong>高新区离线回路初诊清单.md</strong><p>由当前对话自动生成，支持一键复制或下载交付。</p></div><div class="cap-card-foot"><span>12 KB</span><span>刚刚</span></div></div>
+          <div class="cap-card"><div><strong>科创路亮灯率口径对照表.xlsx</strong><p>包含参与计算灯源与排除灯源明细。</p></div><div class="cap-card-foot"><span>48 KB</span><span>今天 09:45</span></div></div>
+          <div class="cap-card"><div><strong>nightly_patrol_v2.py</strong><p>优化后的并发巡检脚本，稳定耗时 24 秒。</p></div><div class="cap-card-foot"><span>4.2 KB</span><span>12/09</span></div></div>
         </div>
       </div>
     `;
   }
 
-  // 渲染右侧 AI 副驾（方案 C 融合）
   function renderSidecar() {
     elSidecar.hidden = !state.sidecarOpen;
     if (!state.sidecarOpen) return;
     elSidecar.innerHTML = `
       <div class="sidecar-head">
-        <strong>✨ 情境 AI 副驾</strong>
+        <strong>${ICON.spark}<span>情境 AI 副驾</span></strong>
         <button type="button" class="sb-icon-btn" data-act="close-sidecar" title="收起 AI 副驾">${ICON.close}</button>
       </div>
-      <div class="sidecar-ctx">📎 已自动关联：${esc(state.sidecarContext)}</div>
+      <div class="sidecar-ctx">${ICON.link}<span>已自动关联：${esc(state.sidecarContext)}</span></div>
       <div class="sidecar-body" id="sidecarBody">
         ${state.sidecarMsgs.map(m => `<div class="sidecar-bubble ${m.role === 'me' ? 'is-me' : ''}">${esc(m.text)}</div>`).join('')}
         <div class="sidecar-chips">
@@ -568,17 +566,16 @@
       </div>
       <form class="sidecar-foot" id="sidecarForm">
         <input type="text" id="sidecarInput" placeholder="针对当前页面直接追问…" autocomplete="off">
-        <button type="submit">问</button>
+        <button type="submit">发送</button>
       </form>
     `;
   }
 
-  // 渲染后台运行态浮层 & 账号浮层
   function renderPopovers() {
     elLivePop.hidden = !state.liveOpen;
     if (state.liveOpen) {
       elLivePop.innerHTML = `
-        <h4><span>⚡ 后台运行与提醒（2）</span><button type="button" class="sb-icon-btn" data-act="close-pop">${ICON.close}</button></h4>
+        <h4><span style="display:inline-flex;align-items:center;gap:6px">${ICON.bolt}后台运行与提醒（2）</span><button type="button" class="sb-icon-btn" data-act="close-pop">${ICON.close}</button></h4>
         <div class="live-item">
           <div class="live-item-top"><span>排查高新区RTU回路离线</span><button type="button" class="mini-ai-link" data-chat="c-live">查看</button></div>
           <small>正在汇总近 24 小时巡测曲线… 约 68%</small>
@@ -611,7 +608,6 @@
     }
   }
 
-  // 渲染 ⌘K 命令面板
   function renderCmdk(query = '') {
     elCmdk.hidden = !state.cmdkOpen;
     if (!state.cmdkOpen) return;
@@ -643,10 +639,9 @@
     const btnSidecar = document.getElementById('btnToggleSidecar');
     if (btnSidecar) btnSidecar.classList.toggle('is-on', state.sidecarOpen);
     const btnTheme = document.getElementById('btnToggleTheme');
-    if (btnTheme) {
-      btnTheme.classList.toggle('is-on', state.dark);
-      btnTheme.textContent = state.dark ? '浅色外观' : '深色外观';
-    }
+    const lblTheme = document.getElementById('btnToggleThemeLabel');
+    if (btnTheme) btnTheme.classList.toggle('is-on', state.dark);
+    if (lblTheme) lblTheme.textContent = state.dark ? '浅色外观' : '深色外观';
 
     const note = MODE_NOTES[state.mode];
     elNoteBar.innerHTML = `
@@ -668,7 +663,6 @@
     renderCmdk(elCmdkInput.value);
   }
 
-  // 事件委托：处理模拟器内部点击
   elWindow.addEventListener('click', event => {
     const btn = event.target.closest('button');
     if (!btn) {
@@ -678,47 +672,13 @@
 
     const { world, panel, chat, cap, space, act, askRow, sidecarPrompt } = btn.dataset;
 
-    if (world) {
-      state.world = world;
-      state.sidebarCollapsed = false;
-      closePopovers();
-      renderAll();
-      return;
-    }
-    if (panel) {
-      state.world = 'business';
-      state.panelId = panel;
-      state.cmdkOpen = false;
-      closePopovers();
-      renderAll();
-      return;
-    }
-    if (chat) {
-      state.world = 'chat';
-      state.chatId = chat;
-      state.cmdkOpen = false;
-      closePopovers();
-      renderAll();
-      return;
-    }
-    if (cap) {
-      state.world = 'capability';
-      state.capId = cap;
-      state.cmdkOpen = false;
-      closePopovers();
-      renderAll();
-      return;
-    }
-    if (space) {
-      state.world = 'space';
-      state.spaceId = space;
-      state.cmdkOpen = false;
-      closePopovers();
-      renderAll();
-      return;
-    }
+    if (world) { state.world = world; state.sidebarCollapsed = false; closePopovers(); renderAll(); return; }
+    if (panel) { state.world = 'business'; state.panelId = panel; state.cmdkOpen = false; closePopovers(); renderAll(); return; }
+    if (chat) { state.world = 'chat'; state.chatId = chat; state.cmdkOpen = false; closePopovers(); renderAll(); return; }
+    if (cap) { state.world = 'capability'; state.capId = cap; state.cmdkOpen = false; closePopovers(); renderAll(); return; }
+    if (space) { state.world = 'space'; state.spaceId = space; state.cmdkOpen = false; closePopovers(); renderAll(); return; }
     if (askRow) {
-      state.sidecarOpen = true;
+      openSidecar(true);
       state.sidecarContext = `照明AI工作台 · ${askRow}`;
       state.sidecarMsgs.push(
         { role: 'me', text: `帮我分析：${askRow}` },
@@ -747,8 +707,8 @@
     if (act === 'toggle-panels-legacy') { state.legacyPanelsExpanded = !state.legacyPanelsExpanded; renderAll(); }
     if (act === 'cycle-scope') { state.scopeIdx = (state.scopeIdx + 1) % DATA.scopes.length; renderAll(); }
     if (act === 'cycle-engine') { state.engineIdx = (state.engineIdx + 1) % DATA.engines.length; renderAll(); }
-    if (act === 'toggle-sidecar') { state.sidecarOpen = !state.sidecarOpen; state.cmdkOpen = false; renderAll(); }
-    if (act === 'close-sidecar') { state.sidecarOpen = false; renderAll(); }
+    if (act === 'toggle-sidecar') { openSidecar(!state.sidecarOpen); state.cmdkOpen = false; renderAll(); }
+    if (act === 'close-sidecar') { openSidecar(false); renderAll(); }
     if (act === 'toggle-live') { state.liveOpen = !state.liveOpen; state.accountOpen = false; renderAll(); }
     if (act === 'toggle-account') { state.accountOpen = !state.accountOpen; state.liveOpen = false; renderAll(); }
     if (act === 'close-pop') { closePopovers(); renderAll(); }
@@ -757,7 +717,6 @@
     if (act === 'start-sample-chat') { state.world = 'chat'; state.chatId = 'c-today1'; renderAll(); }
   });
 
-  // 副驾表单提交
   elWindow.addEventListener('submit', event => {
     if (event.target.id !== 'sidecarForm') return;
     event.preventDefault();
@@ -773,6 +732,14 @@
     if (body) body.scrollTop = body.scrollHeight;
   });
 
+  function openSidecar(open) {
+    state.sidecarOpen = open;
+    // 在窄视口打开右侧 AI 副驾时智能收起左侧副栏，为业务主画布与副驾保留充足空间
+    if (open && !state.fullscreen && state.mode === 'schemeA') {
+      state.sidebarCollapsed = true;
+    }
+  }
+
   function openCmdk() {
     closePopovers();
     state.cmdkOpen = true;
@@ -783,7 +750,6 @@
 
   elCmdkInput.addEventListener('input', () => renderCmdk(elCmdkInput.value));
 
-  // 外部工具条与全屏控制
   function setMode(mode) {
     state.mode = mode;
     state.sidebarCollapsed = false;
@@ -795,23 +761,11 @@
     btn.addEventListener('click', () => setMode(btn.dataset.mode));
   });
 
-  document.getElementById('btnToggleSidecar').addEventListener('click', () => {
-    state.sidecarOpen = !state.sidecarOpen;
-    renderAll();
-  });
-  document.getElementById('btnFsSidecar').addEventListener('click', () => {
-    state.sidecarOpen = !state.sidecarOpen;
-    renderAll();
-  });
+  document.getElementById('btnToggleSidecar').addEventListener('click', () => { openSidecar(!state.sidecarOpen); renderAll(); });
+  document.getElementById('btnFsSidecar').addEventListener('click', () => { openSidecar(!state.sidecarOpen); renderAll(); });
   document.getElementById('btnOpenCmdk').addEventListener('click', openCmdk);
-  document.getElementById('btnToggleTheme').addEventListener('click', () => {
-    state.dark = !state.dark;
-    renderAll();
-  });
-  document.getElementById('btnFsTheme').addEventListener('click', () => {
-    state.dark = !state.dark;
-    renderAll();
-  });
+  document.getElementById('btnToggleTheme').addEventListener('click', () => { state.dark = !state.dark; renderAll(); });
+  document.getElementById('btnFsTheme').addEventListener('click', () => { state.dark = !state.dark; renderAll(); });
 
   function setFullscreen(on) {
     state.fullscreen = on;
@@ -821,7 +775,6 @@
   document.getElementById('btnFullscreen').addEventListener('click', () => setFullscreen(true));
   document.getElementById('btnExitFullscreen').addEventListener('click', () => setFullscreen(false));
 
-  // 键盘快捷键：⌘K / Ctrl+K 打开快搜，ESC 退出浮层/全屏
   document.addEventListener('keydown', event => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
@@ -836,7 +789,7 @@
     }
   });
 
-  // “在上方原型中试一试”联动按钮
+  // “在上方原型中试一试”联动
   document.querySelectorAll('[data-demo-action]').forEach(btn => {
     btn.addEventListener('click', () => {
       document.getElementById('prototype').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -850,10 +803,18 @@
     });
   });
 
-  // 打印按钮
+  // 会中决策点选标记
+  document.querySelectorAll('[data-vote-group]').forEach(group => {
+    const pills = [...group.querySelectorAll('.vote-pill')];
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.toggle('is-picked', p === pill));
+      });
+    });
+  });
+
   document.getElementById('btnPrint').addEventListener('click', () => window.print());
 
-  // 顶部导航随滚动高亮
   const navLinks = [...document.querySelectorAll('.top-nav a')];
   const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if ('IntersectionObserver' in window) {
