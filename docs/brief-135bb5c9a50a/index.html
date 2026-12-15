@@ -5,66 +5,118 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0a0c0f">
+<meta name="theme-color" content="#faf9f6">
 <title>照明业务知识库建设建议｜蜂巢</title>
 <meta name="description" content="用一个亮灯率案例，说明蜂巢如何将照明业务经验转化为开发、群内答疑和AI分析共同使用的知识。">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="hive-brief.css?v=48c80b7832">
-<script src="hive-brief.js" defer></script>
+<link rel="stylesheet" href="style.css?v=0c0fbaa058">
+<link rel="stylesheet" href="hive-brief.css?v=0540f311af">
+<script src="hive-brief.js?v=4550fe7a52" defer></script>
 </head>
 <body>
 <header class="topbar">
   <div class="top-inner">
     <a class="brand" href="#overview" aria-label="HiveOS，返回方案概览">
-      <img class="dark-logo" src="assets/hive-logo-dark.png" width="38" height="38" alt="">
-      <img class="light-logo" src="assets/hive-logo.png" width="38" height="38" alt="">
+      <img src="assets/hive-logo.png" width="26" height="26" alt="">
       <span>HiveOS</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-sub">照明业务知识库</span>
     </a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="contents">
-      <span>目录</span>
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
-    </button>
-    <nav id="contents" aria-label="方案目录"></nav>
-    <button class="print" id="print" type="button" aria-label="打印全文或存为PDF">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg>
-      <span>打印全文</span>
-    </button>
-    <span class="print-title">照明业务知识库建设建议　/　2026年12月15日</span>
+    <nav class="top-nav" aria-label="主题导航">
+      <a href="#overview">概览</a>
+      <a href="#case">业务应用</a>
+      <a href="#development">建设方案</a>
+      <a href="#repository">知识管理</a>
+      <a href="#refresh">更新与试点</a>
+    </nav>
+    <div class="top-actions">
+      <button class="menu btn-top-cta" type="button" aria-expanded="false" aria-controls="contents">
+        <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>目录</span>
+      </button>
+      <nav id="contents" aria-label="方案目录" hidden></nav>
+      <button class="print btn-top-ghost" id="print" type="button" aria-label="打印全文或存为PDF">
+        <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 12h1"/></svg><span>打印 / PDF</span>
+      </button>
+    </div>
   </div>
 </header>
 <main>
-  <section class="overview" id="overview" data-page="方案概览" aria-labelledby="title">
-    <div class="hero">
-      <img class="hero-visual" src="assets/hive-glass.webp" width="1942" height="809" fetchpriority="high" alt="">
+    <section class="overview" id="overview" data-page="方案概览" aria-labelledby="title">
       <div class="container">
-        <div class="hero-tag">泰华智能体蜂巢<span></span>业务调研</div>
-        <h1 id="title">照明业务知识库<br><em>建设建议</em></h1>
-        <p>把分散在代码、报表和同事经验里的照明规则，<br class="wide">整理成开发人员和AI都能查阅的业务手册。</p>
-        <div class="actions">
-          <a href="#case" class="primary">开始阅读<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-          <a href="#plan">查看试点计划<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <div class="hero-inner">
+          <div class="hero-eyebrow">
+            <i aria-hidden="true"></i>
+            <span>业务调研建议稿</span>
+            <time datetime="2026-12-15">2026年12月15日</time>
+          </div>
+          <h1 id="title">照明业务知识库建设建议<br><em>让业务规则有据可查</em></h1>
+          <p class="hero-lead">把散落在照明代码、报表和同事经验里的规则整理成一本手册。开发人员写Skill、做业务面板时能查到依据，QueenBee答疑和AI分析也能引用同一套规则。</p>
+          <div class="hero-actions">
+            <a class="btn-hero-primary primary" href="#case">
+              <span>从亮灯率案例读起</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn-hero-secondary" href="#plan">查看试点计划</a>
+          </div>
         </div>
-      </div>
-    </div>
-    <div class="container summary">
-      <div class="summary-text">
-        <h2>让一次业务确认，服务开发、答疑和分析</h2>
-        <p>建议用5个工作日试做。先从亮灯率入手，第2天看手册和数据关系图，第5天用15～20道真实问题盲测，看看开发人员能否更快找到依据、减少跨部门咨询，AI能否答得更准。</p>
-      </div>
-      <dl class="stats">
-        <div><dt>试点周期</dt><dd>5<span>个工作日</span></dd></div>
-        <div><dt>高频问题</dt><dd>6<span>类</span></dd></div>
-        <div><dt>首批初稿</dt><dd>30–50<span>条</span></dd></div>
-      </dl>
-    </div>
-    <div class="container imprint"><span>调研建议稿</span><time datetime="2026-12-15">2026年12月15日</time></div>
-  </section>
 
-  <section id="case" class="ch" data-page="业务案例" aria-labelledby="case-title">
-    <div class="kicker"><span>01</span><i></i>业务案例<small>照明业务知识库建设建议</small></div>
-    <h2 id="case-title">亮灯率接近99%，为什么还有人反映灯不亮？</h2>
-    <p>照明日报会把部分灯源排除在计算之外。特殊灯源、单灯离线、长期灭灯，都可能成为排除原因。<strong>要解释亮灯率，首先得知道哪些灯参与了计算。</strong></p>
-    <figure class="figure">
+        <div class="exec-strip">
+          <div class="exec-thesis">
+            <div class="exec-thesis-label">Executive Summary · 核心建议</div>
+            <h2>先用亮灯率试点，验证能否减少重复咨询</h2>
+            <p>第2天看手册和数据关系图，第5天用<strong>15～20道真实问题</strong>盲测。比较开发人员找答案的用时、跨部门咨询次数和AI回答的准确率，再决定是否扩大试用。</p>
+          </div>
+          <div class="exec-metrics">
+            <div class="metric-card">
+              <div class="metric-val">5<span>天</span></div>
+              <div><div class="metric-label">试点周期</div><div class="metric-sub">按工作日安排</div></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">6<span>类</span></div>
+              <div><div class="metric-label">高频问题</div><div class="metric-sub">从亮灯率入手</div></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">30–50<span>条</span></div>
+              <div><div class="metric-label">首批初稿</div><div class="metric-sub">逐条标明依据</div></div>
+            </div>
+          </div>
+        </div>
+        <nav class="points-grid" aria-label="按主题阅读">
+          <div class="point-item">
+            <h3>业务应用</h3>
+            <a href="#case"><span>01</span>业务案例<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a href="#use"><span>02</span>使用方式<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a href="#map"><span>03</span>业务全景<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          </div>
+          <div class="point-item">
+            <h3>建设方案</h3>
+            <a href="#development"><span>04</span>研发指南<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a href="#tech"><span>05</span>技术方案<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a href="#sources"><span>06</span>资料来源<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          </div>
+          <div class="point-item">
+            <h3>知识管理</h3>
+            <a href="#repository"><span>07</span>仓库目录<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a href="#example"><span>08</span>条目示例<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a href="#build"><span>09</span>知识维护<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          </div>
+          <div class="point-item">
+            <h3>更新与试点</h3>
+            <a href="#refresh"><span>10</span>自动更新<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a href="#plan"><span>11</span>试点计划<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+  <section id="case" class="ch section" data-topic="case" data-page="业务案例" aria-labelledby="case-title">
+    <div class="section-head">
+      <div class="kicker"><span>01</span>业务案例<small>照明业务知识库建设建议</small></div>
+      <h2 id="case-title">亮灯率接近99%，为什么还有人反映灯不亮？</h2>
+      <p>照明日报会把部分灯源排除在计算之外。特殊灯源、单灯离线、长期灭灯，都可能成为排除原因。<strong>要解释亮灯率，首先得知道哪些灯参与了计算。</strong></p>
+    </div>
+    <div class="showcase-frame">
+      <figure class="figure showcase-inner">
       <div class="figure-top"><strong>同一组灯，两种算法</strong><span class="small">模拟示例 · 计划亮灯100盏</span></div>
       <div class="example">
         <div>
@@ -81,7 +133,8 @@
         </div>
       </div>
       <figcaption>日报中的98.75%只描述参与计算的80盏灯。要了解另外20盏的现场情况，还需查排除原因、巡测记录和具体路段。</figcaption>
-    </figure>
+      </figure>
+    </div>
     <h3>反过来，亮灯率为0%也有三种可能</h3>
     <p>对照照明报表程序和一个项目的历史日报，我们在同一天的不同道路上看到了以下三种情况。</p>
     <div class="group">
@@ -91,10 +144,12 @@
     </div>
     <aside class="note"><strong>对业务的影响</strong>　如果AI只按百分比筛选，就可能把没有亮灯计划的道路也报成故障。把判断条件写进知识库，开发人员可以据此取齐数据，让面板和AI给出一致的解释。</aside>
   </section>
-  <section id="use" class="ch" data-page="使用方式" aria-labelledby="use-title">
-    <div class="kicker"><span>02</span><i></i>使用方式<small>照明业务知识库建设建议</small></div>
-    <h2 id="use-title">同一条业务规则，三种用法</h2>
-    <p>让开发人员先有据可查，再把经过确认的条目提供给群内助手QueenBee和蜂巢。下面展示同一个问题在三个场景中的用法。</p>
+  <section id="use" class="ch section" data-topic="case" data-page="使用方式" aria-labelledby="use-title">
+    <div class="section-head">
+      <div class="kicker"><span>02</span>使用方式<small>照明业务知识库建设建议</small></div>
+      <h2 id="use-title">同一条业务规则，三种用法</h2>
+      <p>让开发人员先有据可查，再把经过确认的条目提供给群内助手QueenBee和蜂巢。下面展示同一个问题在三个场景中的用法。</p>
+    </div>
     <div class="reader">
       <div class="question"><span>知识条目示例　/　照明日报</span>一条道路亮灯率为0%，整条路都没亮吗？</div>
       <div class="tabs" role="group" aria-label="切换使用场景">
@@ -125,10 +180,12 @@
     <aside class="note"><strong>从真实需求中补齐知识。</strong>　每做一个新面板，开发人员和获授权的编程助手先查<a class="topic-link" href="#development">研发指南</a>，把新发现的规则和反例补入原稿。若同类问题反复卡在缺少实时数据，再评估增加相应的只读查询工具。</aside>
   </section>
 
-  <section id="map" class="ch" data-page="业务全景" aria-labelledby="map-title">
-    <div class="kicker"><span>03</span><i></i>业务全景<small>照明业务知识库建设建议</small></div>
-    <h2 id="map-title">从一盏灯出发，<span>看懂九类照明业务</span></h2>
-    <p>新人接到“这条路昨晚没亮”的问题，先认清设备，再查开灯计划和巡测记录，最后对照报警、维修和日报。建议把这条查找路径做成手册首页，让新人在半天内学会查找常见问题的答案。</p>
+  <section id="map" class="ch section" data-topic="case" data-page="业务全景" aria-labelledby="map-title">
+    <div class="section-head">
+      <div class="kicker"><span>03</span>业务全景<small>照明业务知识库建设建议</small></div>
+      <h2 id="map-title">从一盏灯出发，<span>看懂九类照明业务</span></h2>
+      <p>新人接到“这条路昨晚没亮”的问题，先认清设备，再查开灯计划和巡测记录，最后对照报警、维修和日报。建议把这条查找路径做成手册首页，让新人在半天内学会查找常见问题的答案。</p>
+    </div>
     <figure class="atlas">
       <div class="atlas-band">
         <h3><span>01</span>谁在控制灯？</h3>
@@ -167,17 +224,19 @@
     <aside class="note"><strong>“集中器掉线了，灯就不亮吗？”</strong>　QueenBee先确认项目和设备类型。若指RTU，就查“RTU离线”和控制策略，再核对巡测记录。设备通信中断本身不能证明灯已熄灭。遇到“单灯”也要分清指灯源还是控制器。</aside>
   </section>
 
-  <section id="development" class="ch" data-page="研发指南" aria-labelledby="development-title">
-    <div class="kicker"><span>04</span><i></i>研发指南<small>照明业务知识库建设建议</small></div>
-    <h2 id="development-title">面板上的98.75%，从哪里来？</h2>
-    <p>做面板时，先分清用户要看的是此刻的状态、指定时刻的巡测结果，还是已经生成的日报。<strong>如果选了日报，就要标清统计日期和数据截止时间。</strong>沿下图倒着查，能找到数字的来处。正着查，能看出规则改动会影响谁。</p>
+  <section id="development" class="ch section" data-topic="development" data-page="研发指南" aria-labelledby="development-title">
+    <div class="section-head">
+      <div class="kicker"><span>04</span>研发指南<small>照明业务知识库建设建议</small></div>
+      <h2 id="development-title">面板上的98.75%，从哪里来？</h2>
+      <p>做面板时，先分清用户要看的是此刻的状态、指定时刻的巡测结果，还是已经生成的日报。<strong>如果选了日报，就要标清统计日期和数据截止时间。</strong>沿下图倒着查，能找到数字的来处。正着查，能看出规则改动会影响谁。</p>
+    </div>
     <figure class="lineage">
       <div class="lineage-head"><strong>道路亮灯率 · 数据关系图</strong><span>日报示意</span></div>
       <ol>
         <li><span>01　原始依据</span><b>巡测、计划与配置</b><p>单灯巡测记录、开关灯计划、算法配置</p></li>
-        <li><span>02　计算过程</span><b>判断亮灭与统计范围</b><p>按规则判定每盏灯的状态，记录排除原因</p></li>
-        <li><span>03　报表生成</span><b>日报定时任务</b><p>生成汇总表和明细表，保留日期及统计范围</p></li>
-        <li><span>04　结果展示</span><b>报表接口与授权查询</b><p>照明页面查报表，蜂巢按授权供Skill、面板和AI查询</p></li>
+        <li><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span>02　计算过程</span><b>判断亮灭与统计范围</b><p>按规则判定每盏灯的状态，记录排除原因</p></li>
+        <li><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span>03　报表生成</span><b>日报定时任务</b><p>生成汇总表和明细表，保留日期及统计范围</p></li>
+        <li><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span>04　结果展示</span><b>报表接口与授权查询</b><p>照明页面查报表，蜂巢按授权供Skill、面板和AI查询</p></li>
       </ol>
       <figcaption>即使数据库没有声明表间关系，也可从查询语句、接口映射和任务代码中核实关联条件，再对照数据检查状态码、单位、过滤条件和适用版本。</figcaption>
     </figure>
@@ -223,23 +282,25 @@
     </div>
   </section>
 
-  <section id="tech" class="ch" data-page="技术方案" aria-labelledby="tech-title">
-    <div class="kicker"><span>05</span><i></i>技术方案<small>照明业务知识库建设建议</small></div>
-    <h2 id="tech-title">知识库应该以什么形式存在？</h2>
-    <p><strong>维护人员只改一份原稿，读者有三个入口。</strong>建议单独建立私有Git仓库，用Markdown这种可以直接阅读的纯文本格式编写业务条目。Git记录每次修改的内容、时间和原因，出现错误时可以找回旧版本。</p>
+  <section id="tech" class="ch section" data-topic="development" data-page="技术方案" aria-labelledby="tech-title">
+    <div class="section-head">
+      <div class="kicker"><span>05</span>技术方案<small>照明业务知识库建设建议</small></div>
+      <h2 id="tech-title">知识库应该以什么形式存在？</h2>
+      <p><strong>维护人员只改一份原稿，读者有三个入口。</strong>建议单独建立私有Git仓库，用Markdown这种可以直接阅读的纯文本格式编写业务条目。Git记录每次修改的内容、时间和原因，出现错误时可以找回旧版本。</p>
+    </div>
     <figure class="flow" aria-label="照明知识从原稿到三个使用入口的发布流程">
       <div class="flow-input">
-        <a href="#sources"><b>资料来源</b><span>查阅渠道与依据 →</span></a>
+        <a href="#sources"><b>资料来源</b><span>查阅渠道与依据<svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
         <p>照明系统源码、项目数据库、蜂巢现有功能、业务文档和照明同事的确认记录</p>
       </div>
-      <div class="flow-step intake">↓　AI整理初稿，开发人员复算并标注分歧</div>
+      <div class="flow-step intake"><svg class="arrow down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>AI整理初稿，开发人员复算并标注分歧</div>
       <div class="flow-source">
-        <a href="#repository"><b>照明知识原稿 · 私有Git仓库</b><span>查看目录结构 →</span></a>
+        <a href="#repository"><b>照明知识原稿 · 私有Git仓库</b><span>查看目录结构<svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
         <p>统一维护业务规则、适用项目、依据和测试案例</p>
       </div>
       <div class="flow-step">业务复核后，按读者权限从同一版本选取文档</div>
       <svg class="flow-branches" viewBox="0 0 900 30" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M450 2V24M155 24V14Q155 10 159 10H741Q745 10 745 14V24M150 19l5 5 5-5M445 19l5 5 5-5M740 19l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+        <path d="M450 2V24M155 24V14Q155 10 159 10H741Q745 10 745 14V24M150 19l5 5 5-5M445 19l5 5 5-5M740 19l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
       </svg>
       <div class="outputs">
         <div class="output"><span>开发与业务人员</span><b>VitePress在线手册</b><p>用浏览器按目录翻阅、全文搜索、分享具体章节。适合系统学习，也方便核对规则原文。</p></div>
@@ -255,10 +316,12 @@
     <div class="refs">技术参考　<a href="https://vitepress.dev/zh/guide/what-is-vitepress" target="_blank" rel="noopener noreferrer">VitePress官方介绍</a><a href="https://vitepress.dev/zh/reference/default-theme-search" target="_blank" rel="noopener noreferrer">本地搜索</a><a href="https://vitepress.dev/zh/guide/deploy" target="_blank" rel="noopener noreferrer">站点部署</a></div>
   </section>
 
-  <section id="sources" class="ch" data-page="资料来源" aria-labelledby="sources-title">
-    <div class="kicker"><span>06</span><i></i>资料来源<small>照明业务知识库建设建议</small></div>
-    <h2 id="sources-title">业务规则从哪里来，谁来确认？</h2>
-    <p><strong>从代码看系统怎么算，用历史数据核实算出的结果，再请照明部门确认项目要求。</strong>每条知识保留来源、版本、适用范围和核对日期。</p>
+  <section id="sources" class="ch section" data-topic="development" data-page="资料来源" aria-labelledby="sources-title">
+    <div class="section-head">
+      <div class="kicker"><span>06</span>资料来源<small>照明业务知识库建设建议</small></div>
+      <h2 id="sources-title">业务规则从哪里来，谁来确认？</h2>
+      <p><strong>从代码看系统怎么算，用历史数据核实算出的结果，再请照明部门确认项目要求。</strong>每条知识保留来源、版本、适用范围和核对日期。</p>
+    </div>
     <h3 class="tech-title">本次调研已经查阅的资料</h3>
     <p class="source-caption">本次只读查阅了公司GitLab上三套照明源码的dev分支。开发版与现场版本可能不同，应用到具体项目前需核对。</p>
     <dl class="catalog origins">
@@ -276,10 +339,12 @@
     <aside class="note"><strong>资料有冲突时怎么处理？</strong>　例如，程序允许把长期灭灯的灯源排除在外，但某项目考核是否允许这样做，仍需查项目文件并请业务代表确认。确认前保留两种说法及各自依据，列入待确认清单。</aside>
   </section>
 
-  <section id="repository" class="ch" data-page="仓库目录" aria-labelledby="repository-title">
-    <div class="kicker"><span>07</span><i></i>仓库目录<small>照明业务知识库建设建议</small></div>
-    <h2 id="repository-title">私有Git仓库里放什么？</h2>
-    <p>建议新建独立仓库<strong>lighting-knowledge</strong>，按用途分开保存业务解释、研发依据和待确认问题。下图是建议目录，文件名以亮灯率为例。</p>
+  <section id="repository" class="ch section" data-topic="repository" data-page="仓库目录" aria-labelledby="repository-title">
+    <div class="section-head">
+      <div class="kicker"><span>07</span>仓库目录<small>照明业务知识库建设建议</small></div>
+      <h2 id="repository-title">私有Git仓库里放什么？</h2>
+      <p>建议新建独立仓库<strong>lighting-knowledge</strong>，按用途分开保存业务解释、研发依据和待确认问题。下图是建议目录，文件名以亮灯率为例。</p>
+    </div>
     <figure class="repo-tree">
       <div class="repo-head"><strong>lighting-knowledge/</strong><span>建议目录结构</span></div>
       <dl>
@@ -288,7 +353,7 @@
         <div><dt>│  ├─ 设备与术语/</dt><dd>业务全景图、术语别名和设备关系</dd></div>
         <div><dt>│  ├─ 业务流程/</dt><dd>开关灯计划、巡测、报警与维修</dd></div>
         <div><dt>│  ├─ 指标与算法/</dt><dd>指标定义、公式和例外情况</dd></div>
-        <div class="sample-file"><dt>│  │  └─ 亮灯率日报.md</dt><dd><a href="#example">查看原稿和手册示例 →</a></dd></div>
+        <div class="sample-file"><dt>│  │  └─ 亮灯率日报.md</dt><dd><a href="#example">查看原稿和手册示例<svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></dd></div>
         <div><dt>│  ├─ 常见问题/</dt><dd>脱敏案例、排查方法和容易误判的情况</dd></div>
         <div><dt>│  └─ 项目差异/</dt><dd>正文写通用规则，此处按项目记例外及生效时间</dd></div>
         <div class="folder"><dt>├─ 研发参考/</dt><dd>供开发人员追查规则的实现依据</dd></div>
@@ -308,10 +373,12 @@
     <aside class="note"><strong>按清单发布。</strong>　业务手册和研发参考各有一份发布清单，分别生成内网手册、蜂巢导入目录和QueenBee只读副本。普通业务群只看本项目已确认的业务内容。待确认清单不发布，凭据和原始业务明细不入库。</aside>
   </section>
 
-  <section id="example" class="ch" data-page="条目示例" aria-labelledby="example-title">
-    <div class="kicker"><span>08</span><i></i>条目示例<small>照明业务知识库建设建议</small></div>
-    <h2 id="example-title">一份原稿怎样变成一页手册？</h2>
+  <section id="example" class="ch section" data-topic="repository" data-page="条目示例" aria-labelledby="example-title">
+    <div class="section-head">
+      <div class="kicker"><span>08</span>条目示例<small>照明业务知识库建设建议</small></div>
+      <h2 id="example-title">一份原稿怎样变成一页手册？</h2>
       <p>以“业务手册 / 指标与算法 / 亮灯率日报.md”为例，可以切换查看手册和原稿。</p>
+    </div>
       <div class="sample">
         <div class="tabs" role="group" aria-label="比较手册页面与知识原稿">
           <button type="button" aria-controls="manual-demo" aria-pressed="true">在线手册</button>
@@ -353,13 +420,15 @@
         <li><strong>分别发布。</strong>按权限生成VitePress手册和搜索索引，更新蜂巢对应目录及QueenBee只读副本。</li>
         <li><strong>核对新旧版本。</strong>复查三个入口的版本、答案和引用，清理旧文档。发布出错时，先核实旧版仍适用，再恢复并复查。</li>
       </ol>
-      <aside class="note"><strong>先验证目录导入。</strong>试点按相对路径导入，检查不同项目下的同名文件会不会相互覆盖，再核对改名、撤回、权限和版本。通过后再自动分发已批准的版本。<a class="topic-link" href="#refresh">查看自动更新方案 →</a></aside>
+      <aside class="note"><strong>先验证目录导入。</strong>试点按相对路径导入，检查不同项目下的同名文件会不会相互覆盖，再核对改名、撤回、权限和版本。通过后再自动分发已批准的版本。<a class="topic-link" href="#refresh">查看自动更新方案<svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></aside>
   </section>
 
-  <section id="build" class="ch" data-page="知识维护" aria-labelledby="build-title">
-    <div class="kicker"><span>09</span><i></i>知识维护<small>照明业务知识库建设建议</small></div>
-    <h2 id="build-title">哪些可以自动更新，哪些必须请人确认？</h2>
-    <p>以“长期灭灯是否排除”为例，程序能查到配置项，AI可以归纳它怎样影响分母。至于这个项目考核时能否排除，要由照明业务代表确认。三类内容分别记下依据，避免把推测写成规定。</p>
+  <section id="build" class="ch section" data-topic="repository" data-page="知识维护" aria-labelledby="build-title">
+    <div class="section-head">
+      <div class="kicker"><span>09</span>知识维护<small>照明业务知识库建设建议</small></div>
+      <h2 id="build-title">哪些可以自动更新，哪些必须请人确认？</h2>
+      <p>以“长期灭灯是否排除”为例，程序能查到配置项，AI可以归纳它怎样影响分母。至于这个项目考核时能否排除，要由照明业务代表确认。三类内容分别记下依据，避免把推测写成规定。</p>
+    </div>
     <dl class="catalog watch">
       <div><dt>技术事实</dt><dd>脚本按版本提取表、字段、接口参数和代码位置。校验通过后可自动更新研发参考，注明项目、版本和检查时间。</dd></div>
       <div><dt>AI整理的解释</dt><dd>AI把分散的判断条件整理成算法、流程和常见误区，附上代码依据与反例。开发人员只读抽样复算。结果不符或证据不足时，保留为待确认草稿。</dd></div>
@@ -376,10 +445,12 @@
     <aside class="note"><strong>普通业务群只读已确认的业务手册。</strong>授权研发群另可查研发参考。需要深入查源码时，交给有权限的研发人员或研发助手核查。手册和搜索索引按权限分开生成，待确认事项不参与正式答疑。</aside>
   </section>
 
-  <section id="refresh" class="ch" data-page="自动更新" aria-labelledby="refresh-title">
-    <div class="kicker"><span>10</span><i></i>自动更新<small>照明业务知识库建设建议</small></div>
-    <h2 id="refresh-title">系统变了，知识库怎样跟上？</h2>
-    <p><strong>让程序自动发现变化，让AI起草修订，让业务人员确认规则。</strong>建议在内网运行定时任务，按项目保留上次成功检查的版本和结果。以下频率为试点建议，可根据发布节奏调整。</p>
+  <section id="refresh" class="ch section" data-topic="refresh" data-page="自动更新" aria-labelledby="refresh-title">
+    <div class="section-head">
+      <div class="kicker"><span>10</span>自动更新<small>照明业务知识库建设建议</small></div>
+      <h2 id="refresh-title">系统变了，知识库怎样跟上？</h2>
+      <p><strong>让程序自动发现变化，让AI起草修订，让业务人员确认规则。</strong>建议在内网运行定时任务，按项目保留上次成功检查的版本和结果。以下频率为试点建议，可根据发布节奏调整。</p>
+    </div>
     <dl class="catalog watch">
       <div><dt>每小时 · 查代码</dt><dd>只读检查三个GitLab仓库的新提交，对比改动文件和方法。开发分支有变化就生成预警，核实项目上线版本和生效日期后再切换规则。</dd></div>
       <div><dt>每晚 · 查数据库</dt><dd>只读比对表、字段、类型、枚举及获准读取的关键配置，抽样复算最新日报。新增业务记录按需查询，结构或配置变化、复算结果不符才触发复核。</dd></div>
@@ -407,16 +478,18 @@
     <aside class="note"><strong>检查失败或资料过期怎么办？</strong>　失败即提醒维护人，从上次成功位置重试。建议关键来源超过24小时未成功检查、条目过期或发布版本不一致时，暂停引用受影响的结论，显示最后核对时间和待核实原因。复查通过后再恢复。</aside>
   </section>
 
-  <section id="plan" class="ch" data-page="试点计划" aria-labelledby="plan-title">
-    <div class="kicker"><span>11</span><i></i>试点计划<small>照明业务知识库建设建议</small></div>
-    <h2 id="plan-title">第2天看手册，第5天用真实问题盲测</h2>
-    <p>首轮用<strong>5个工作日</strong>整理亮灯率、单灯在线率、RTU在线率、节能率、能耗和报警六类问题。先用亮灯率完整演示从数据核对到更新答疑的过程，其他五类优先整理高频问题和待确认事项。</p>
-    <div class="phases">
-      <div class="phase"><b><small>第1天</small>梳理问题</b><p>蜂巢团队建私有仓库，画业务全景图。照明方另选15～20道脱敏真实问题，封存题目、参考答案和评分依据，不交给写稿人员或AI。</p></div>
-      <div class="phase"><b><small>第2天</small>预览手册</b><p>AI整理30～50条初稿和常用别名。开发人员按使用情况标记数据表，抽查日报，补充数据关系图和易错案例，生成VitePress预览。</p></div>
-      <div class="phase"><b><small>第3天</small>确认规则</b><p>照明业务代表核对关键规则、项目差异和例外。蜂巢团队修订手册，用相同案例对照Skill、面板和AI的计算结果，单列分歧。</p></div>
-      <div class="phase"><b><small>第4天</small>小范围试用</b><p>按权限发布到三个试用入口。模拟代码和配置变化、检查中断、同名文件与撤回旧文档。再用一道未解问题演练从登记到复测的全过程。</p></div>
-      <div class="phase"><b><small>第5天</small>对照验收</b><p>使用预留题目，对比现有方式与增加知识库后的表现。照明方在看不到组别的情况下评分，双方核对错题，决定是否扩大试用。</p></div>
+  <section id="plan" class="ch section" data-topic="refresh" data-page="试点计划" aria-labelledby="plan-title">
+    <div class="section-head">
+      <div class="kicker"><span>11</span>试点计划<small>照明业务知识库建设建议</small></div>
+      <h2 id="plan-title">第2天看手册，第5天用真实问题盲测</h2>
+      <p>首轮用<strong>5个工作日</strong>整理亮灯率、单灯在线率、RTU在线率、节能率、能耗和报警六类问题。先用亮灯率完整演示从数据核对到更新答疑的过程，其他五类优先整理高频问题和待确认事项。</p>
+    </div>
+    <div class="phases roadmap-grid">
+      <div class="phase phase-card"><b><small class="phase-step">第1天</small>梳理问题</b><p>蜂巢团队建私有仓库，画业务全景图。照明方另选15～20道脱敏真实问题，封存题目、参考答案和评分依据，不交给写稿人员或AI。</p></div>
+      <div class="phase phase-card"><b><small class="phase-step">第2天</small>预览手册</b><p>AI整理30～50条初稿和常用别名。开发人员按使用情况标记数据表，抽查日报，补充数据关系图和易错案例，生成VitePress预览。</p></div>
+      <div class="phase phase-card"><b><small class="phase-step">第3天</small>确认规则</b><p>照明业务代表核对关键规则、项目差异和例外。蜂巢团队修订手册，用相同案例对照Skill、面板和AI的计算结果，单列分歧。</p></div>
+      <div class="phase phase-card"><b><small class="phase-step">第4天</small>小范围试用</b><p>按权限发布到三个试用入口。模拟代码和配置变化、检查中断、同名文件与撤回旧文档。再用一道未解问题演练从登记到复测的全过程。</p></div>
+      <div class="phase phase-card"><b><small class="phase-step">第5天</small>对照验收</b><p>使用预留题目，对比现有方式与增加知识库后的表现。照明方在看不到组别的情况下评分，双方核对错题，决定是否扩大试用。</p></div>
     </div>
     <h3>怎样看出知识库到底帮了多少忙？</h3>
     <p>每题随机安排两名开发人员，一人沿用现有方式，一人加用知识库，每人只答该题一次。AI用同一模型、数据和工具权限，分别开新会话做对照。人工与AI分开计分。</p>
@@ -427,7 +500,7 @@
       <li><strong>过期与越权能拦住吗？</strong> 记录发现变化的用时、遗漏的条目、过期引用和越权回答次数，核对恢复后三个入口的版本。</li>
     </ul>
     <p>若用时和重复咨询下降，关键判断无误，且未出现越权或引用失效规则，再扩大试用。小样本只用于判断下一步，保留逐题记录供复查。</p>
-    <aside class="ask">
+    <aside class="ask rec-banner">
       <h3>建议协调的事项</h3>
       <p>蜂巢团队指定一名维护人。请照明部门指定一名业务对接人，提前准备盲测题，预留第3天的规则核对和第5天的验收时间。</p>
     </aside>
