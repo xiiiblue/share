@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#faf9f6">
+<title>单灯节能率复算报告｜蜂巢</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="style.css?v=0c0fbaa058">
+<link rel="stylesheet" href="hive-brief.css?v=fc501c5e81">
+<script src="hive-brief.js?v=26d0c3ef31" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <a class="brand" href="#overview" aria-label="HiveOS，返回报告概览">
+      <img src="assets/hive-logo.png" width="26" height="26" alt="">
+      <span>HiveOS</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-sub">照明分析</span>
+    </a>
+    <nav class="top-nav" id="contents" aria-label="报告章节"></nav>
+    <div class="top-actions">
+      <button class="print btn-top-ghost" id="print" type="button" aria-label="打印全文或存为PDF">
+        <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 12h1"/></svg><span>打印 / PDF</span>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+<article id="overview" data-page="概览">
+<small>单灯节能率　 /　 按照RTU　 /　 2026年7月月报</small>
+<h1>节能量为什么少了<em>6.89度</em>？</h1>
+<p>用理论能耗减去实际能耗，得到376.20度。系统认定的节能量是369.31度。逐日核对后发现，差额全部来自7月1日至9日。这9天的调光时长和节能量均为零。</p>
+<div class="metrics"><div>实际能耗 · kWh<b>197.73</b></div><div>节能量 · kWh<b>369.31</b></div><div>月节能率<b>64.35%</b></div></div>
+<h2>同一台RTU，两个阶段</h2>
+<div class="sheet"><table><thead><tr><th>统计项</th><th>1—9日</th><th>10—31日</th><th>全月</th></tr></thead><tbody>
+<tr><td>理论能耗</td><td>110.61</td><td>463.32</td><td>573.93</td></tr>
+<tr><td>实际能耗</td><td>103.72</td><td>94.01</td><td>197.73</td></tr>
+<tr><td>两者之差</td><td>6.89</td><td>369.31</td><td>376.20</td></tr>
+<tr class="key"><td>认定节能量</td><td>0.00</td><td>369.31</td><td>369.31</td></tr>
+<tr><td>全亮时长</td><td>896</td><td>0</td><td>896</td></tr><tr><td>调光时长</td><td>0</td><td>1,847</td><td>1,847</td></tr>
+</tbody></table></div>
+<p class="note">电量单位为千瓦时（度），时长单位为小时。全亮与调光时长按灯累计，因此可以超过当月的744小时。项目和设备名称已隐去。</p>
+<p>31条日报汇总后，五项合计与7月31日的月报和页面显示全部一致。按月节能量除以月理论能耗，得到64.35%。</p>
+<a class="jump" href="#daily">查看31天的变化 →</a></article>
+<article id="daily" data-page="逐日核对"><small>01　 /　 31条RTU日报 · 算法6</small><h1>7月10日，调光时长首次出现</h1>
+<p>9日到10日，理论能耗从12.31度升至20.58度，实际能耗从11.39度降至5.12度。当天累计调光84小时，计入节能量15.46度。</p>
+<figure><figcaption>每日用电与节能量（度）　 <i></i>实际能耗　<i></i>认定节能量</figcaption>
+<div class="bars">
+<div title="7月1日 · 实际11.38度 · 节能0.00度"><i style="height:0.0%"></i><i style="height:51.72727272727273%"></i></div>
+<div title="7月2日 · 实际11.43度 · 节能0.00度"><i style="height:0.0%"></i><i style="height:51.95454545454545%"></i></div>
+<div title="7月3日 · 实际11.42度 · 节能0.00度"><i style="height:0.0%"></i><i style="height:51.90909090909091%"></i></div>
+<div title="7月4日 · 实际12.31度 · 节能0.00度"><i style="height:0.0%"></i><i style="height:55.95454545454545%"></i></div>
+<div title="7月5日 · 实际11.47度 · 节能0.00度"><i style="height:0.0%"></i><i style="height:52.13636363636363%"></i></div>
+<div title="7月6日 · 实际11.45度 · 节能0.00度"><i style="height:0.0%"></i><i style="height:52.04545454545455%"></i></div>
+<div title="7月7日 · 实际11.46度 · 节能0.00度"><i style="height:0.0%"></i><i style="height:52.09090909090909%"></i></div>
+<div title="7月8日 · 实际11.41度 · 节能0.00度"><i style="height:0.0%"></i><i style="height:51.86363636363637%"></i></div>
+<div title="7月9日 · 实际11.39度 · 节能0.00度"><i style="height:0.0%"></i><i style="height:51.77272727272727%"></i></div>
+<div title="7月10日 · 实际5.12度 · 节能15.46度"><i style="height:70.27272727272727%"></i><i style="height:23.272727272727273%"></i></div>
+<div title="7月11日 · 实际4.25度 · 节能16.33度"><i style="height:74.22727272727273%"></i><i style="height:19.318181818181817%"></i></div>
+<div title="7月12日 · 实际3.97度 · 节能16.64度"><i style="height:75.63636363636364%"></i><i style="height:18.045454545454547%"></i></div>
+<div title="7月13日 · 实际3.98度 · 节能16.63度"><i style="height:75.5909090909091%"></i><i style="height:18.09090909090909%"></i></div>
+<div title="7月14日 · 实际4.00度 · 节能16.64度"><i style="height:75.63636363636364%"></i><i style="height:18.181818181818183%"></i></div>
+<div title="7月15日 · 实际4.27度 · 节能16.41度"><i style="height:74.5909090909091%"></i><i style="height:19.40909090909091%"></i></div>
+<div title="7月16日 · 实际4.37度 · 节能16.64度"><i style="height:75.63636363636364%"></i><i style="height:19.863636363636363%"></i></div>
+<div title="7月17日 · 实际4.36度 · 节能16.69度"><i style="height:75.86363636363636%"></i><i style="height:19.818181818181817%"></i></div>
+<div title="7月18日 · 实际4.53度 · 节能16.55度"><i style="height:75.22727272727273%"></i><i style="height:20.59090909090909%"></i></div>
+<div title="7月19日 · 实际4.09度 · 节能17.02度"><i style="height:77.36363636363636%"></i><i style="height:18.59090909090909%"></i></div>
+<div title="7月20日 · 实际4.09度 · 节能17.02度"><i style="height:77.36363636363636%"></i><i style="height:18.59090909090909%"></i></div>
+<div title="7月21日 · 实际4.38度 · 节能16.77度"><i style="height:76.22727272727273%"></i><i style="height:19.90909090909091%"></i></div>
+<div title="7月22日 · 实际4.38度 · 节能16.80度"><i style="height:76.36363636363636%"></i><i style="height:19.90909090909091%"></i></div>
+<div title="7月23日 · 实际4.38度 · 节能16.83度"><i style="height:76.5%"></i><i style="height:19.90909090909091%"></i></div>
+<div title="7月24日 · 实际4.09度 · 节能17.16度"><i style="height:78.0%"></i><i style="height:18.59090909090909%"></i></div>
+<div title="7月25日 · 实际4.11度 · 节能17.14度"><i style="height:77.9090909090909%"></i><i style="height:18.681818181818183%"></i></div>
+<div title="7月26日 · 实际4.17度 · 节能17.14度"><i style="height:77.9090909090909%"></i><i style="height:18.954545454545453%"></i></div>
+<div title="7月27日 · 实际3.93度 · 节能17.38度"><i style="height:79.0%"></i><i style="height:17.863636363636363%"></i></div>
+<div title="7月28日 · 实际4.45度 · 节能16.90度"><i style="height:76.81818181818181%"></i><i style="height:20.227272727272727%"></i></div>
+<div title="7月29日 · 实际4.45度 · 节能16.93度"><i style="height:76.95454545454545%"></i><i style="height:20.227272727272727%"></i></div>
+<div title="7月30日 · 实际4.19度 · 节能17.23度"><i style="height:78.31818181818181%"></i><i style="height:19.045454545454547%"></i></div>
+<div title="7月31日 · 实际4.45度 · 节能17.00度"><i style="height:77.27272727272727%"></i><i style="height:20.227272727272727%"></i></div>
+</div><div class="axis"><span>1日</span><span>10日</span><span>20日</span><span>31日</span></div></figure><p class="note">柱高为实际能耗与认定节能量之和。前9天仅显示实际能耗。下表电量单位为度，时长单位为小时。</p>
+<div class="sheet"><table class="days"><thead><tr><th>7月</th><th>理论</th><th>实际</th><th>节能量</th><th>全亮</th><th>调光</th><th>节能率</th></tr></thead><tbody>
+<tr class=""><td>01日</td><td>12.21</td><td>11.38</td><td>0.00</td><td>0</td><td>0</td><td>0.00%</td></tr>
+<tr class=""><td>02日</td><td>12.27</td><td>11.43</td><td>0.00</td><td>112</td><td>0</td><td>0.00%</td></tr>
+<tr class=""><td>03日</td><td>12.27</td><td>11.42</td><td>0.00</td><td>112</td><td>0</td><td>0.00%</td></tr>
+<tr class=""><td>04日</td><td>12.28</td><td>12.31</td><td>0.00</td><td>112</td><td>0</td><td>0.00%</td></tr>
+<tr class=""><td>05日</td><td>12.31</td><td>11.47</td><td>0.00</td><td>112</td><td>0</td><td>0.00%</td></tr>
+<tr class=""><td>06日</td><td>12.30</td><td>11.45</td><td>0.00</td><td>112</td><td>0</td><td>0.00%</td></tr>
+<tr class=""><td>07日</td><td>12.34</td><td>11.46</td><td>0.00</td><td>112</td><td>0</td><td>0.00%</td></tr>
+<tr class=""><td>08日</td><td>12.32</td><td>11.41</td><td>0.00</td><td>112</td><td>0</td><td>0.00%</td></tr>
+<tr class=""><td>09日</td><td>12.31</td><td>11.39</td><td>0.00</td><td>112</td><td>0</td><td>0.00%</td></tr>
+<tr class="key"><td>10日</td><td>20.58</td><td>5.12</td><td>15.46</td><td>0</td><td>84</td><td>75.12%</td></tr>
+<tr class=""><td>11日</td><td>20.58</td><td>4.25</td><td>16.33</td><td>0</td><td>84</td><td>79.35%</td></tr>
+<tr class=""><td>12日</td><td>20.61</td><td>3.97</td><td>16.64</td><td>0</td><td>79</td><td>80.74%</td></tr>
+<tr class=""><td>13日</td><td>20.61</td><td>3.98</td><td>16.63</td><td>0</td><td>79</td><td>80.69%</td></tr>
+<tr class=""><td>14日</td><td>20.64</td><td>4.00</td><td>16.64</td><td>0</td><td>79</td><td>80.62%</td></tr>
+<tr class=""><td>15日</td><td>20.68</td><td>4.27</td><td>16.41</td><td>0</td><td>86</td><td>79.35%</td></tr>
+<tr class=""><td>16日</td><td>21.01</td><td>4.37</td><td>16.64</td><td>0</td><td>86</td><td>79.20%</td></tr>
+<tr class=""><td>17日</td><td>21.05</td><td>4.36</td><td>16.69</td><td>0</td><td>86</td><td>79.29%</td></tr>
+<tr class=""><td>18日</td><td>21.08</td><td>4.53</td><td>16.55</td><td>0</td><td>81</td><td>78.51%</td></tr>
+<tr class=""><td>19日</td><td>21.11</td><td>4.09</td><td>17.02</td><td>0</td><td>81</td><td>80.63%</td></tr>
+<tr class=""><td>20日</td><td>21.11</td><td>4.09</td><td>17.02</td><td>0</td><td>81</td><td>80.63%</td></tr>
+<tr class=""><td>21日</td><td>21.15</td><td>4.38</td><td>16.77</td><td>0</td><td>87</td><td>79.29%</td></tr>
+<tr class=""><td>22日</td><td>21.18</td><td>4.38</td><td>16.80</td><td>0</td><td>87</td><td>79.32%</td></tr>
+<tr class=""><td>23日</td><td>21.21</td><td>4.38</td><td>16.83</td><td>0</td><td>87</td><td>79.35%</td></tr>
+<tr class=""><td>24日</td><td>21.25</td><td>4.09</td><td>17.16</td><td>0</td><td>82</td><td>80.75%</td></tr>
+<tr class=""><td>25日</td><td>21.25</td><td>4.11</td><td>17.14</td><td>0</td><td>82</td><td>80.66%</td></tr>
+<tr class=""><td>26日</td><td>21.31</td><td>4.17</td><td>17.14</td><td>0</td><td>82</td><td>80.43%</td></tr>
+<tr class=""><td>27日</td><td>21.31</td><td>3.93</td><td>17.38</td><td>0</td><td>88</td><td>81.56%</td></tr>
+<tr class=""><td>28日</td><td>21.35</td><td>4.45</td><td>16.90</td><td>0</td><td>88</td><td>79.16%</td></tr>
+<tr class=""><td>29日</td><td>21.38</td><td>4.45</td><td>16.93</td><td>0</td><td>88</td><td>79.19%</td></tr>
+<tr class=""><td>30日</td><td>21.42</td><td>4.19</td><td>17.23</td><td>0</td><td>82</td><td>80.44%</td></tr>
+<tr class=""><td>31日</td><td>21.45</td><td>4.45</td><td>17.00</td><td>0</td><td>88</td><td>79.25%</td></tr>
+</tbody></table></div></article>
+<article id="rules" data-page="计算规则"><small>02　 /　 从单灯到月报</small><h1>三个指标分别怎么算？</h1>
+<h2>实际能耗 · 197.73度</h2>
+<p>算法6支持读取RTU电度量，也支持逐灯、分时段计算。页面的“按照RTU”指汇总维度。日报中的全亮、调光时长符合分时段计算的特征，实际采用哪个分支还要看当时的运行配置。</p>
+<p>在分时段分支中，程序优先采用单灯能耗日报中大于零的整晚用电量。夜间照明跨过午夜，程序按次日早晨的日期查找记录。缺少有效记录时，按各时段功率和时长估算。</p>
+<aside>分时估算（度）＝ Σ［功率（瓦）× 时长（小时）×（1＋线损率）］÷ 1,000</aside>
+<p>全亮功率优先用实测值，缺失时用额定功率。调光时段取对应实测功率，缺测时回退到全亮功率。程序将同一RTU下各灯的瓦时相加，换算成千瓦时后保留两位小数。全月日报合计为103.72＋94.01＝197.73度。</p>
+<h2>节能量 · 369.31度</h2>
+<p>分时段算法用全亮功率、当晚系统亮灯时长及线损系数估算理论能耗。每盏灯只有在识别到调光时段或符合条件的灭灯计划，且理论能耗大于实际能耗时，才把差值计入节能量。其余情况记零。RTU当天实际能耗为空或为零时，程序也会将节能量置零。</p>
+<aside>7月2日理论12.27度，实际11.43度，日报记节能0度。7月4日实际多用0.03度，也记0度。10日起每天的节能量均与当日两项能耗之差相符。</aside>
+<p>月报分别累加三个电量字段。前9天节能量合计为0，后22天合计为369.31度。直接用两个全月总数相减会多算6.89度。</p>
+<h2>节能率 · 64.35%</h2><aside>369.31 ÷ 573.93 × 100% ≈ 64.34757% ≈ 64.35%</aside>
+<p>分母包含前9天的理论能耗。月报按累计电量求比例，不对每天的百分比取平均。页面上方的74.32%是跨月平均节能率，7月单月应看64.35%。</p></article>
+<article id="evidence" data-page="核查依据"><small>03　 /　 数据来源与核查范围</small><h1>哪些结果已经核实？</h1>
+<p>现场31条RTU日报均标记为算法6。程序每天生成一份当月累计记录。网页查询每月最后一份，所以7月取31日的月报。复算时只加日报，累加月报会重复统计。</p>
+<h2>7月31日月报原值</h2>
+<div class="sheet"><table><thead><tr><th>指标</th><th>字段</th><th>原值</th></tr></thead><tbody>
+<tr><td>理论能耗</td><td>theory_elect_degree</td><td>573.93</td></tr><tr><td>实际能耗</td><td>real_elect_degree</td><td>197.73</td></tr><tr><td>节能量</td><td>save_elect_degree</td><td>369.31</td></tr><tr><td>全亮时长</td><td>opentime</td><td>896</td></tr><tr><td>调光时长</td><td>dimmingtime</td><td>1847</td></tr><tr><td>节能率</td><td>energy_saving_rate</td><td>0.6435</td></tr><tr><td>算法</td><td>algorithm</td><td>6</td></tr></tbody></table></div>
+<h2>仍需查证的两个问题</h2>
+<p><strong>能否从每盏灯重新算出197.73度？</strong> 本次按当前关联的11盏灯查询，只查到9月21日至10月20日的单灯能耗日报。7月的实际能耗已核对到RTU日报，尚缺逐灯记录和当时的运行配置。</p>
+<p><strong>7月10日发生了什么？</strong> 当天理论能耗比前一天增加约67%，实际能耗下降约55%。前9天没有记录调光时长，无法仅凭这一点认定当时没有任何方案。还需核对历史节能计划、灯具改造记录、功率配置及RTU关联变动。</p>
+<h2>复核路径</h2>
+<p>照明知识库《节能率数据关系图》提供逐灯判定规则。现场核算使用energy_saving_rate表，按组织、RTU和月份筛选，日报标记为D，月报标记为M。</p>
+<p class="note">照明后台 · BEnergySavingService.java 第2026、2265、2368、2586行附近，分别对应月报、取数分支、逐灯计算和日报换算。LEnergyReportMapper.xml 第7行查询单灯能耗。BEnergySavingMapper.xml 第1022行汇总日报。网页后台 · EnergySavingRateMapper.xml 第926行选取月报，EnergySavingRateService.java 第2040行格式化明细。</p>
+</article>
+</main>
+<nav class="pager" aria-label="章节翻页" hidden>
+  <a rel="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7 7-7-7 7-7"/></svg><span></span></a>
+  <span class="position"></span>
+  <a rel="next"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</nav>
+</body>
+</html>
