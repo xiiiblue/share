@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="no-referrer" name="referrer"/>
+<meta content="#faf9f6" name="theme-color"/>
+<title>照明业务知识库技术与使用指南｜蜂巢</title>
+<meta content="从传统业务系统到AI可用的业务知识库。用亮灯率和报警案例说明取证、查阅、复算、群答疑和维护。" name="description"/>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="style.css?v=0c0fbaa058" rel="stylesheet"/>
+<link href="hive-brief.css?v=fc501c5e81" rel="stylesheet"/>
+<script defer="" src="hive-brief.js?v=26d0c3ef31"></script>
+<link href="guide.css?v=53c91c771" rel="stylesheet"/>
+</head>
+<body>
+<header class="topbar">
+<div class="top-inner">
+<a aria-label="HiveOS，返回技术指南" class="brand" href="#overview">
+<img alt="" height="26" src="assets/hive-logo.png" width="26"/>
+<span>HiveOS</span>
+<span aria-hidden="true" class="brand-sep"></span>
+<span class="brand-sub">照明技术指南</span>
+</a>
+<nav aria-label="报告章节" class="top-nav" id="contents"></nav>
+<div class="top-actions">
+<button aria-label="打印全文或存为PDF" class="print btn-top-ghost" id="print" type="button">
+<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 12h1"></path></svg><span>打印 / PDF</span>
+</button>
+</div>
+</div>
+</header>
+<main>
+<section aria-labelledby="title" class="overview" data-page="概览" id="overview">
+<div class="container">
+<div class="hero-inner">
+<div class="hero-eyebrow">
+<i aria-hidden="true"></i>
+<span>技术实践 · 使用手册</span><time datetime="2026-12-18">2026年12月18日</time>
+</div>
+<h1 id="title">照明业务知识库<br/><em>技术与使用指南</em></h1>
+<p class="hero-lead">从传统业务系统到AI可用的知识库。用一条亮灯率规则，看研发怎样查到数据来源，运维怎样判断故障，蜂巢怎样把查询结果变成有依据的答复。</p>
+<div class="hero-actions"><a class="btn-hero-primary primary" href="#architecture">查看架构　→</a><a class="btn-hero-secondary" href="../brief-690ad6adc7c9/index.html">一期成果报告</a></div>
+</div>
+<div class="exec-strip"><nav aria-label="按任务阅读" class="paths"><a href="#development"><small>01　研发</small><b>我要开发业务面板 ↗</b><span>查字段、核分母，动手试算</span></a><a href="#workbench"><small>02　分析</small><b>我要查项目数据 ↗</b><span>在蜂巢选岗位，核对结果</span></a><a href="#queenbee"><small>03　运维</small><b>我要在群里提问 ↗</b><span>按案例追问，找手册原文</span></a></nav></div><div aria-label="章节目录" class="print-index"></div></div></section>
+
+
+
+<article aria-label="架构" data-page="架构" id="architecture">
+<section class="ch section" id="architecture-body"><div class="section-head"><div class="kicker"><span>01</span>照明知识库<small>架构</small></div>
+<h2>一份知识原稿，三个使用入口</h2><p>照明业务的解释保存在私有Git仓库里。Markdown记录问题、结论、反例和证据，YAML维护条目编号、依据和关联关系。Git保留每次修改，方便比较版本或恢复旧文。</p></div>
+<div class="pipe"><div class="sources"><span>前端与接口</span><span>后台任务</span><span>数据库样本</span><span>历史问答</span></div><div class="spine">↓　追踪实现 · 复算样本 · 人工复核</div><div class="core"><b>Git 私有知识库</b><span>Markdown原稿　＋　YAML索引</span></div><div class="spine">↓　按读者与权限分别选取</div></div><div class="switcher"><div aria-label="选择发布渠道" class="tabs" role="group"><button aria-controls="route0" aria-pressed="true" type="button">知识站</button><button aria-controls="route1" aria-pressed="false" type="button">蜂巢工作台</button><button aria-controls="route2" aria-pressed="false" type="button">QueenBee</button></div><div aria-live="polite"><div class="pane" id="route0"><b class="paper">知识站</b><h3>给人查阅的VitePress静态站</h3><p>VitePress把Markdown编译成网页和搜索索引。维护者可在本机看完整评审稿，内网只构建选定内容。搜索“控制器在线率”就能定位到D16。站点不直接查询业务数据库。</p></div><div class="pane" hidden="" id="route1"><b class="paper">蜂巢工作台</b><h3>给已授权员工的四套资料</h3><p>业务试读55份、取数参考136份、报警专题17份、现场增补17份。共225份。员工按岗位检索文档。实际业务数值需通过本人有权限的查询能力取得。</p></div><div class="pane" hidden="" id="route2"><b class="paper">QueenBee</b><h3>给群成员的规则解释</h3><p>从已核对选文中同步25篇到Hermes。一个照明Skill说明该查哪些章节，Hermes自带的文件搜索和阅读工具负责找原文。资料更新后单独同步。</p></div></div></div>
+<h3>查一个数字时，各部分分别做什么？</h3><ol class="guide-steps"><li><b>知识库说明口径</b><span>例如，灯控器在线率和灯源亮灯率用了不同的统计对象。</span></li><li><b>Skill规定步骤</b><span>把业务操作写成可复用的任务说明和脚本，确定时间、范围、取数与复算顺序。</span></li><li><b>MCP连接业务工具</b><span>蜂巢通过MCP工具接口，按员工授权发起业务查询。知识文档本身不会授予读取现场数据的权限。</span></li><li><b>模型解释结果</b><span>将提问、原文、脚本计算值和证据缺口组织成答复。没有读到原文或查不到数据时说明限制。</span></li></ol>
+</section></article><article aria-label="知识生产" data-page="知识生产" id="production">
+<section class="ch section" id="production-body"><div class="section-head"><div class="kicker"><span>02</span>照明知识库<small>知识生产</small></div>
+<h2>从面板上的一个百分比追到原始记录</h2><p>假设面板显示亮灯率98.75%。如果只读字段名，很难知道它按灯杆、灯控器还是灯源统计。查证从页面开始，沿着数据生成过程往回走。</p></div>
+<ol class="guide-steps"><li><b>先从真实问法选题</b><span>将三套蜂巢环境和羲和的历史问题按意图合并，去除可识别信息，标记演示和追问。首轮2,236条候选消息整理出545组，优先处理反复出现的问题。</span></li><li><b>从前端追到接口</b><span>记录页面选中的业务日期、组织范围、单位和显示精度。对照接口返回值，分清0.9875和98.75，避免百分比换算两次。</span></li><li><b>从接口追到报表任务</b><span>查后台查询、关联条件和任务的筛选顺序。若表结构没有声明关联，交叉核实查询语句、映射代码和样本。检查拿到的是当前状态、巡测结果还是已生成的日报。</span></li><li><b>用只读样本独立复算</b><span>示例中计划100盏，排除20盏，实亮79盏，得到79÷80＝98.75%。再试全部排除、缺报、跨夜和换绑，记录哪些情况不能推断。</span></li></ol>
+<h3>同一条知识，三种读法</h3><div class="switcher"><div aria-label="查看条目示例" class="tabs" role="group"><button aria-controls="entry0" aria-pressed="true" type="button">Markdown原稿</button><button aria-controls="entry1" aria-pressed="false" type="button">知识站</button><button aria-controls="entry2" aria-pressed="false" type="button">AI引用</button></div><div aria-live="polite"><div class="pane" id="entry0"><b class="paper">Markdown原稿</b><pre>## D16　亮灯率的分母（节选改写）
+
+- 统计对象：灯源
+- 参与数：计划应亮数减去不参与统计数
+- 反例：已给参与数时，再扣一次会算错</pre></div><div class="pane" hidden="" id="entry1"><b class="paper">知识站</b><h3>不显示排除列，分母会变吗？</h3><p>先查同日报表和参与数。已核对的开发版只移除了重复展示，计算公式保持不变。若数值变动，要继续核实报表范围、配置和版本。</p></div><div class="pane" hidden="" id="entry2"><b class="paper">AI引用</b><p>“题设给出的80盏已经是参与数，不能再减去20盏。79盏实亮，所以亮灯率为98.75%。”</p><p>示例出处为《现场问答》D16。引用前要读到本轮对应的原文。</p></div></div></div><aside class="keypoint"><strong>怎样判断结论能用到哪里</strong><p>源码核对说明某个版本如何计算，样本复算说明它在给定条件下的结果。用于项目考核还要核实当地生效文件、配置与业务确认记录。</p></aside>
+</section></article><article aria-label="研发使用" data-page="研发使用" id="development">
+<section class="ch section" id="development-body"><div class="section-head"><div class="kicker"><span>03</span>照明知识库<small>研发使用</small></div>
+<h2>做面板前，先把分母算对</h2><p>在公司内网打开照明知识站，搜索“亮灯率”或“控制器在线率”。先看《现场问答》D16，再看亮灯率数据关系图和《现场取数》。以下试算只在当前页面运行。</p></div>
+<div class="lab"><div><b>亮灯率试算</b><span>虚构样本 · 单位为盏</span></div>
+<div class="inputs"><label>计划应亮<input id="plan" inputmode="numeric" max="9999999" min="0" step="1" type="number" value="100"/></label><label>排除<input id="excluded" inputmode="numeric" max="9999999" min="0" step="1" type="number" value="20"/></label><label>实亮<input id="lit" inputmode="numeric" max="9999999" min="0" step="1" type="number" value="79"/></label></div>
+<div class="calc"><strong id="rate">98.75%</strong><output aria-live="polite" id="math">79 ÷ (100 − 20) × 100%</output></div>
+<div class="presets"><button data-sample="100,20,79">正常日报</button><button data-sample="100,100,0">全部排除</button><button data-sample="100,20,0">全部未亮</button></div></div>
+<h3>从取数到上线，检查三件事</h3><ol class="guide-steps"><li><b>确定一行代表什么</b><span>一条报警关联18盏灯，连接明细后可出现18行。报警数量按事件编号去重，灯源数量按灯源标识去重。核对关联在事发时是否生效。</span></li><li><b>确定能否合并</b><span>同日、同层级、范围互不重叠时，先合计实亮数和参与数。24/30与63/70合并为87/100。把80%与90%直接平均会低估2个百分点。</span></li><li><b>给缺数留位置</b><span>分母为零时显示无可比比例，未生成日报时显示缺报。参与数大于零且实亮为零时，才显示有统计意义的0%。</span></li></ol><aside class="keypoint"><strong>编写Skill时再做一步</strong><p>先查能力地图，优先复用现有问数与复算脚本。写清时间边界、统计层级、输入单位和返回格式，把试算中的三种情况各做成一条回归用例。</p></aside>
+</section></article><article aria-label="蜂巢分析" data-page="蜂巢分析" id="workbench">
+<section class="ch section" id="workbench-body"><div class="section-head"><div class="kicker"><span>04</span>照明知识库<small>蜂巢分析</small></div>
+<h2>亮灯率下降3个百分点，怎么查原因？</h2><p>先用本人账号进入蜂巢，选择目标项目和有权限的岗位，在员工知识库确认能看到相应资料，再新建会话。以下是分步操作示例，尚未验证一条指令能自动完成全部归因。</p></div>
+<blockquote class="askbox">比较同一片区12月13日和14日的亮灯日报。逐日列出计划、排除、参与和实亮数，复算差值。先解释哪些数字变了，再列出判断原因还缺的证据。</blockquote>
+<h3>沿着一次查询检查结果</h3><div class="switcher"><div aria-label="选择分析步骤" class="tabs" role="group"><button aria-controls="step0" aria-pressed="true" type="button">① 查口径</button><button aria-controls="step1" aria-pressed="false" type="button">② 查数据</button><button aria-controls="step2" aria-pressed="false" type="button">③ 做复算</button><button aria-controls="step3" aria-pressed="false" type="button">④ 查原因</button></div><div aria-live="polite"><div class="pane" id="step0"><b class="paper">① 查口径</b><p>个人工作规范提醒助手先检索、打开本轮原文，再引用。确认日期连续、单位相同。遇到跨夜任务，先确认按开灯日还是自然日归属。</p></div><div class="pane" hidden="" id="step1"><b class="paper">② 查数据</b><p>问数Skill确定范围，通过授权的MCP查询日报。缺一天就报告缺数。查询结果直接传给复算脚本，减少模型重新抄写时改动明细的风险。</p></div><div class="pane" hidden="" id="step2"><b class="paper">③ 做复算</b><p>下方模拟数据中，参与数都为100。实亮数从98减至95，亮灯率从98%降至95%，差3个百分点。脚本按相同公式计算，模型负责解释。</p></div><div class="pane" hidden="" id="step3"><b class="paper">④ 查原因</b><p>按相同区域和时段核对计划变更、巡测缺失、离线、供电和关联报警。若没有设备挂接和复测证据，只列待查项。生成报告后还需核实附件内容、匿名要求及下载权限。</p></div></div></div>
+<div class="sampledata"><table><caption>演示数据 · 灯源数量以盏计</caption><thead><tr><th>日期</th><th>计划</th><th>排除</th><th>参与</th><th>实亮</th><th>亮灯率</th></tr></thead><tbody><tr><td>12/13</td><td>120</td><td>20</td><td>100</td><td>98</td><td>98%</td></tr><tr><td>12/14</td><td>120</td><td>20</td><td>100</td><td>95</td><td>95%</td></tr></tbody></table></div><aside class="keypoint"><strong>能说到哪一步</strong><p>两张日报支持“少计了3盏实亮灯源”。仅凭日报无法认定有3盏灯损坏。请继续追问“分别有哪些灯源缺少巡测？是否集中在同一回路？”</p></aside>
+</section></article><article aria-label="群答疑" data-page="群答疑" id="queenbee">
+<section class="ch section" id="queenbee-body"><div class="section-head"><div class="kicker"><span>05</span>照明知识库<small>群答疑</small></div>
+<h2>在企微里问规则，怎样得到可核实的答案？</h2><p>在已接入的企微群输入@，从成员列表中选择QueenBee。写清要比较的指标和疑问，要求附上手册名称和条目编号。仅输入普通文字可能无法触发机器人。</p></div>
+<blockquote class="askbox">灯控器在线率100%，灯源亮灯率只有85%，能据此认定15%的灯坏了吗？请简要说明排查顺序和手册出处。</blockquote><aside class="keypoint"><strong>测试群真实回复摘要</strong><p>不能。一个控制器可以带多个灯源。约15%的参与灯源未计为亮灯，原因尚未确定。先查计划、排除和参与数，再核对事发时的挂接与巡测。集中异常先查回路和供电，个别持续异常再复测。</p></aside>
+<h3>怎样核对这次回复</h3><ol class="guide-steps"><li><b>看机器人查了什么</b><span>本次记录显示Hermes自动选择照明Skill，搜索两次、阅读两次。后台从收到问题到生成回答约19秒。这是一次实测，不能当作响应时限。</span></li><li><b>自己查两段原文</b><span>在知识站搜“控制器在线率”，查看《现场问答》D16。再搜“异常灭灯”，查看《报警诊断》F10。一个解释统计对象，一个说明判断损坏需要的证据。</span></li><li><b>继续追问或转工作台</b><span>群里可以追问“如果缺少巡测，该怎么判断？”涉及真实设备、员工信息、具体工单和明细导出时，转到有权限的个人工作台。</span></li></ol>
+<figure class="shot"><img alt="内网知识站搜索恢复时间后的脱敏结果" src="assets/search.png"/><figcaption>知识站检索示例。搜“恢复时间”，对照报警解除与维修结论的区别。</figcaption></figure>
+</section></article><article aria-label="维护" data-page="维护" id="maintain">
+<section class="ch section" id="maintain-body"><div class="section-head"><div class="kicker"><span>06</span>照明知识库<small>维护</small></div>
+<h2>系统变了，先查哪些知识受影响</h2><p>维护人员按需手动检查。工具比较上游代码、只读库结构和配置摘要、Skill版本及已发布资料，生成差异清单。审核前保留现有解释。</p></div>
+<h3>私有仓库里怎样找文件</h3><div class="tree"><details><summary>01-使用与维护</summary><p>使用指南、一期交接、运行说明和群答疑。新会话先从这里读起。</p></details><details><summary>02-知识库</summary><p>业务手册、待确认事项、研发参考、业务分析方法和知识关联。技术依据与业务确认分开保存。</p></details><details><summary>03-工具</summary><p>更新检查、AI应用、站点与发布、问题采集。发布前先核对目标和上一版。</p></details><details><summary>04-验证</summary><p>自动化测试、专题样例、蜂巢评测记录、题册与封存摘要。保留原始评分，另记复测。</p></details><details><summary>05-建设记录</summary><p>试点计划、十阶段记录、历史评审和专项复盘。历史版本号只用于追溯。</p></details></div>
+<h3>手动检查与发布</h3><p>在有权限的维护机上进入仓库根目录，按步骤执行。以下命令只做检查和构建。</p>
+<pre>npm run sync                         # 看维护汇总
+npm test                             # 运行回归测试
+npm run build                        # 构建本机评审稿
+npm run build:lan                    # 构建内网选文
+npm run check:lan                    # 校验站点
+npm run sync:queenbee -- --check      # 校验群答疑选文</pre><ol class="guide-steps"><li><b>核实后再修改</b><span>同步成功也可能显示“需复核”。打开.local/维护汇总.md，核实项目实际部署版本、生效日期及反例。修订原文和测试，审核后提交到私有仓库。</span></li><li><b>三个入口单独更新</b><span>知识站切换已校验的静态目录，蜂巢更新受影响的条目并核对岗位分配。确认本地提交与远端主分支一致后，执行npm run sync:queenbee更新机器人手册。</span></li><li><b>用原问题验证与回退</b><span>分别查编号、原文和引用。发现问题时，知识站切回旧目录，蜂巢用旧原文建立新版本，机器人切回已校验快照。再查旧文可读、错误内容已撤回。</span></li></ol><aside class="keypoint"><strong>其他业务系统也可以从一个问题开始</strong><p>选一条高频且可复算的指标，追到代码和样本，写出适用条件和反例。先验证一个岗位能查到正确依据，再扩大主题和使用范围。</p></aside><p><a href="../brief-690ad6adc7c9/index.html#evidence">回到成果报告，查看一期验收结果 →</a></p>
+</section></article></main>
+<nav aria-label="章节翻页" class="pager" hidden="">
+<a rel="prev"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M21 12H4m7 7-7-7 7-7"></path></svg><span></span></a>
+<span class="position"></span>
+<a rel="next"><span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
+</nav>
+<script src="guide.js"></script></body>
+</html>

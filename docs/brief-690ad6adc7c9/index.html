@@ -42,7 +42,7 @@
 </div>
 <h1 id="title">照明业务知识库<br/><em>建设成果报告</em></h1>
 <p class="hero-lead">一条报警关联了18盏灯，面板该显示1条还是18条？过去，蜂巢研发人员常要找照明同事口头核实。现在，团队可以查手册、在企微群里问规则，也可以在蜂巢工作台核对实际数据。</p>
-<div class="hero-actions"><a class="btn-hero-primary primary" href="#results">查看建设成果　→</a><a class="btn-hero-secondary" href="#evidence">直接看评测</a></div>
+<div class="hero-actions"><a class="btn-hero-primary primary" href="#results">查看建设成果　→</a><a class="btn-hero-secondary" href="#evidence">直接看评测</a><a class="btn-hero-secondary" href="../brief-4692c4d06109/index.html">技术与使用指南</a></div>
 </div>
 <div class="exec-strip">
 <div class="exec-thesis">
@@ -64,13 +64,11 @@
 <article aria-label="实际用法" data-page="实际用法" id="value"><section class="ch section" id="value-body">
 <div class="section-head"><div class="kicker"><span>04</span>照明业务知识库<small>实际用法</small></div>
 <h2>查规则、问原因、核数据，各有入口</h2><p>同一个问题，先分清要了解通用规则，还是要核实某个项目的实际情况。以下案例已脱敏。</p></div>
-
 <h3>01　研发做面板，先在知识站查统计对象</h3><p>搜索“报警统计”，对照字段字典和数据关系图。假设一条回路报警关联18盏灯，明细展开后有18行。报警总数按事件编号去重，受影响的灯数按灯源编号去重。</p><div class="example"><div><small>一条回路报警</small><strong>1 <i>条</i></strong><p>按报警事件计数</p></div><span>关联</span><div><small>涉及的灯源</small><strong>18 <i>盏</i></strong><p>按灯源标识去重</p></div><span>展开</span><div><small>每盏灯一行</small><strong>18 <i>行</i></strong><p>明细行数不能替代报警数</p></div></div>
 <h3>02　运维问规则，在企微群里@QueenBee</h3>
 <div class="dialogue"><div class="question">灯控器在线率100%，灯源亮灯率只有85%，能认定15%的灯坏了吗？</div>
 <div class="reply"><strong>QueenBee <small>真实测试群答复摘要</small></strong><p>不能。一个控制器能带多个灯源。未计为亮灯的15%里，可能有缺少巡测记录的灯。先核对计划和排除数，再查当时的挂接关系与巡测反馈。同一回路集中异常，先查供电，个别灯持续异常再现场复测。</p><div>依据　《现场问答》D16　《报警诊断》F10</div></div></div>
 <p class="note">机器人从25篇选文中检索并打开两段原文。六轮本机验证后，在企微测试群正式提及机器人，收到一次完整回复。后台处理约19秒，单次结果不代表长期表现。</p>
-
 <h3>03　管理人员查日报，进入有权限的蜂巢工作台</h3>
 <p>可以问“请比较同一区域相邻两天的计划数、排除数、参与数和实亮数，再解释亮灯率变化”。两条路分别亮了24/30盏和63/70盏，合并为87/100。直接平均两个百分比会得到85%，低估2个百分点。</p></section></article>
 <article aria-label="维护与推广" data-page="维护与推广" id="next"><section class="ch section" id="next-body">
@@ -78,7 +76,7 @@
 <h2>规则变了，怎样让答案跟着更新？</h2><p>团队在私有Git仓库中用Markdown保存原稿和修订记录，用VitePress生成内部评审稿和内网知识站。蜂巢按岗位提供资料，QueenBee只读选定手册。三个入口分别发布和验证。</p></div><div class="flow"><span>手动检查差异</span><span>人工复核规则</span><span>分渠道发布</span><span>检索与回退</span></div><aside class="lesson">
 <h3>已演练一次真实代码变更</h3><p>开发版调整了单灯故障日报对已解除记录的筛选。维护人员用六组样本验证新旧差异，修订说明后发布到知识站和试点工作台。两端均能检索新段落，回退后旧文仍可查。现场版本尚待确认，因此保留旧版。</p></aside>
 <h3>一期已交接，后续按实际问题维护</h3><div class="worklist"><div><strong>资料交接</strong><p>仓库按使用与维护、知识库、工具、验证、建设记录分成五个目录，保留操作手册、版本记录和评测题册。整理后通过89项自动化测试和19组内网检索检查。</p></div><div><strong>收到错答</strong><p>先查原文是否准确，再查员工能否看到、助手是否读到、计算范围是否正确。修订后用原问题复测，保留一题防止同类问题重现。</p></div><div><strong>上游有变化</strong><p>维护人员手动比对代码、数据库结构与配置。工具生成待核清单，由人决定是否修订。收尾时仍有139个变更文件待复核，文件数不能换算成规则数。</p></div></div><aside class="lesson">
-<h3>建议维持试用范围，满足条件后再推广</h3><p>先解决匿名报告交付和故障证据遗漏，再由照明人员独立出题，核对各项目的合同、版本和权限。试用期记录查找耗时与转人工次数，现阶段还无法量化节省的工时。</p></aside></section></article>
+<h3>建议维持试用范围，满足条件后再推广</h3><p>先解决匿名报告交付和故障证据遗漏，再由照明人员独立出题，核对各项目的合同、版本和权限。试用期记录查找耗时与转人工次数，现阶段还无法量化节省的工时。</p></aside><p><a href="../brief-4692c4d06109/index.html#architecture">继续阅读《照明业务知识库技术与使用指南》 →</a></p></section></article>
 </main>
 <nav aria-label="章节翻页" class="pager" hidden="">
 <a rel="prev"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M21 12H4m7 7-7-7 7-7"></path></svg><span></span></a>
