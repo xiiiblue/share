@@ -110,7 +110,7 @@ window.diagrams = {
 
   evolutionTimeline: `
 <figure class="svg-figure">
-  <svg viewBox="0 0 920 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四天从知识库到全业务体系重构演进图">
+  <svg viewBox="0 0 920 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="从知识库到全业务体系重构演进图">
     <defs>
       <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M 0 1 L 9 5 L 0 9 z" fill="#b07219"/>
@@ -121,7 +121,7 @@ window.diagrams = {
 
     <!-- 节点1 -->
     <circle cx="95" cy="54" r="11" fill="#1b222c" stroke="#d49a3e" stroke-width="3"/>
-    <text x="95" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#8f5407">12 月 15 日</text>
+    <text x="95" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#8f5407">阶段一</text>
     <rect x="18" y="80" width="154" height="170" rx="10" fill="#ffffff" stroke="#e3dfd5"/>
     <text x="95" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#181e26">起步：啃代码建手册</text>
     <text x="30" y="130" font-size="11.5" fill="#475569">• 拿到三套源码与只读库</text>
@@ -133,7 +133,7 @@ window.diagrams = {
 
     <!-- 节点2 -->
     <circle cx="278" cy="54" r="11" fill="#1b222c" stroke="#d49a3e" stroke-width="3"/>
-    <text x="278" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#8f5407">12 月 16 日</text>
+    <text x="278" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#8f5407">阶段二</text>
     <rect x="201" y="80" width="154" height="170" rx="10" fill="#ffffff" stroke="#e3dfd5"/>
     <text x="278" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#181e26">转向：四城问题采集</text>
     <text x="213" y="130" font-size="11.5" fill="#475569">• 采集 2,236 条候选对话</text>
@@ -145,7 +145,7 @@ window.diagrams = {
 
     <!-- 节点3 -->
     <circle cx="460" cy="54" r="11" fill="#1b222c" stroke="#d49a3e" stroke-width="3"/>
-    <text x="460" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#8f5407">12 月 17 日</text>
+    <text x="460" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#8f5407">阶段三</text>
     <rect x="383" y="80" width="154" height="170" rx="10" fill="#ffffff" stroke="#e3dfd5"/>
     <text x="460" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#181e26">深化：十阶段能力重构</text>
     <text x="395" y="130" font-size="11.5" fill="#475569">• 制定十阶段系统规划</text>
@@ -157,7 +157,7 @@ window.diagrams = {
 
     <!-- 节点4 -->
     <circle cx="642" cy="54" r="11" fill="#1b222c" stroke="#d49a3e" stroke-width="3"/>
-    <text x="642" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#8f5407">12 月 18 日 · 上半场</text>
+    <text x="642" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#8f5407">阶段四</text>
     <rect x="565" y="80" width="154" height="170" rx="10" fill="#ffffff" stroke="#e3dfd5"/>
     <text x="642" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#181e26">治理：51.8 清理与四仓</text>
     <text x="577" y="130" font-size="11.5" fill="#475569">• 16 系统清至 1 个贺州</text>
@@ -169,7 +169,7 @@ window.diagrams = {
 
     <!-- 节点5 -->
     <circle cx="825" cy="54" r="11" fill="#b07219" stroke="#ffd482" stroke-width="3"/>
-    <text x="825" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#8f5407">12 月 18 日 · 收尾</text>
+    <text x="825" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#8f5407">阶段五</text>
     <rect x="748" y="80" width="154" height="170" rx="10" fill="#1a212b" stroke="#534224"/>
     <text x="825" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffd482">验收：90 题实测与恢复</text>
     <text x="760" y="130" font-size="11.5" fill="#e2e8f0">• 90 题首测 + 19 题复测</text>
@@ -185,7 +185,7 @@ window.diagrams = {
     <line x1="538" y1="164" x2="562" y2="164" stroke="#b07219" stroke-width="1.8" marker-end="url(#arrT)"/>
     <line x1="720" y1="164" x2="745" y2="164" stroke="#b07219" stroke-width="1.8" marker-end="url(#arrT)"/>
   </svg>
-  <figcaption>图 2　四天工作演进脉络：工作范围并非临时起意扩大，而是每一层痛点都在倒逼下一层治理。</figcaption>
+  <figcaption>图 2　建设演进脉络：工作范围并非临时起意扩大，而是每一层痛点都在倒逼下一层治理。</figcaption>
 </figure>`,
 
   lightingDomain: `

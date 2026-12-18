@@ -521,17 +521,17 @@
     '<section class="hero">' +
     '<div class="eyebrow">HIVEOS 蜂巢　·　贺州照明体系实践报告　·　2026.12.18</div>' +
     '<h1>蜂巢照明业务体系<br>梳理与重构</h1>' +
-    '<p>从解决“跨部门不懂照明业务口径”出发，历时四天深挖源码、库表与 545 组一线真实对话，完成知识沉淀、AI 能力重构、51.8 六岗环境治理与四大业务仓库落地的全景复盘与研发手册。</p>' +
+    '<p>从解决“跨部门不懂照明业务口径”出发，深入梳理照明源码、数据库结构与 545 组一线真实对话，完成知识沉淀、AI 能力重构、51.8 六岗环境治理与四大业务仓库落地的全景复盘与研发手册。</p>' +
     '<div class="hero-actions">' +
     '<a class="btn-primary" href="#s01">从头阅读全文　→</a>' +
     '<a class="btn-ghost" href="#s21">直达开发与入口速查</a>' +
     '</div><i></i><i></i><i></i></section>' +
     special.metrics() +
-    h2('执行摘要：四天到底做成了什么？') +
+    h2('执行摘要：本次体系梳理与重构做成了什么？') +
     '<p class="lead">最初的目标只是帮蜂巢研发建一本“照明业务手册”。在逐层深挖后，团队以贺州照明为样板，系统性打通了<strong>业务知识库（683 篇）→ 企业 Skill 与公共复算脚本（15 项）→ 51.8 六岗标准工作台与一键登录 → 企微群 QueenBee 答疑 → 四大 Git 业务资产仓库</strong>全链路。收尾阶段完成 90 题全岗位体检与全新空库零差异恢复演练，已具备内部试用、版本交接与跨城市复用基础。</p>' +
     h2('按你的角色，5 分钟直达最关心的内容') +
     '<div class="persona-grid">' +
-    '<div class="persona-card"><h3>管理层与业务负责人</h3><p>快速了解为什么要做、工作范围如何演进、重构前后变化、实测效果与下一步最需要拍板的三件事。</p><div class="persona-links"><a href="#s02">四天演进</a><a href="#s15">前后效果对比</a><a href="#s16">90 题验收</a><a href="#s20">3 项待拍板</a></div></div>' +
+    '<div class="persona-card"><h3>管理层与业务负责人</h3><p>快速了解为什么要做、工作范围如何演进、重构前后变化、实测效果与下一步最需要拍板的三件事。</p><div class="persona-links"><a href="#s02">演进脉络</a><a href="#s15">前后效果对比</a><a href="#s16">90 题验收</a><a href="#s20">3 项待拍板</a></div></div>' +
     '<div class="persona-card"><h3>业务系统研发人员</h3><p>10 分钟入门照明业务与设备层级，开发新 Skill、面板或取数前先查现有能力与数据库字典，避免踩坑。</p><div class="persona-links"><a href="#s03">照明业务入门</a><a href="#s04">543 对象字典</a><a href="#s11">15 项 Skill 清单</a><a href="#s14">10 条工作规范</a></div></div>' +
     '<div class="persona-card"><h3>蜂巢平台研发与运维</h3><p>掌握 51.8 治理细节、原生网关架构、内存直传机制、四大业务仓与 23 个关联工程、双机同步与空库恢复。</p><div class="persona-links"><a href="#s10">内存直传突破</a><a href="#s12">51.8 环境架构</a><a href="#s18">23 个仓库总表</a><a href="#s22">命令与排错</a></div></div>' +
     '<div class="persona-card"><h3>一线试用与演示同事</h3><p>通过 51.8 快捷登录页 1 分钟切换六个岗位，照着 48 个实测问法直接上手体验工作台与企微群答疑。</p><div class="persona-links"><a href="#s13">六岗一键登录</a><a href="#s15">48 个实测问法</a><a href="#s17">AI 能力边界</a><a href="#s21">系统入口总表</a></div></div>' +
