@@ -15,6 +15,12 @@
 <script defer="" src="hive-brief.js?v=26d0c3ef31"></script>
 <link href="report.css?v=188f0ac3aa" rel="stylesheet"/>
 <style>
+.kb-res{margin-top:16px;border-top:1px solid var(--line);padding-top:10px;font-size:14px;line-height:1.65}
+.kb-res div{display:grid;grid-template-columns:6em 1fr;padding:3px 0}
+.kb-res span{display:flex;flex-wrap:wrap;gap:2px 18px}
+.kb-res a{color:#244ad5;text-decoration:underline;text-underline-offset:3px}
+.kb-res small{display:block;color:var(--muted);margin-top:5px;font-size:13px}
+@media print{.kb-res{margin-top:6px;padding-top:4px;font-size:11px;break-inside:avoid}.kb-res div{padding:0}.kb-res small{font-size:10px}}
 .kb-access{margin:18px 0 0;display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;font-size:14px;line-height:1.65;color:#535b6e}
 .kb-access a,.ch a.kb-link{font-weight:650;color:#244ad5;text-decoration:underline;text-underline-offset:4px}
 @media print{.kb-access{display:block!important;margin:12px 0;font-size:13px}.kb-access span{margin-left:10px}}
@@ -48,7 +54,8 @@
 <h1 id="title">照明业务知识库<br/><em>建设成果报告</em></h1>
 <p class="hero-lead">一条报警关联了18盏灯，面板该显示1条还是18条？过去，蜂巢研发人员常要找照明同事口头核实。现在，团队可以查手册、在企微群里问规则，也可以在蜂巢工作台核对实际数据。</p>
 <div class="hero-actions"><a class="btn-hero-primary primary" href="#results">查看建设成果　→</a><a class="btn-hero-secondary" href="#evidence">直接看评测</a><a class="btn-hero-secondary" href="../brief-4692c4d06109/index.html">技术与使用指南</a></div>
-<div class="kb-access"><a class="kb-link" href="https://github.com/xiiiblue/hive-os/blob/main/docs/12-%E4%BA%A4%E6%B5%81%E6%9D%90%E6%96%99/20261218-%E7%85%A7%E6%98%8E%E4%B8%9A%E5%8A%A1%E7%9F%A5%E8%AF%86%E5%BA%93%E6%8A%80%E6%9C%AF%E4%B8%8E%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/%E7%85%A7%E6%98%8E%E7%9F%A5%E8%AF%86%E5%BA%93%E8%AE%BF%E9%97%AE%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener noreferrer">查看照明知识站访问地址</a><span>需有HiveOS私有仓库权限。无权限请向蜂巢团队索取地址。</span></div>
+<div class="kb-access"><a class="kb-link" href="http://10.10.51.8:5178/" target="_blank" rel="noopener noreferrer">打开照明知识站　http://10.10.51.8:5178/</a><span>连接公司内网即可查阅，无需登录。</span></div>
+<nav class="kb-res" aria-label="常用内网地址"><div><b>查项目数据</b><span><a href="http://10.10.51.8/" target="_blank" rel="noopener noreferrer">蜂巢工作台</a><a href="http://10.10.51.8/knowledge" target="_blank" rel="noopener noreferrer">员工知识库</a></span></div><div><b>维护资料</b><span><a href="http://10.10.70.200/artificialintelligence/lighting-knowledge" target="_blank" rel="noopener noreferrer">知识库原稿</a><a href="http://10.10.70.200/PublicInformationPlatform/smart-om-skills" target="_blank" rel="noopener noreferrer">蜂巢Skill</a><a href="http://10.10.70.200/aichanpin/aizhushou/ai_document/-/tree/dev" target="_blank" rel="noopener noreferrer">旧版Skill参考</a></span></div><div><b>核对源码</b><span><a href="http://10.10.70.200/THYF2017-052TelchinaIntelligentLightingMonitoringManagementSystem/webnew/-/tree/dev" target="_blank" rel="noopener noreferrer">照明前端</a><a href="http://10.10.70.200/THYF2017-052TelchinaIntelligentLightingMonitoringManagementSystem/smartweb/-/tree/dev" target="_blank" rel="noopener noreferrer">Web后台</a><a href="http://10.10.70.200/THYF2017-052TelchinaIntelligentLightingMonitoringManagementSystem/lighting/-/tree/dev" target="_blank" rel="noopener noreferrer">后台服务</a></span></div><small>蜂巢开发环境需用本人账号登录。GitLab仓库按权限访问，照明源码链接指向dev分支。</small></nav>
 </div>
 <div class="exec-strip">
 <div class="exec-thesis">
@@ -70,7 +77,7 @@
 <article aria-label="实际用法" data-page="实际用法" id="value"><section class="ch section" id="value-body">
 <div class="section-head"><div class="kicker"><span>04</span>照明业务知识库<small>实际用法</small></div>
 <h2>查规则、问原因、核数据，各有入口</h2><p>同一个问题，先分清要了解通用规则，还是要核实某个项目的实际情况。以下案例已脱敏。</p></div>
-<h3>01　研发做面板，先在知识站查统计对象</h3><p><a class="kb-link" href="https://github.com/xiiiblue/hive-os/blob/main/docs/12-%E4%BA%A4%E6%B5%81%E6%9D%90%E6%96%99/20261218-%E7%85%A7%E6%98%8E%E4%B8%9A%E5%8A%A1%E7%9F%A5%E8%AF%86%E5%BA%93%E6%8A%80%E6%9C%AF%E4%B8%8E%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/%E7%85%A7%E6%98%8E%E7%9F%A5%E8%AF%86%E5%BA%93%E8%AE%BF%E9%97%AE%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener noreferrer">查看照明知识站访问地址</a>。搜索“报警统计”，对照字段字典和数据关系图。假设一条回路报警关联18盏灯，明细展开后有18行。报警总数按事件编号去重，受影响的灯数按灯源编号去重。</p><div class="example"><div><small>一条回路报警</small><strong>1 <i>条</i></strong><p>按报警事件计数</p></div><span>关联</span><div><small>涉及的灯源</small><strong>18 <i>盏</i></strong><p>按灯源标识去重</p></div><span>展开</span><div><small>每盏灯一行</small><strong>18 <i>行</i></strong><p>明细行数不能替代报警数</p></div></div>
+<h3>01　研发做面板，先在知识站查统计对象</h3><p><a class="kb-link" href="http://10.10.51.8:5178/" target="_blank" rel="noopener noreferrer">打开照明知识站　http://10.10.51.8:5178/</a>。搜索“报警统计”，对照字段字典和数据关系图。假设一条回路报警关联18盏灯，明细展开后有18行。报警总数按事件编号去重，受影响的灯数按灯源编号去重。</p><div class="example"><div><small>一条回路报警</small><strong>1 <i>条</i></strong><p>按报警事件计数</p></div><span>关联</span><div><small>涉及的灯源</small><strong>18 <i>盏</i></strong><p>按灯源标识去重</p></div><span>展开</span><div><small>每盏灯一行</small><strong>18 <i>行</i></strong><p>明细行数不能替代报警数</p></div></div>
 <h3>02　运维问规则，在企微群里@QueenBee</h3>
 <div class="dialogue"><div class="question">灯控器在线率100%，灯源亮灯率只有85%，能认定15%的灯坏了吗？</div>
 <div class="reply"><strong>QueenBee <small>真实测试群答复摘要</small></strong><p>不能。一个控制器能带多个灯源。未计为亮灯的15%里，可能有缺少巡测记录的灯。先核对计划和排除数，再查当时的挂接关系与巡测反馈。同一回路集中异常，先查供电，个别灯持续异常再现场复测。</p><div>依据　《现场问答》D16　《报警诊断》F10</div></div></div>
