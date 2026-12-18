@@ -117,11 +117,7 @@
     ['蜂巢员工工作台（PC）', dev],
     ['员工工作台知识库', dev + 'knowledge'],
     ['蜂巢手机端工作台', dev + 'm/'],
-    ['蜂巢管理台', dev + 'admin/'],
-    ['贺州联调环境（只读对照）', 'http://10.10.51.133/'],
-    ['桂城客户现场（仅参考）', 'https://guicheng.bluexiii.xyz:9911/'],
-    ['佛山客户现场（仅参考）', 'https://szcg.fscg.foshan.gov.cn/cxy/light/'],
-    ['羲和 Web 入口（历史采集来源）', 'https://www.gcsmartcity.cn:40015/ai_login']
+    ['蜂巢管理台', dev + 'admin/']
   ];
 
   const addresses = (rows) =>
@@ -209,7 +205,7 @@
           ['6 个', '标准业务岗位', '英文工号 + 一键切换', 's13'],
           ['15 项', '启用企业 Skill', '从 37 项重构收口', 's11'],
           ['683 篇', '三套知识库文档', '含 543 对象数据字典', 's04'],
-          ['4 + 23', '业务仓与关联仓', '空库 120 迁移零差异', 's18']
+          ['4 个', '独立业务仓库', '空库 120 迁移零差异', 's18']
         ],
         ([val, label, sub, id]) =>
           '<a href="' + urlOf(id) + '"><b>' + val + '</b><span>' + label + '</span>' + sub + '</a>'
@@ -247,10 +243,10 @@
 
     urls: () =>
       addresses(endpoints) +
-      h3('能力层与受限服务说明') +
-      '<p>贺州能力层原生网关位于 <code>http://10.10.51.180:18434</code>，道路日报只读 MCP 路径为 <code>/mcp</code>（需服务鉴权，非浏览器页面）。账号关联工具页 <code>http://127.0.0.1:18431/account</code> 仅在配置了对应端口转发的运维主机上生效。企微群 QueenBee 仅在已接入的测试群内响应通用规则问询。</p>' +
+      h3('配套能力层与群答疑说明') +
+      '<p>51.8 配套的贺州能力层原生网关位于 <code>http://10.10.51.180:18434</code>，道路日报只读 MCP 路径为 <code>/mcp</code>（需服务鉴权，非浏览器页面）。企微群 QueenBee 仅在已接入的测试群内响应通用业务规则问询。其他联调与客户现场环境不在此页公开列出，如因工作需要核对，请按内部权限渠道获取。</p>' +
       quick([
-        ['直达 23 个关联仓库', '#s18'],
+        ['查看四大业务仓库', '#s18'],
         ['查看故障排错手册', '#s22'],
         ['浏览 15 项企业 Skill', '#s11']
       ]),
@@ -372,20 +368,6 @@
         groupNames
       ),
 
-    repos: () =>
-      filterWrap(
-        table([
-          ['仓库名 / 分支', '分类与核心用途', '本机目录与推荐阅读起点'],
-          ...Object.entries(repos).map(([k, r]) => [
-            link(k, r.origin) + '<br><small style="color:#64707d">分支：' + escapeText(r.branch) + '</small>',
-            '<strong>' + escapeText(r.group) + '</strong> · ' + escapeText(r.description),
-            code('~/code/' + r.mac) + '<br><small style="color:#64707d">起点：' + escapeText(r.entry) + '</small>'
-          ])
-        ]),
-        '按仓库名、端侧、分组或路径筛选全部 23 个关联仓库',
-        [...new Set(Object.values(repos).map((v) => v.group))]
-      ),
-
     repos4: () =>
       table([
         ['业务仓库（GitLab）', '管理资产与职责', '核心目录入口'],
@@ -419,16 +401,6 @@
       link('阅读完整群答疑维护说明 ↗', git('knowledge', refs[4][2])) +
       '</p>',
 
-    map: () =>
-      pre(
-        '# 在 hive-os 主仓根目录运行跨仓只读导航\n' +
-          'python3 -B scripts/verify/repo_map.py --topics\n' +
-          'python3 -B scripts/verify/repo_map.py 移动登录 --check\n' +
-          'python3 -B scripts/verify/repo_map.py hive-bridge\n' +
-          '# 在 33.203 主仓核对双机路径\n' +
-          'python3 -B scripts/verify/repo_map.py --machine office203 --check'
-      ),
-
     restore: () =>
       quick([
         ['查看隔离空库恢复完整命令手册 ↗', git('workspaces', refs[refs.length - 1][2])],
@@ -447,11 +419,10 @@
     commands: () =>
       h3('知识仓库（hive-knowledge）本地测试、预览与变更检测') +
       pre('npm test\nnpm run build\nnpm run preview   # 仅监听本机 5178\nnpm run sync      # 手动检查上游代码与库表变化，生成草稿供审核') +
-      h3('其他仓库常规校验命令（各自根目录执行）') +
+      h3('其他业务仓库常规校验命令（各自根目录执行）') +
       pre(
         '# hive-skills：技能结构与脚本核查\npython3 -B 技能检查.py\n\n' +
-          '# hive-workspaces：配置与归档自动化测试\nnode --test 04-验证/自动化/*.test.mjs\n\n' +
-          '# hive-os：跨仓清单与本机路径核对\npython3 -B scripts/verify/repo_map.py --check'
+          '# hive-workspaces：配置与归档自动化测试\nnode --test 04-验证/自动化/*.test.mjs'
       )
   };
 
@@ -533,7 +504,7 @@
     '<div class="persona-grid">' +
     '<div class="persona-card"><h3>管理层与业务负责人</h3><p>快速了解为什么要做、工作范围如何演进、重构前后变化、实测效果与下一步最需要拍板的三件事。</p><div class="persona-links"><a href="#s02">演进脉络</a><a href="#s15">前后效果对比</a><a href="#s16">90 题验收</a><a href="#s20">3 项待拍板</a></div></div>' +
     '<div class="persona-card"><h3>业务系统研发人员</h3><p>10 分钟入门照明业务与设备层级，开发新 Skill、面板或取数前先查现有能力与数据库字典，避免踩坑。</p><div class="persona-links"><a href="#s03">照明业务入门</a><a href="#s04">543 对象字典</a><a href="#s11">15 项 Skill 清单</a><a href="#s14">10 条工作规范</a></div></div>' +
-    '<div class="persona-card"><h3>蜂巢平台研发与运维</h3><p>掌握 51.8 治理细节、原生网关架构、内存直传机制、四大业务仓与 23 个关联工程、双机同步与空库恢复。</p><div class="persona-links"><a href="#s10">内存直传改进</a><a href="#s12">51.8 环境架构</a><a href="#s18">23 个仓库总表</a><a href="#s22">命令与排错</a></div></div>' +
+    '<div class="persona-card"><h3>蜂巢平台研发与运维</h3><p>掌握 51.8 治理细节、原生网关架构、内存直传机制、四大业务仓库、双机同步与空库恢复。</p><div class="persona-links"><a href="#s10">内存直传改进</a><a href="#s12">51.8 环境架构</a><a href="#s18">四大业务仓库</a><a href="#s22">命令与排错</a></div></div>' +
     '<div class="persona-card"><h3>一线试用与演示同事</h3><p>通过 51.8 快捷登录页 1 分钟切换六个岗位，照着 48 个实测问法直接上手体验工作台与企微群答疑。</p><div class="persona-links"><a href="#s13">六岗一键登录</a><a href="#s15">48 个实测问法</a><a href="#s17">AI 能力边界</a><a href="#s21">系统入口总表</a></div></div>' +
     '</div>' +
     h2('全链路业务体系全景图') +
@@ -821,7 +792,7 @@
           ['s11', '15 项启用企业 Skill 完整复用目录'],
           ['s14', '10 条工作规范全文与六岗能力矩阵'],
           ['s15', '五大高频场景“重构前后”对比与 48 个实测问法'],
-          ['s18', '四大业务仓库与 23 个关联工程全景'],
+          ['s18', '四大业务资产仓库分工与跨仓流转'],
           ['s21', '常用系统访问地址与故障排错手册']
         ],
         ([id, desc]) => '<a href="' + urlOf(id) + '"><strong>' + escapeText(desc) + '</strong><span>推荐快捷直达</span></a>'

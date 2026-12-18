@@ -456,105 +456,6 @@ window.inventory={
   ]
  },
  "repos": {
-  "hive-os": {
-   "group": "平台",
-   "description": "蜂巢服务、管理台、员工工作台及移动网页",
-   "origin": "https://github.com/xiiiblue/hive-os",
-   "branch": "main",
-   "mac": "telchina/hive-os",
-   "office203": "telchina/hive-os",
-   "entry": "apps/hive-core/src"
-  },
-  "hive-android": {
-   "group": "客户端",
-   "description": "Android环境、WebView和系统交互",
-   "origin": "https://github.com/xiiiblue/hive-android",
-   "branch": "main",
-   "mac": "telchina/hive-android",
-   "office203": null,
-   "entry": "android/app/src/main/java/io/github/xiiiblue/hivemobile/Connections.kt"
-  },
-  "hive-ios": {
-   "group": "客户端",
-   "description": "iOS环境、网页容器和系统交互",
-   "origin": "https://github.com/xiiiblue/hive-ios",
-   "branch": "main",
-   "mac": "telchina/hive-ios",
-   "office203": null,
-   "entry": "ios/HiveMobile/Connections.swift"
-  },
-  "hive-desktop": {
-   "group": "客户端",
-   "description": "桌面工作台、窗口与会话隔离",
-   "origin": "https://github.com/xiiiblue/hive-desktop",
-   "branch": "main",
-   "mac": "telchina/hive-desktop",
-   "office203": null,
-   "entry": "src/main.mjs"
-  },
-  "hive-bridge": {
-   "group": "开发工具",
-   "description": "管理端资源打包与发布",
-   "origin": "https://github.com/xiiiblue/hive-bridge",
-   "branch": "main",
-   "mac": "telchina/hive-bridge",
-   "office203": null,
-   "entry": "publisher/client.go"
-  },
-  "hive-studio": {
-   "group": "创作",
-   "description": "宣传片制作记录与工具",
-   "origin": "https://github.com/xiiiblue/hive-studio",
-   "branch": "main",
-   "mac": "telchina/hive-studio",
-   "office203": null,
-   "entry": "docs/发布与归档.md"
-  },
-  "hive-acdl": {
-   "group": "独立副本",
-   "description": "ACDL通用规则、模板及来源",
-   "origin": "https://github.com/xiiiblue/hive-acdl",
-   "branch": "main",
-   "mac": "telchina/hive-acdl",
-   "office203": "telchina/hive-acdl",
-   "entry": "provenance/manifest.json"
-  },
-  "hive-flow": {
-   "group": "独立副本",
-   "description": "HiveFlow公开副本及离线工具",
-   "origin": "https://github.com/xiiiblue/hive-flow",
-   "branch": "main",
-   "mac": "telchina/hive-flow",
-   "office203": "telchina/hive-flow",
-   "entry": "export-manifest.json"
-  },
-  "hive-os-site": {
-   "group": "网站",
-   "description": "产品官网、影片、下载与手册",
-   "origin": "https://github.com/xiiiblue/hive",
-   "branch": "main",
-   "mac": "public/hive-os-site",
-   "office203": "public/hive-os-site",
-   "entry": "scripts/import-manuals.mjs"
-  },
-  "hive-acdl-site": {
-   "group": "网站",
-   "description": "ACDL网站",
-   "origin": "https://github.com/xiiiblue/acdl",
-   "branch": "main",
-   "mac": "public/hive-acdl-site",
-   "office203": "public/hive-acdl-site",
-   "entry": "content"
-  },
-  "hive-flow-site": {
-   "group": "网站",
-   "description": "HiveFlow网站",
-   "origin": "https://github.com/xiiiblue/flow",
-   "branch": "main",
-   "mac": "public/hive-flow-site",
-   "office203": "public/hive-flow-site",
-   "entry": "src/data/source.json"
-  },
   "hive-knowledge": {
    "group": "业务",
    "description": "业务原文、数据库字典、知识站和群答疑选文",
@@ -591,42 +492,6 @@ window.inventory={
    "office203": "telchina/hive-workspaces",
    "entry": "03-工具/归档恢复/版本.json"
   },
-  "smart-om-gateway": {
-   "group": "只读上游",
-   "description": "照明网关及路由",
-   "origin": "http://10.10.70.200/PublicInformationPlatform/smart-om-gateway",
-   "branch": "master",
-   "mac": "telchina/hive-lighting/smart-om-gateway",
-   "office203": "telchina/hive-lighting/smart-om-gateway",
-   "entry": "docs/接口规格.md"
-  },
-  "capability-java": {
-   "group": "只读上游",
-   "description": "照明身份与能力接口",
-   "origin": "http://10.10.70.200/PublicInformationPlatform/capability-java",
-   "branch": "master",
-   "mac": "telchina/hive-lighting/capability-java",
-   "office203": "telchina/hive-lighting/capability-java",
-   "entry": "docs/模块边界.md"
-  },
-  "smartlight-agent-center-java": {
-   "group": "只读上游",
-   "description": "照明中心端任务与事件",
-   "origin": "http://10.10.70.200/PublicInformationPlatform/smartlight-agent-center-java",
-   "branch": "master",
-   "mac": "telchina/hive-lighting/smartlight-agent-center-java",
-   "office203": "telchina/hive-lighting/smartlight-agent-center-java",
-   "entry": "docs/领域与模块.md"
-  },
-  "smartlight-business-panel": {
-   "group": "只读上游",
-   "description": "照明面板上游实现",
-   "origin": "http://10.10.70.200/PublicInformationPlatform/smartlight-business-panel",
-   "branch": "dev",
-   "mac": "telchina/hive-lighting/smartlight-business-panel",
-   "office203": "telchina/hive-lighting/smartlight-business-panel",
-   "entry": "business-panel-standard"
-  },
   "webnew": {
    "group": "只读上游",
    "description": "照明前端展示",
@@ -653,15 +518,6 @@ window.inventory={
    "mac": "telchina/hive-knowledge/.local/sources/lighting",
    "office203": null,
    "entry": "rtu-processor"
-  },
-  "bluexiii-share": {
-   "group": "共享发布",
-   "description": "临时HTML分享页",
-   "origin": "https://github.com/xiiiblue/share",
-   "branch": "main",
-   "mac": "public/bluexiii-share",
-   "office203": null,
-   "entry": "docs"
   }
  },
  "topics": {
