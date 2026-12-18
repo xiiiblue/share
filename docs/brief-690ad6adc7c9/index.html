@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#faf9f6">
+<title>照明业务知识库建设成果报告｜蜂巢</title>
+<meta name="description" content="从业务规则、工作台实测和版本回退，看蜂巢照明知识库的使用价值与试点边界。">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="style.css?v=0c0fbaa058">
+<link rel="stylesheet" href="hive-brief.css?v=fc501c5e81">
+<script src="hive-brief.js?v=26d0c3ef31" defer></script>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <a class="brand" href="#overview" aria-label="HiveOS，返回报告概览">
+      <img src="assets/hive-logo.png" width="26" height="26" alt="">
+      <span>HiveOS</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-sub">照明业务知识库</span>
+    </a>
+    <nav class="top-nav" id="contents" aria-label="报告章节"></nav>
+    <div class="top-actions">
+      <button class="print btn-top-ghost" id="print" type="button" aria-label="打印全文或存为PDF">
+        <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 12h1"/></svg><span>打印 / PDF</span>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+    <section class="overview" id="overview" data-page="概览" aria-labelledby="title">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-eyebrow">
+            <i aria-hidden="true"></i>
+
+            <span>技术验收报告</span><time datetime="2026-12-18">2026年12月18日</time>
+          </div>
+          <h1 id="title">照明业务知识库<br><em>建设成果报告</em></h1>
+          <p class="hero-lead">同一条报警，为什么日报里算一次，明细里却有十八行？过去要找到熟悉系统的人才能说明白。现在，研发和运维可以沿着同一份业务规则，查到统计依据和适用范围。</p>
+          <div class="hero-actions"><a class="btn-hero-primary primary" href="#results">查看建设成果　→</a><a class="btn-hero-secondary" href="#evidence">直接看评测</a></div>
+        </div>
+        <div class="exec-strip">
+          <div class="exec-thesis">
+            <div class="exec-thesis-label">本轮建议</div>
+            <h2>先开放查阅，再按岗位试用</h2>
+            <p>手册、工作台和更新流程已完成技术验证。建议由业务人员独立复核高频问题，在小范围内记录查找时间和重复咨询次数，再决定推广范围。</p>
+          </div>
+          <div class="exec-metrics">
+<div class="metric-card"><div class="metric-val">225<span>份</span></div><div><div class="metric-label">试点资料</div><div class="metric-sub">含取数参考</div></div></div><div class="metric-card"><div class="metric-val">64<span>题</span></div><div><div class="metric-label">综合验收</div><div class="metric-sub">八类场景</div></div></div><div class="metric-card"><div class="metric-val">3<span>组</span></div><div><div class="metric-label">同题对照</div><div class="metric-sub">每组二十题</div></div></div></div></div><div class="print-index" aria-label="章节目录"></div></div></section><article id="results" data-page="建设成果" aria-label="建设成果"><section id="results-body" class="ch section">
+ <div class="section-head"><div class="kicker"><span>02</span>照明业务知识库<small>建设成果</small></div>
+ <h2>从反复咨询到按问题查依据</h2><p>从四个来源的历史记录整理出545组问题线索，优先处理电流报警、回路断路和设备台账。记录包含测试和重复需求，不能当作独立用户数。</p></div><div class="tiles"><div><b>55 份</b><h3>业务试读</h3><p>把日报指标、分析方法和实例写成问答，说明计算条件及不能推断的结论。</p></div><div><b>136 份</b><h3>取数参考</h3><p>为研发人员标明数据对象和关联关系，帮助识别重复计数、缺测和时间边界。</p></div><div><b>34 份</b><h3>报警与现场问答</h3><p>17份报警专题和17份现场增补，覆盖从告警判断到维修验收的常见疑问。</p></div></div><figure class="capture"><img src="assets/search.png" alt="手册检索恢复时间，命中现场问答和工单解释"><figcaption>试点知识站实拍。输入“恢复时间”，可直接定位到报警列表和维修结论的两条说明。</figcaption></figure><h3>一条规则发生变化，怎么更新？</h3><div class="flow"><span>手动同步</span><span>核对规则</span><span>双端试读</span><span>检索与回退</span></div><aside class="lesson"><h3>一次真实的版本演练</h3><p>开发版调整了单灯故障日报对已解除记录的筛选。维护人员对比新旧代码，用六组样本验证，再将修订稿发到手册和试点工作台。两边都能搜到新增段落。回退后新增内容消失，旧文仍可查。现场版本仍需业务方核实。</p></aside></section></article><article id="evidence" data-page="实际效果" aria-label="实际效果"><section id="evidence-body" class="ch section">
+ <div class="section-head"><div class="kicker"><span>03</span>照明业务知识库<small>实际效果</small></div>
+ <h2>答对题数接近，能查回的依据更多</h2><p>同一账号、同一模型、同样的20道题。三组都使用重构后的Skill，依次比较是否提供照明知识库和专用工作规范。事先固定评分条件，每题独立提问。</p></div><div class="compare"><h3>业务要点全部答对</h3><div class="bars"><span>现有Skill</span><i style="--score:95%"></i><b>19/20</b><span>增加知识库</span><i style="--score:90%"></i><b>18/20</b><span>再加使用规范</span><i style="--score:95%"></i><b>19/20</b></div></div><div class="compare"><h3>回答中至少有一条链接能核实原文</h3><div class="bars"><span>现有Skill</span><i style="--score:0%"></i><b>0/20</b><span>增加知识库</span><i style="--score:65%"></i><b>13/20</b><span>再加使用规范</span><i style="--score:100%"></i><b>20/20</b></div></div><p>原文核验要求当轮已读取文档，且回答链接与浏览器中的地址一致。链接可用还需另查结论是否正确。三组平均用时分别为15.6、14.4和14.8秒，完整配置平均多调用约1.3次工具。样本较小，不能据此认定准确率或速度提高。</p><aside class="lesson"><h3>综合验收通过57/64题</h3><p>完整配置另按八类场景计分，包含上述20题。12道数值题全部通过。7道未通过，其中5道回答有遗漏或矛盾，2道要求隐去设备标识的报告未能交付。下一步优先补齐匿名报告和故障核查。</p></aside><p>本轮为内部技术验收。题目主要根据历史需求改编，未进行业务部门独立盲评。未复原早期共享Skill，无法单独估计重构贡献。</p></section></article><article id="value" data-page="应用价值" aria-label="应用价值"><section id="value-body" class="ch section">
+ <div class="section-head"><div class="kicker"><span>04</span>照明业务知识库<small>应用价值</small></div>
+ <h2>同一个数字，先问它数的是什么</h2><p>以下为脱敏示例。知识库把容易混淆的统计对象写进解释，研发可以据此设计页面，运维可以据此核实现场。</p></div>
+<div class="example"><div><small>一条回路报警</small><strong>1 <i>条</i></strong><p>按报警事件计数</p></div><span>关联</span><div><small>涉及的灯源</small><strong>18 <i>盏</i></strong><p>按灯源标识去重</p></div><span>展开</span><div><small>每盏灯一行</small><strong>18 <i>行</i></strong><p>明细行数不能替代报警数</p></div></div><div class="tiles"><div><b>研发</b><h3>避免重复统计</h3><p>两条道路分别亮了24/30盏和63/70盏，全区应为87/100。直接平均会得到85%，相差两个百分点。</p></div><div><b>运维</b><h3>从现象查到证据</h3><p>回路报断路时，先核对当时的开灯计划、巡测和挂接关系。仅凭报警无法确定哪一段电线损坏。</p></div><div><b>管理</b><h3>分清报警和工单</h3><p>报警解除、维修反馈和验收完成是三个环节。晨会报告要分列已确认的结果和仍缺的证据。</p></div></div></section></article><article id="next" data-page="推广计划" aria-label="推广计划"><section id="next-body" class="ch section">
+ <div class="section-head"><div class="kicker"><span>05</span>照明业务知识库<small>推广计划</small></div>
+ <h2>推广前还需要三项确认</h2><p>三套项目环境有28个同名能力入口，业务面板和知识配置却有差异。可以优先复用分析方法，逐项目核实当地规则。</p></div><div class="tiles"><div><b>01</b><h3>业务复核</h3><p>由照明部门独立出题和判分。优先核实报警处置、日报分母和现场配置。</p></div><div><b>02</b><h3>岗位试用</h3><p>先由研发与运维小范围试用。记录查找耗时、转人工次数、错误和纠正情况。</p></div><div><b>03</b><h3>项目接入</h3><p>核对部署版本、时区、开灯计划、考核条款与读者权限，再决定哪些条目可以共享。</p></div></div><aside class="lesson"><h3>建议决策</h3><p>指定业务复核人和首批试用岗位。群答疑目前只做了情境测试，尚未接入真实工作群。正式推广前需要验证群成员的查阅权限，并明确谁负责纠错和撤回。</p></aside><p>本报告使用内部技术评测与脱敏案例。尚未测得业务人员实际节省的工时或咨询量。</p></section></article></main>
+<nav class="pager" aria-label="章节翻页" hidden>
+  <a rel="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7 7-7-7 7-7"/></svg><span></span></a>
+  <span class="position"></span>
+  <a rel="next"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</nav>
+</body>
+</html>
