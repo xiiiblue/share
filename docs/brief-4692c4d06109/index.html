@@ -14,6 +14,11 @@
 <link href="hive-brief.css?v=fc501c5e81" rel="stylesheet"/>
 <script defer="" src="hive-brief.js?v=26d0c3ef31"></script>
 <link href="guide.css?v=53c91c771" rel="stylesheet"/>
+<style>
+.kb-access{margin:18px 0 0;display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;font-size:14px;line-height:1.65;color:#535b6e}
+.kb-access a,.ch a.kb-link{font-weight:650;color:#244ad5;text-decoration:underline;text-underline-offset:4px}
+@media print{.kb-access{display:block!important;margin:12px 0;font-size:13px}.kb-access span{margin-left:10px}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -43,6 +48,7 @@
 <h1 id="title">照明业务知识库<br/><em>技术与使用指南</em></h1>
 <p class="hero-lead">从传统业务系统到AI可用的知识库。用一条亮灯率规则，看研发怎样查到数据来源，运维怎样判断故障，蜂巢怎样把查询结果变成有依据的答复。</p>
 <div class="hero-actions"><a class="btn-hero-primary primary" href="#architecture">查看架构　→</a><a class="btn-hero-secondary" href="../brief-690ad6adc7c9/index.html">一期成果报告</a></div>
+<div class="kb-access"><a class="kb-link" href="https://github.com/xiiiblue/hive-os/blob/main/docs/12-%E4%BA%A4%E6%B5%81%E6%9D%90%E6%96%99/20261218-%E7%85%A7%E6%98%8E%E4%B8%9A%E5%8A%A1%E7%9F%A5%E8%AF%86%E5%BA%93%E6%8A%80%E6%9C%AF%E4%B8%8E%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/%E7%85%A7%E6%98%8E%E7%9F%A5%E8%AF%86%E5%BA%93%E8%AE%BF%E9%97%AE%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener noreferrer">查看照明知识站访问地址</a><span>需有HiveOS私有仓库权限。无权限请向蜂巢团队索取地址。</span></div>
 </div>
 <div class="exec-strip"><nav aria-label="按任务阅读" class="paths"><a href="#development"><small>01　研发</small><b>我要开发业务面板 ↗</b><span>查字段、核分母，动手试算</span></a><a href="#workbench"><small>02　分析</small><b>我要查项目数据 ↗</b><span>在蜂巢选岗位，核对结果</span></a><a href="#queenbee"><small>03　运维</small><b>我要在群里提问 ↗</b><span>按案例追问，找手册原文</span></a></nav></div><div aria-label="章节目录" class="print-index"></div></div></section>
 
@@ -64,7 +70,7 @@
 - 反例：已给参与数时，再扣一次会算错</pre></div><div class="pane" hidden="" id="entry1"><b class="paper">知识站</b><h3>不显示排除列，分母会变吗？</h3><p>先查同日报表和参与数。已核对的开发版只移除了重复展示，计算公式保持不变。若数值变动，要继续核实报表范围、配置和版本。</p></div><div class="pane" hidden="" id="entry2"><b class="paper">AI引用</b><p>“题设给出的80盏已经是参与数，不能再减去20盏。79盏实亮，所以亮灯率为98.75%。”</p><p>示例出处为《现场问答》D16。引用前要读到本轮对应的原文。</p></div></div></div><aside class="keypoint"><strong>怎样判断结论能用到哪里</strong><p>源码核对说明某个版本如何计算，样本复算说明它在给定条件下的结果。用于项目考核还要核实当地生效文件、配置与业务确认记录。</p></aside>
 </section></article><article aria-label="研发使用" data-page="研发使用" id="development">
 <section class="ch section" id="development-body"><div class="section-head"><div class="kicker"><span>03</span>照明知识库<small>研发使用</small></div>
-<h2>做面板前，先把分母算对</h2><p>在公司内网打开照明知识站，搜索“亮灯率”或“控制器在线率”。先看《现场问答》D16，再看亮灯率数据关系图和《现场取数》。以下试算只在当前页面运行。</p></div>
+<h2>做面板前，先把分母算对</h2><p>连接公司内网后，<a class="kb-link" href="https://github.com/xiiiblue/hive-os/blob/main/docs/12-%E4%BA%A4%E6%B5%81%E6%9D%90%E6%96%99/20261218-%E7%85%A7%E6%98%8E%E4%B8%9A%E5%8A%A1%E7%9F%A5%E8%AF%86%E5%BA%93%E6%8A%80%E6%9C%AF%E4%B8%8E%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/%E7%85%A7%E6%98%8E%E7%9F%A5%E8%AF%86%E5%BA%93%E8%AE%BF%E9%97%AE%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener noreferrer">查看照明知识站访问地址</a>。在首页搜索“亮灯率”或“控制器在线率”。先看《现场问答》D16，再看亮灯率数据关系图和《现场取数》。以下试算只在当前页面运行。</p></div>
 <div class="lab"><div><b>亮灯率试算</b><span>虚构样本 · 单位为盏</span></div>
 <div class="inputs"><label>计划应亮<input id="plan" inputmode="numeric" max="9999999" min="0" step="1" type="number" value="100"/></label><label>排除<input id="excluded" inputmode="numeric" max="9999999" min="0" step="1" type="number" value="20"/></label><label>实亮<input id="lit" inputmode="numeric" max="9999999" min="0" step="1" type="number" value="79"/></label></div>
 <div class="calc"><strong id="rate">98.75%</strong><output aria-live="polite" id="math">79 ÷ (100 − 20) × 100%</output></div>
