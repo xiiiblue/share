@@ -531,3 +531,44 @@ details.q-item[open] summary .q-chevron { transform: rotate(180deg); color: var(
   .hero-card, .page-panel { box-shadow: none; border: 0; padding: 0; }
   .case-card, .bento-card, details.q-item, tr { break-inside: avoid; }
 }
+
+/* 后台复核、上下文构成和响应时间估算 */
+.page-view { scroll-margin-top: calc(var(--bar) + 14px); }
+.tech-heading { font-size: 19px; margin-top: 30px; }
+.tech-note { font-size: 14px; line-height: 1.8; color: var(--ink-2); margin-top: 10px; }
+.route-pair { margin: 20px 0; }
+#method .points-grid .callout { grid-column: 1 / -1; margin: 0; }
+.context-card, .scenario { padding: 20px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); margin-top: 18px; }
+.source-strip { display: grid; grid-template-columns: 66642fr 8319fr 6061fr 2945fr; gap: 2px; height: 20px; border-radius: 6px; overflow: hidden; }
+.source-grid { display: grid; grid-template-columns: repeat(4, 1fr); margin: 16px 0; gap: 12px; color: var(--sub); font-size: 13px; }
+.source-grid b { display: block; color: var(--ink); font-size: 21px; font-variant-numeric: tabular-nums; }
+.source-grid i { display: inline-block; border-radius: 50%; width: 10px; height: 10px; margin-right: 6px; }
+.source-strip span:first-child, .source-grid div:first-child i { background: #3159ce; }
+.source-strip span:nth-child(2), .source-grid div:nth-child(2) i { background: #d99225; }
+.source-strip span:nth-child(3), .source-grid div:nth-child(3) i { background: #17826b; }
+.source-strip span:nth-child(4), .source-grid div:nth-child(4) i { background: #838aa1; }
+.scenario { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; }
+.scenario small { font-weight: 600; color: var(--accent); }
+.scenario h3 { margin: 6px 0; font-size: 17px; }
+.scenario p, .scenario-metric { font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+.scenario input { display: block; width: 100%; margin: 16px 0; accent-color: var(--accent); }
+.scenario output, .scenario-metric strong { color: var(--accent); font-weight: 650; font-variant-numeric: tabular-nums; }
+.scenario-metric strong { font-size: 24px; }
+@media(max-width:720px){
+  .source-grid { grid-template-columns: 1fr 1fr; }
+  .scenario { grid-template-columns: 1fr; gap: 12px; }
+  .scenario,.context-card,.chart-card { padding: 14px; }
+  .kicker { flex-wrap: wrap; gap: 6px; }
+  .bar-row { grid-template-columns: 80px minmax(0,1fr) 92px; }
+  .bar-nums { font-size: 11.5px; }
+  .top-actions { gap: 5px; }
+  .top-actions button { padding-inline: 8px; }
+}
+@media print {
+  .context-card,.scenario,.point-item,.rec-banner,.chart-card { break-inside: avoid; }
+  .scenario input { display:none; }
+  .bar-fill,.source-strip,.source-grid i,.rec-banner { print-color-adjust:exact; }
+  .table-wrap { overflow:visible; }
+  .compare-table { min-width:0; font-size:11px; }
+  .compare-table td,.compare-table th { padding:6px; white-space:normal; }
+}

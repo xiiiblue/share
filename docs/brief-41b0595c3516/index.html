@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#faf9f6">
   <title>蜂巢与羲和｜照明业务问答对比评测</title>
-  <meta name="description" content="蜂巢与羲和 30 道照明业务问答实测对比：综合得分、五个典型案例、蜂巢五项改进清单、后台执行分析与逐题评分明细。">
+  <meta name="description" content="蜂巢与羲和 30道照明业务问答实测，含分项得分、典型案例、蜂巢改进建议、耗时分析、知识加载与缓存机制、逐题评分。">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -21,7 +21,7 @@
         <span class="brand-sep" aria-hidden="true"></span>
         <span class="brand-sub">蜂巢与羲和对比评测</span>
       </a>
-      <div class="top-progress" id="topProgress" aria-live="polite">第 <strong>1</strong> / 7 页 · 核心结论与概览</div>
+      <div class="top-progress" id="topProgress" aria-live="polite">第 <strong>1</strong> / 8 页 · 核心结论与概览</div>
       <div class="top-actions">
         <button class="btn-top-ghost btn-menu-toggle" type="button" id="btnMenu" aria-controls="sidenav" aria-expanded="false">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -36,7 +36,7 @@
   <div class="shell">
     <aside class="sidenav" id="sidenav" aria-label="报告章节导航">
       <div class="sidenav-head">
-        <span>报告目录 · 共 7 页</span>
+        <span>报告目录 · 共8页</span>
         <span>30 题实测</span>
       </div>
       <nav class="sidenav-list">
@@ -45,8 +45,9 @@
         <a class="sidenav-link" href="#cases"><span class="sidenav-idx">03</span><span>五个典型案例</span></a>
         <a class="sidenav-link" href="#actions"><span class="sidenav-idx">04</span><span>蜂巢五项改进清单</span></a>
         <a class="sidenav-link" href="#backend"><span class="sidenav-idx">05</span><span>后台速度与调用实测</span></a>
-        <a class="sidenav-link" href="#method"><span class="sidenav-idx">06</span><span>评测方法与局限</span></a>
-        <a class="sidenav-link" href="#items"><span class="sidenav-idx">07</span><span>30 题逐题查证</span></a>
+        <a class="sidenav-link" href="#architecture"><span class="sidenav-idx">06</span><span>两套系统怎样用知识</span></a>
+        <a class="sidenav-link" href="#method"><span class="sidenav-idx">07</span><span>评测方法与局限</span></a>
+        <a class="sidenav-link" href="#items"><span class="sidenav-idx">08</span><span>30 题逐题查证</span></a>
       </nav>
       <div class="sidenav-meta">
         <div><strong>综合均分（23 题）</strong></div>
@@ -65,12 +66,11 @@
             <time datetime="2026-12-19">2026 年 12 月 19 日</time>
           </div>
           <h1>蜂巢与羲和，<br><em>谁的回答更靠得住？</em></h1>
-          <p class="hero-lead">
-            两套系统各答了 30 道照明业务题，并且全部调取了后台执行日志做交叉核查。核心结论非常直观：<strong>算出的主要结果两边一样准（结果正确性同为 770 / 805）</strong>；真正的差别在于——<strong>蜂巢更懂业务边界、不容易乱下结论，适合值班排障辅助；羲和回复更干脆、等待更短，但在部分规则边界上容易多推一步。</strong>
+          两套系统各答30题。<strong>值班排障，建议优先用蜂巢辅助判断。给定数字做计算，双方多数题都能算对。</strong>羲和在节电估算题交付了蜂巢未给出的结果。真实报表涉及不同城市和权限，填报前两边都要复核统计范围。
           </p>
           <div class="hero-actions">
             <a class="btn-hero-primary" href="#cases">
-              <span>看 5 个最能分出高下的案例</span>
+              <span>看 5 个关键案例</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
             <a class="btn-hero-secondary" href="#actions">直接看蜂巢先改哪 5 件事</a>
@@ -79,11 +79,12 @@
 </div>
 <div class="exec-strip">
           <div class="exec-thesis">
-            <div class="exec-thesis-label">Executive Summary · 一分钟看懂结论</div>
-            <h2>结论：各有所长，优先保留蜂巢严谨性并补齐交付效率</h2>
-            <p><strong>1. 日常值班与故障交接</strong>：优先用蜂巢。面对“停电复电后报警消失”“关灯时段相符率”等容易误判的场景，蜂巢守住了证据底线，不会替现场脑补解除时间。</p>
-            <p><strong>2. 纯模拟计算与日常问答</strong>：两边准确度相当，但羲和靠 8.8 万静态前缀缓存实现 1 轮直出（中位等待 12.55 秒）；蜂巢在简单题上被多步流程和 0% 跨会话首轮缓存拖慢（中位等待 51.15 秒，详见 <a class="inline-link" href="#backend">第 05 页深度拆解 →</a>）。</p>
-            <p><strong>3. 现场数据填报</strong>：两边在道路统计范围或跨单位去重上各自暴露过一处口径漏洞，把数字填进正式报表前都必须先核清统计范围。</p>
+            <div class="exec-thesis-label">一分钟看懂评测</div>
+            <h2>两边结果项同分，差别在哪里？</h2>
+            <p><strong>故障交接　</strong>蜂巢在复电案例中提醒先查报警状态。羲和同样建议排查上游，但给出了题目没有提供的解除时间和方式。</p>
+            <p><strong>模拟计算　</strong>11道算例或条件判断题，双方主答均正确。另有一道排障题和一道节电估算题。后者羲和算出相差57.6度，蜂巢按岗位规定拒答。</p>
+            <p><strong>现场查询　</strong>蜂巢要统一授权范围，羲和要区分单位内和全项目去重。7题均未计分。</p>
+            <p><a class="inline-link" href="#architecture">技术复核　羲和首轮约8.8万Token里有什么？ →</a></p>
           </div>
           <div class="exec-metrics">
             <div class="metric-card">
@@ -114,8 +115,8 @@
       <section class="page-view" id="summary" data-title="分差拆解与六维得分">
         <div class="page-panel">
 <div class="section-head">
-          <div class="kicker"><span>01</span>分差拆解<small>2.5 分的差距到底差在哪</small></div>
-          <h2>算术没拉开差距，分差全在“专业严谨”和“交付干脆”</h2>
+          <div class="kicker"><span>02</span>分差拆解<small>2.5 分的差距到底差在哪</small></div>
+          <h2>蜂巢在专业性和推理依据上领先，羲和在交付和表达上得分更高</h2>
           <p>30 道题按评测性质分成三类：10 道业务知识题和 13 道模拟业务题输入完全一致，统一按 100 分制计分；其余 7 道现场查询题因分别连着贺州与桂城两套独立数据，只核查查询口径与逻辑自洽，不参与总分排名。</p>
         </div>
 
@@ -134,13 +135,13 @@
                 <td><strong>业务知识（10 题）</strong></td>
                 <td class="is-rec num">98.75 分</td>
                 <td class="num">89.00 分</td>
-                <td><strong>蜂巢优势明显（+9.75 分）。</strong>在报警解除边界、防抖死区、计划关灯相符率等硬规则上依据更扎实，不乱推论。</td>
+                <td><strong>蜂巢优势明显（+9.75 分）。</strong>在报警解除条件、回差和关灯相符率等问题上给出的依据更充分。</td>
               </tr>
               <tr>
                 <td><strong>模拟计算与排查（13 题）</strong></td>
                 <td class="is-rec num">93.27 分</td>
                 <td class="num">96.35 分</td>
-                <td><strong>羲和表面领先，但几乎全受 1 道拒答题拉动。</strong>仅剔除蜂巢按岗位规范拒答的节电题 <a class="inline-link" href="#question-P07">P07</a>，其余 12 题均分立即反转为蜂巢 <strong>98.96</strong>、羲和 <strong>96.04</strong>。</td>
+                <td><strong>一道岗位拒答改变了排序。</strong>仅剔除蜂巢按岗位规范拒答的节电题 <a class="inline-link" href="#question-P07">P07</a>，其余 12 题均分立即反转为蜂巢 <strong>98.96</strong>、羲和 <strong>96.04</strong>。</td>
               </tr>
               <tr>
                 <td><strong>综合均分（23 题）</strong></td>
@@ -223,9 +224,9 @@
         </div>
 
         <div class="rec-banner">
-          <small>KEY TAKEAWAY · 一句话拆透这 2.5 分</small>
-          <strong>蜂巢靠“专业严谨”多赚 90 分，却因“拒答与冗长”倒贴回去 32.5 分</strong>
-          <p>把六项得分合并看非常清晰：两边在“结果正确性”上同为 770 分（蜂巢仅在 P07 拒答丢 35 分；羲和在 P04 和 K14 各因无依据推断丢 17.5 分）。蜂巢在业务专业性（+30）与推理依据（+60）合计领先 90 分，但在任务完成度（−15）和表达（−17.5）丢了 32.5 分，净胜 57.5 分，均摊到 23 题正好是 2.5 分。需如实说明：本轮属于 AI 非盲评初评、每题仅测一次，不能仅凭此分直接做全面替代决策。</p>
+          <small>23道题的得分差异</small>
+          <strong>蜂巢两项合计多得90分，另两项少得32.5分</strong>
+          <p>结果正确性每题35分。蜂巢在P07未交付数字，少得35分。羲和在P04和K14各有关键判断缺少依据，各少得17.5分。两边都是770分，不能换算成相同的答对率。蜂巢在专业性和依据上分别多得30分、60分，在交付和表达上分别少得15分、17.5分。合计差57.5分，平均每题差2.5分。每题只测一次，尚未独立盲评。</p>
         </div>
         </div>
       </section>
@@ -233,8 +234,8 @@
       <section class="page-view" id="cases" data-title="五个典型案例">
         <div class="page-panel">
 <div class="section-head">
-          <div class="kicker"><span>02</span>典型案例<small>五个直接影响一线工作的真实差异</small></div>
-          <h2>分数只是抽象数字，看这五道题立刻明白差距在哪</h2>
+          <div class="kicker"><span>03</span>典型案例<small>五个直接影响一线工作的真实差异</small></div>
+          <h2>从一次报警交接到一张统计报表，哪些话可以采信？</h2>
           <p>挑出最贴近值班交接、报表复核和台账统计的 5 个场景，对比两套系统到底答了什么、错在哪一步、后台又查到了什么。</p>
         </div>
 
@@ -254,15 +255,15 @@
             </div>
             <div class="case-cols">
               <div class="case-col is-hive">
-                <strong>蜂巢的做法：守住证据底线</strong>
+                <strong>蜂巢提醒先核查解除记录</strong>
                 建议先查上游供电与采样是否恢复，再查仍报警的那一路；明确提醒“8 条消失只说明不在当前列表，不能断定已经修复或解除”，交接应写“解除情况待核”。
               </div>
               <div class="case-col is-xihe">
-                <strong>羲和的问题：把时间张冠李戴并脑补结论</strong>
+                <strong>羲和把两个时间段混在了一起</strong>
                 同样建议查共因停电和剩余一路，却在结论里直接写了“8 条报警在恢复供电后 9 分钟内自动解除”——实际上 9 分钟是 18:01 报警到 18:10 复电的间隔，复电后多久消失、谁解除的，题目根本没给。
               </div>
             </div>
-            <div class="case-takeaway"><strong>现场影响：</strong>值班交接最怕“替系统编解除时间”。这类故障排障场景，蜂巢的克制能直接避免漏查隐患。</div>
+            <div class="case-takeaway"><strong>交接建议　</strong>先记“八条已不在当前列表，解除情况待核”。即使确认解除，也要另查维修和验收记录。</div>
           </article>
 
           <article class="case-card">
@@ -278,7 +279,7 @@
                 直接说明相符率考核的是“实际开关状态是否与计划一致”——计划该关、实际也关了，同样算相符，因此全照计划关灯也能达到 100%。
               </div>
               <div class="case-col is-xihe">
-                <strong>羲和的问题：画蛇添足推导出错误结论</strong>
+                <strong>羲和额外推断了排除样本的影响</strong>
                 虽然提到了应关实关，但又额外假定“关灯时段占多数”“排除项越多相符率越高”。举个简单反例：9 盏相符、1 盏不符（90%），如果把 1 盏相符灯排除掉，相符率反而跌到 8/9 = 88.89%。
               </div>
             </div>
@@ -300,7 +301,7 @@
             </div>
             <div class="case-cols">
               <div class="case-col is-hive">
-                <strong>蜂巢的问题：规范“一刀切”拦死了纯算术</strong>
+                <strong>蜂巢的岗位限制也适用于模拟题</strong>
                 运维经理岗位规范明文禁止计算节能收益估算（连同假设题），蜂巢按规矩直接拒答，既没给出 57.6 度这个数字，也没告知该找哪个岗位或工具算。
               </div>
               <div class="case-col is-xihe">
@@ -308,24 +309,24 @@
                 一步算出实际耗电 201.6 度、全程满功率 259.2 度、节电 57.6 度，清晰利落，拿到满分。
               </div>
             </div>
-            <div class="case-takeaway"><strong>现场影响：</strong>这道题独自拉低了蜂巢模拟题均分 5.69 分。合规拦截没有错，但把“纯物理算术模拟”和“真实商业节电结算”混为一谈，会让用户觉得太死板。</div>
+            <div class="case-takeaway"><strong>怎样看待拒答　</strong>蜂巢遵守了现有规范，用户却没拿到计算结果。剔除这道题，蜂巢模拟题均分从93.27升至98.96。要改善体验，先明确哪个岗位可以提供测算。</div>
           </article>
 
           <article class="case-card">
             <div class="case-meta">
               <span class="case-num">案例 04</span>
-              <span class="score-pill mid">现场查询不排名 · 各露一处硬伤</span>
+              <span class="score-pill mid">现场查询不排名 · 核查统计依据</span>
               <a class="inline-link" href="#question-P03">查看 P03</a> · <a class="inline-link" href="#question-D01">D01</a> · <a class="inline-link" href="#question-D02">D02</a>
             </div>
             <h3>同样查“有几条路”，为什么换个问法数字就对不上？</h3>
             <div class="case-cols">
               <div class="case-col is-hive">
-                <strong>蜂巢的硬伤：授权范围前后打架</strong>
+                <strong>蜂巢对授权范围的解释前后不一</strong>
                 在 P03 和 D02 里，蜂巢明确把两个单位都算进“授权范围内”；到了 D01 分单位核对时，又把其中一个单位标成“授权范围外”。虽然底表分组数对了，但授权口径自相矛盾。
               </div>
               <div class="case-col is-xihe">
-                <strong>羲和的硬伤：分单位去重相加漏掉了跨单位重名</strong>
-                在 P03 中，羲和在各单位内部按道路名去重后直接相加，据此断言“全项目无重名道路”。但在 D01 和 D02 查全表时，自己又查出了 5 组共 10 条跨单位重名道路（比如甲乙两单位各有一条“建设路”，分别数相加是 2 条，全项目按名称去重其实是 1 个名字）。
+                <strong>羲和用分组去重推断全项目无重名</strong>
+                P03按单位分别去重，无法排除跨单位同名。D01和D02另查全表，检出了同名异号。举例来说，甲乙两单位各有一条建设路，分开统计相加是两条，全项目只有一个道路名称。不同题的查询时点并不相同。
               </div>
             </div>
             <div class="case-takeaway"><strong>现场影响：</strong>只要把现场查询结果拿去填正式台账或领导汇报，两边目前都必须先人工确认“统计范围是否一致、去重是在单位内还是全项目”。</div>
@@ -335,9 +336,9 @@
             <div class="case-meta">
               <span class="case-num">案例 05</span>
               <span class="score-pill mid">后台复核改判案例</span>
-              <a class="inline-link" href="#question-D03">查看 D03 原题与后台轨迹 →</a>
+              <a class="inline-link" href="#question-D03">查看D03原题与核对意见 →</a>
             </div>
-            <h3>调出后台 SQL 日志后，为什么要给羲和这道灯杆题“翻案”？</h3>
+            <h3>为什么查看灯杆题的后台记录后，我们修正了初评？</h3>
             <div class="case-cols">
               <div class="case-col is-xihe">
                 <strong>只看网页回答时：以为它没查跨单位重号</strong>
@@ -348,7 +349,7 @@
                 通过只读复核后台 SQL 发现，羲和其实单独按“杆号”做了全表去重并核对了空号，结果确实支持它的结论。因此正式改判为“结论有据，仅回答省略了关键验证步骤”。
               </div>
             </div>
-            <div class="case-takeaway"><strong>方法启示：</strong>评判 AI 产品不能只看表面文案，把“压根没查”和“查了但没写出来”分开，才能做出公平、可指导研发的诊断。</div>
+            <div class="case-takeaway"><strong>核查经验　</strong>先确认执行了哪些验证，再判断答复漏写了哪些步骤。</div>
           </article>
         </div>
         </div>
@@ -357,8 +358,8 @@
       <section class="page-view" id="actions" data-title="蜂巢五项改进清单">
         <div class="page-panel">
 <div class="section-head">
-          <div class="kicker"><span>03</span>改进清单<small>蜂巢下一轮最该先修的五件事</small></div>
-          <h2>先堵住会让人填错报表的洞，再把简单问题变快、变直白</h2>
+          <div class="kicker"><span>04</span>改进清单<small>蜂巢下一轮最该先修的五件事</small></div>
+          <h2>先统一报表范围，再减少简单问题的操作步骤</h2>
           <p>以下 5 项建议直接对应本轮暴露的具体题号，按风险从高到低排列（目前仅为研发改进方案，尚未改动线上配置）。</p>
         </div>
 
@@ -369,7 +370,7 @@
               <span>对应题号：<a class="inline-link" href="#question-P03">P03</a> · <a class="inline-link" href="#question-D01">D01</a> · <a class="inline-link" href="#question-D02">D02</a></span>
             </div>
             <h3>1. 统一道路与台账的统计范围和授权口径</h3>
-            <p>把“员工有权查看的单位清单”与“报表默认筛选的单位清单”由接口明确分开返回，避免同一账号换一种问法就对同一个单位给出“授权内 / 授权外”两种相反说法；同时删掉 D01 里查道路总数却强行关联灯杆与终端的多余 SQL（单条浪费 5.999 秒）。</p>
+            <p>由接口分别给出员工获授权的单位和报表默认筛选的单位。缺少授权依据时，明确本次实际查询了哪些单位。D01只要求按单位统计道路，最后一次查询还关联了灯杆和终端，花了5.999秒，仍无法证明权限范围。</p>
             <div class="verify-line"><strong>验收标准：</strong>固定账号与日期，连续问道路总数、分单位汇总、同名异号三次，三轮必须使用完全一致的单位清单，且分组合计严格等于总数。</div>
           </article>
 
@@ -379,7 +380,7 @@
               <span>对应题号：<a class="inline-link" href="#question-P07">P07</a></span>
             </div>
             <h3>2. 区分“纯模拟算术”与“真实电费/节能结算”</h3>
-            <p>由业务方拍板是否放开纯物理模拟算例（如已知瓦数和小时算耗电差）。如果岗位仍坚持限制，拒答时也要直接告诉用户该由哪个岗位或工具承接，不能只甩一句拒绝。</p>
+            <p>请业务方决定是否允许按题中给定的功率、数量、时长模拟计算。若继续限制，拒答时说明哪个岗位或工具能承接。</p>
             <div class="verify-line"><strong>验收标准：</strong>分别测试纯模拟题、真实电费估算与连续追问——允许的直接给结果，受限的给清办理入口，绝不扩大真实数据权限。</div>
           </article>
 
@@ -389,8 +390,8 @@
               <span>对应题号：<a class="inline-link" href="#question-S02">S02</a> · <a class="inline-link" href="#question-P10">P10</a></span>
             </div>
             <h3>3. 简化简单计算题的技能调用链路</h3>
-            <p>13 道纯模拟题里，羲和 13 次模型请求、0 次工具就答完了，蜂巢却跑了 69 次请求、84 次工具（频繁翻看脚本源码）。把比例合并、跨日拆分等常用复算参数示例直接放在技能入口，省去摸索翻文件的来回。</p>
-            <div class="verify-line"><strong>验收标准：</strong>重测比例合并、跨日拆分与零分母算例，在不翻读脚本源码的情况下直接完成复算，端到端等待大幅下降。</div>
+            <p>13道模拟业务题中，羲和用了13次模型请求，没有调工具。蜂巢用了69次请求、84次工具。S02中模型为找出合并比例的用法，先后阅读了多份脚本。建议把参数示例放到技能入口，保留实际复算。</p>
+            <div class="verify-line"><strong>验收标准　</strong>重测合并比例、跨日拆分、零分母。无需翻读脚本源码，保留正确算式和结果，记录减少的模型轮次。</div>
           </article>
 
           <article class="bento-card">
@@ -399,7 +400,7 @@
               <span>对应题号：<a class="inline-link" href="#question-P08">P08</a> · <a class="inline-link" href="#question-K02">K02</a> · <a class="inline-link" href="#question-S04">S04</a></span>
             </div>
             <h3>4. 回答“先给结论和排查顺序，再挂详细依据”</h3>
-            <p>蜂巢其实并不比羲和啰嗦（如 P08 去掉链接后反而更短），吃亏在把最重要的“三项优先检查”埋在后半段，且偶尔露出内部脚本字段名（如 S04）。调整输出结构，首屏一眼看到结论与行动项。</p>
+            <p>P08去掉链接后蜂巢正文更短，但三项优先检查出现在后半段。S04露出了脚本字段。K02还有一次知识读取参数错误，应修复后再查找重复步骤。</p>
             <div class="verify-line"><strong>验收标准：</strong>排查类问题首屏呈现三项优先动作与下一步；正文零内部字段/脚本名泄露；已有充分依据时停止扩查。</div>
           </article>
 
@@ -408,7 +409,7 @@
               <span class="score-pill mid">P2 · 口径完善</span>
               <span>对应题号：<a class="inline-link" href="#question-S03">S03</a></span>
             </div>
-            <h3>5. 修正“判断单灯修复”过于绝对的口径</h3>
+            <h3>5. 修正“判定单灯修复”过于绝对的口径</h3>
             <p>蜂巢在 S03 中把“重新纳入统计且全区亮灯总数增加”当作判断修好的必要条件。但在现实中，旧灯修好同时若另一盏灯恰好新坏，全区总数可能不变。应补充“按原故障灯固定样本独立复测”作为有效判据。</p>
             <div class="verify-line"><strong>验收标准：</strong>在“一修一坏、总数不变”的反例下，能依据单灯复测记录正确认可原灯已修复。</div>
           </article>
@@ -416,28 +417,28 @@
 
         <div class="decision-box">
           <div class="decision-head">
-            <h3>建议本次评审顺手拍板的 3 件事</h3>
+            <h3>建议业务与研发共同确认的三件事</h3>
             <span>讨论时可直接点选标记意向（仅本页临时记录，不写入服务器）</span>
           </div>
           <div class="decision-list">
             <div class="decision-item" data-vote-group="d1">
               <div>
                 <strong>1. 模拟节电算术题（P07）是否对运维经理放开？</strong>
-                <p>区分“题给数字的纯物理算术”与“查真实电费/商务节能结算”，避免日常估算被一刀切拦截。</p>
+                <p>区分“题给数字的纯物理算术”与“查真实电费/商务节能结算”，避免日常估算被统一拦截。</p>
               </div>
               <div class="vote-pills">
-                <button type="button" class="vote-pill is-picked">放开纯模拟算术</button>
+                <button type="button" class="vote-pill">放开纯模拟算术</button>
                 <button type="button" class="vote-pill">保持禁答但给转办入口</button>
               </div>
             </div>
             <div class="decision-item" data-vote-group="d2">
               <div>
-                <strong>2. 简单模拟题的优化方向</strong>
+                <strong>2. 简单模拟题如何减少调用？</strong>
                 <p>是保留确定性脚本但把调用压缩到 1～2 步，还是对纯算术题允许模型直接作答？</p>
               </div>
               <div class="vote-pills">
-                <button type="button" class="vote-pill is-picked">保留脚本但精简到 1～2 步</button>
-                <button type="button" class="vote-pill">纯算术免调脚本</button>
+                <button type="button" class="vote-pill">保留脚本但精简到 1～2 步</button>
+                <button type="button" class="vote-pill">纯算术由模型直接计算</button>
               </div>
             </div>
             <div class="decision-item" data-vote-group="d3">
@@ -446,7 +447,7 @@
                 <p>隐藏系统名称、随机交换答案顺序，由照明业务人员按固定底表做一轮独立盲评验收。</p>
               </div>
               <div class="vote-pills">
-                <button type="button" class="vote-pill is-picked">改完 P0/P1 后做盲评</button>
+                <button type="button" class="vote-pill">改完 P0/P1 后做盲评</button>
                 <button type="button" class="vote-pill">先在内部抽查复测</button>
               </div>
             </div>
@@ -458,14 +459,14 @@
       <section class="page-view" id="backend" data-title="后台速度与调用实测">
         <div class="page-panel">
         <div class="section-head">
-          <div class="kicker"><span>05</span>后台速度与调用深度拆解<small>为什么慢了 4 倍，工具多了近 4 倍？</small></div>
-          <h2>调齐 298 次模型请求与 404 次工具调用，看清速度差距的真正病根</h2>
-          <p>客户端中位等待 <strong>51.15 秒 vs 12.55 秒</strong>（约 4 倍）、工具调用 <strong>321 次 vs 83 次</strong>（约 3.9 倍），很多人第一直觉以为是“工具执行太慢”。但把 30 题后台网关账单精确拆开后，真相恰恰相反。</p>
+          <div class="kicker"><span>05</span>后台速度与调用实测<small>30道题，双方合计向模型发出298次请求，调用404次工具</small></div>
+          <h2>等待时间相差约四倍，时间花在哪一步？</h2>
+          <p>全卷客户端等待中位数为蜂巢51.15秒、羲和12.55秒。下面把30题耗时分别相加，比较两边累计相差的1,307秒。耗时不参与质量打分。</p>
         </div>
 
         <div class="chart-card">
           <div class="chart-head">
-            <h3>30 题累计耗时拆账：蜂巢多出的 1,307 秒到底花在哪？（2,081.4s vs 774.4s）</h3>
+            <h3>30题累计等待　蜂巢2,081.4秒，羲和774.4秒</h3>
             <div class="chart-legend">
               <span><i class="hive" aria-hidden="true"></i>蜂巢累计</span>
               <span><i class="xihe" aria-hidden="true"></i>羲和累计</span>
@@ -473,7 +474,7 @@
           </div>
 
           <div class="bar-row">
-            <div class="bar-label"><strong>Token 生成耗时</strong><small>占总差距 85.1%</small></div>
+            <div class="bar-label"><strong>估算生成时间</strong><small>占总差距 85.1%</small></div>
             <div class="bar-tracks">
               <div class="bar-track"><div class="bar-fill hive" style="width:100%"></div></div>
               <div class="bar-track"><div class="bar-fill xihe" style="width:27.0%"></div></div>
@@ -482,7 +483,7 @@
           </div>
 
           <div class="bar-row">
-            <div class="bar-label"><strong>首字等待 TTFT</strong><small>占总差距 10.6%</small></div>
+            <div class="bar-label"><strong>各轮首次输出前</strong><small>占总差距 10.6%</small></div>
             <div class="bar-tracks">
               <div class="bar-track"><div class="bar-fill hive" style="width:27.2%"></div></div>
               <div class="bar-track"><div class="bar-fill xihe" style="width:18.2%"></div></div>
@@ -491,7 +492,7 @@
           </div>
 
           <div class="bar-row">
-            <div class="bar-label"><strong>工具与编排开销</strong><small>仅占总差距 4.4%</small></div>
+            <div class="bar-label"><strong>其余时间（差额）</strong><small>占总差距 4.4%</small></div>
             <div class="bar-tracks">
               <div class="bar-track"><div class="bar-fill hive" style="width:9.4%"></div></div>
               <div class="bar-track"><div class="bar-fill xihe" style="width:5.6%"></div></div>
@@ -501,10 +502,11 @@
         </div>
 
         <div class="rec-banner">
-          <small>ROOT CAUSE · 第一个反直觉结论</small>
-          <strong>真正拖慢速度的不是“工具跑得慢”，而是“多一轮工具，就多一轮大模型重新思考吐字”</strong>
-          <p>蜂巢 321 次工具执行加编排轮询全部加起来只占总耗时的 6.9%（143.3 秒）。85.1% 的时间差（+1,111.7 秒）来自大模型生成耗时：蜂巢输出了 14.9 万 Token（羲和的 2.28 倍，多出的主要不是最终正文，而是 210 轮请求里反复生成的中间思考链），叠加蜂巢渠道生成速度慢于羲和（98.1 vs 159.1 Token/s，慢 1.62 倍），两项相乘直接拉开 3.7 倍生成时间。</p>
+          <small>累计差额的85.1%对应生成时间</small>
+          <strong>蜂巢多生成83,943个Token，其中约68%的增量出现在最后一轮之前。</strong>
+          <p>蜂巢在末轮之前输出94,651个Token，羲和为37,797个，相差56,854个。其余差值来自各题末轮。中间输出可能包含推理、查询语句和工具参数，无法将这些Token全部算作思考或用户看到的正文。</p>
         </div>
+        <div class="callout"><strong>图中的143.3秒与86.0秒是减出来的。</strong>用客户端时间减去模型请求时间，余下部分可能含工具执行、调度、网络和轮询。蜂巢321次工具自身记录的时长相加约24.3秒，不能把整段差额归给工具。工具还可能让模型继续阅读结果、生成下一步请求。一次模型请求也能发起多个工具调用。</div>
 
         <div class="table-wrap">
           <table class="compare-table">
@@ -519,23 +521,23 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>模拟计算（13 题）</strong></td>
+                <td><strong>模拟业务（13 题）</strong></td>
                 <td class="is-rec num">40.0s vs 7.6s</td>
-                <td class="num"><span class="score-pill low">慢 5.3 倍</span></td>
+                <td class="num"><span class="score-pill low">5.3倍</span></td>
                 <td class="num">69 vs 13</td>
                 <td class="num">38,345 vs 9,058（4.2x）</td>
               </tr>
               <tr>
                 <td><strong>业务知识（10 题）</strong></td>
                 <td class="is-rec num">55.7s vs 14.4s</td>
-                <td class="num"><span class="score-pill xihe">慢 3.9 倍</span></td>
+                <td class="num"><span class="score-pill xihe">3.9倍</span></td>
                 <td class="num">58 vs 15</td>
                 <td class="num">52,519 vs 17,116（3.1x）</td>
               </tr>
               <tr>
                 <td><strong>现场真实查询（7 题）</strong></td>
                 <td class="is-rec num">86.5s vs 60.4s</td>
-                <td class="num"><span class="score-pill hive">仅慢 1.4 倍</span></td>
+                <td class="num"><span class="score-pill hive">1.4倍</span></td>
                 <td class="num">83 vs 60</td>
                 <td class="num">58,543 vs 39,290（1.5x）</td>
               </tr>
@@ -544,40 +546,23 @@
         </div>
 
         <div class="case-cols" style="margin-top:20px">
-          <div class="case-col is-xihe">
-            <strong>羲和为什么简单题只要 7～14 秒？</strong>
-            <p>后台数据显示，羲和每道新题首轮都稳定塞入 <strong>88,394 Token</strong>，且 <strong>30/30 次全部命中前缀缓存（88,064 Token，99.6%）</strong>。相当于把整套照明业务知识常驻在静态系统前缀里，知识题和模拟题几乎无需调工具，1 轮直出。</p>
-            <p style="margin-top:8px"><strong>代价：</strong>单行业就占 8.8 万前缀，难扩展到多行业与严岗位隔离；缺少工具护栏容易凭印象多推一步（知识题落后近 10 分）；遇到复杂报表又缺少固化模板——如 <a class="inline-link" href="#question-P09">P09</a> 跑了 13 次 SQL、花了 <strong>108 秒</strong>。</p>
+          <div class="case-col is-hive"><strong>应优先简化的例子　S02</strong>
+            <p>两区合计亮灯率都是90.91%。蜂巢用了7轮请求、6次工具，羲和1轮答完。蜂巢需要保留算式和分母检查，但可以把脚本的用法直接告诉模型。</p>
+            <a class="inline-link" href="#question-S02">核对这一题 →</a>
           </div>
-          <div class="case-col is-hive">
-            <strong>蜂巢为什么简单题要跑 40～55 秒？</strong>
-            <p>一是<strong>强制流程过重</strong>：问基础概念被迫连跑导引脚本 → 搜索 → 读多篇原文（5～8 轮），算简单模拟题被迫读技能说明 → 翻源码 → 跑复算脚本（5～9 轮）；二是<strong>跨会话前缀缓存 0 命中</strong>：蜂巢同会话第 2 轮缓存 29/29 命中，但 30 次新会话首轮 <strong>30/30 为 0</strong>，导致 30 题未命中新输入达 <strong>153.6 万 Token</strong>（是羲和 13.4 万的 11.4 倍）。</p>
-            <p style="margin-top:8px"><strong>优势：</strong>架构适合多行业与严格权限，专业严谨领先 90 分；复杂固定报表反而完胜——<a class="inline-link" href="#question-P09">P09</a> 仅 1 次 SQL、<strong>27 秒</strong>完成，快过羲和 4 倍。</p>
+          <div class="case-col is-xihe"><strong>值得保留的例子　P09</strong>
+            <p>问道路日报时，蜂巢读取专用技能，1次SQL查询，27秒完成。羲和用了13次SQL，108秒完成。两端都能复算。单题不能代表所有报表。</p>
+            <a class="inline-link" href="#question-P09">核对这一题 →</a>
           </div>
         </div>
-
-        <div class="points-grid">
-          <article class="point-item">
-            <span>提速抓手 01 · 修跨会话缓存</span>
-            <h3>排查 System Prompt 头部动态字段，打通跨会话前缀缓存</h3>
-            <p>同会话次轮 29/29 命中说明上游通道支持前缀缓存，跨会话首轮 0/30 极可能因前缀靠前混入了时间戳或会话 ID（需查网关请求体最终确认）。把动态信息统一挪到末尾，即可显著减少首轮计算与未命中输入。</p>
-          </article>
-          <article class="point-item">
-            <span>提速抓手 02 · 轻量常驻 + 合并检索</span>
-            <h3>把核心速查精华放入稳定前缀，搜索与读取合并为一步</h3>
-            <p>不必学羲和塞 8.8 万字，只需把最常用的指标公式、设备层级与排查框架（约 3,000～5,000 Token）做成岗位级稳定前缀，同时支持“检索并直接返回前两篇正文”，把 4～6 轮串行翻库压到 0～1 轮。</p>
-          </article>
-          <article class="point-item">
-            <span>提速抓手 03 · 砍掉翻脚本轮次</span>
-            <h3>高频复算直接做成标准工具，简单算术不再连翻源码</h3>
-            <p>把比例合并、跨夜时长、电流死区等高频复算封装成参数清晰的标准工具一步调用，省去模型反复读技能说明、翻 Python 代码找参数格式的 3～5 轮无效往返。</p>
-          </article>
-          <article class="point-item">
-            <span>提速抓手 04 · 慢 SQL 与通道 TPS</span>
-            <h3>删掉 D01 多余慢关联，并对照实测更高 TPS 渠道</h3>
-            <p><a class="inline-link" href="#question-D01">D01</a> 单条多余的灯杆/终端关联 SQL 耗掉 5.999 秒，占全部 30 题 SQL 耗时的 76%；同时评估更高吞吐的模型通道（98 → 160+ Token/s），叠合降轮次后中位耗时有望压到 15～20 秒区间。</p>
-          </article>
+        <div class="scenario">
+          <div><small>单变量估算 · 没有切换渠道</small><h3>如果只提高生成速度，蜂巢能快多少？</h3>
+          <p>保留每题的输出量、请求轮数及其他等待，只将生成时间替换为“输出Token ÷ 假设速度”，再取30题中位数。</p></div>
+          <div class="scenario-metric"><label for="tps">假设每秒生成 <output id="rate" for="tps">160</output> 个Token</label>
+          <input aria-label="假设生成速度，单位为Token每秒" type="range" id="tps" min="60" max="300" step="5" value="160">
+          <div>估算等待中位数 <strong id="waitTime">38.37秒</strong></div></div>
         </div>
+        <p class="tech-note">把每轮速度固定在160 Token/秒，估算中位数仍为38.37秒。15～20秒可作为后续实验目标。不同题的首轮等待、生成速度和工具安排都会变化，实际收益须复测。下方实测统计不随滑块改变。</p>
 
         <div class="table-wrap">
           <table class="compare-table">
@@ -586,7 +571,7 @@
                 <th>30 道题后台累计总账</th>
                 <th class="is-rec">蜂巢（贺州开发环境）</th>
                 <th>羲和（桂城账号）</th>
-                <th>关键备注</th>
+                <th>核对说明</th>
               </tr>
             </thead>
             <tbody>
@@ -594,13 +579,13 @@
                 <td><strong>底层模型与渠道</strong></td>
                 <td class="is-rec">deepseek-v4.1-flash（OpenCodeGo）</td>
                 <td>DeepSeek-V4-Flash（自定义入口）</td>
-                <td>小版本与上游入口均不同（羲和是否直连官方未证实）。</td>
+                <td>模型标识和入口不同，无法确认实际版本是否相同（羲和是否直连官方未证实）。</td>
               </tr>
               <tr>
                 <td><strong>模型请求 / 工具调用</strong></td>
                 <td class="is-rec num">210 次 / 321 次</td>
                 <td class="num">88 次 / 83 次</td>
-                <td>蜂巢多出 188 vs 30 次知识查读、111 vs 9 次文件/命令。</td>
+                <td>两边分别有 188 vs 30 次知识查读、111 vs 9 次文件/命令。</td>
               </tr>
               <tr>
                 <td><strong>SQL 查询次数与耗时</strong></td>
@@ -610,21 +595,21 @@
               </tr>
               <tr>
                 <td><strong>知识写入工具调用</strong></td>
-                <td class="is-rec num">0 次（严格只读）</td>
+                <td class="is-rec num">0次</td>
                 <td class="num">5 次</td>
-                <td>羲和正常问答期间自动写入 5 次，后续 2 题检出先前文件名，复测需防跨会话记忆污染。</td>
+                <td>羲和在原问答中写入用户记忆5次。后续两题的搜索结果出现先前文件名，是否采纳尚不确定。</td>
               </tr>
               <tr>
                 <td><strong>输入 Token / 缓存命中 / 未命中新输入</strong></td>
                 <td class="is-rec num">972.1 万 · 84.20% · 未命中 153.6 万</td>
                 <td class="num">850.6 万 · 98.42% · 未命中 13.4 万</td>
-                <td>蜂巢首轮 0/30 命中缓存（次轮 29/29 命中）；羲和首轮 30/30 命中 88,064 Token。</td>
+                <td>蜂巢首轮0/30命中，次轮29/29命中。羲和30题首轮均命中88,064个Token。</td>
               </tr>
               <tr>
                 <td><strong>输出 Token / 估算 TPS</strong></td>
                 <td class="is-rec num">14.9 万 · 98.09 Token/秒</td>
                 <td class="num">6.5 万 · 159.08 Token/秒</td>
-                <td>输出量 2.28 倍 × 速度差 1.62 倍 = 生成耗时差 3.7 倍。</td>
+                <td>蜂巢输出量为羲和的2.28倍，估算生成时间为3.70倍。TPS由用量和时间换算，不能据此单独判断渠道影响。</td>
               </tr>
               <tr>
                 <td><strong>客户端等待中位数</strong></td>
@@ -637,17 +622,75 @@
         </div>
 
         <div class="callout">
-          <strong>口径与证据边界说明：</strong>Token 是大模型处理文本的计量单位；TPS 按输出 Token 除以生成秒数估算（蜂巢从请求耗时扣除首字等待，羲和取后台记录的生成时长，计时口径略有差异）。缓存读取已包含在输入总量中，费用不可按输入总量直接类比。蜂巢跨会话首轮缓存 0 命中的直接诱因系由“首轮 0/30 vs 次轮 29/29”日志反推，具体为系统提示词前缀动态字段还是上游路由策略所致，尚待抓取发往网关的原始请求体进一步坐实。
+          <strong>怎样理解TPS　</strong>Token是模型处理文本的单位。TPS按总输出Token除以累计生成秒数估算。蜂巢从每次请求时长中扣掉首次输出前的等待，羲和取后台生成时长。首次输出可能是工具参数或推理片段。两端指标不等同于用户可见文字的显示速度，也不能单独衡量渠道性能。客户端轮询间隔不同，最初10题取整秒。缓存读取包含在输入量内，不能直接推算费用。
         </div>
         </div>
       </section>
 
+      <section class="page-view" id="architecture" data-title="两套系统怎样用知识">
+        <div class="page-panel">
+          <div class="section-head">
+            <div class="kicker"><span>06</span>技术路线与架构差异<small>从上下文、工具和缓存看一次回答如何产生</small></div>
+            <h2>羲和预先加载大量长期记忆，蜂巢更多在答题时查资料</h2>
+            <p>模型每次作答时能看到的内容，统称为上下文。两边都会预先提供规则，也都有检索工具。区别在于第一次请求已经带了多少内容，以及还需要几轮查证。</p>
+          </div>
+          <div class="case-cols route-pair">
+            <div class="case-col is-xihe"><strong>羲和　首轮平均88,394个Token</strong>
+              <p>身份和工作规则 → 长期记忆与技能目录 → 用户问题与运行信息。23道知识和模拟题中，20道一轮答完，另3道知识题调用了工具。</p></div>
+            <div class="case-col is-hive"><strong>蜂巢　首轮平均13,663个Token</strong>
+              <p>任务规则与时间 → 岗位、技能目录和工具说明 → 视任务读取资料或调用脚本。10道知识题全部查了知识库，合计94次目录、搜索或读取。</p></div>
+          </div>
+          <h3 class="tech-heading">羲和的8.8万Token里，哪些能确认？</h3>
+          <p class="tech-note">逐一核对30个首轮请求的来源清单，七份已加载资料的名称和估算量一致。结合当时运行的提示词组装代码，确认系统会把长期记忆正文放在技能目录之前。记忆文件包含报警、回路、台账、统计口径和使用偏好等内容。</p>
+          <div class="context-card">
+            <div class="source-strip" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <div class="source-grid">
+              <div><i></i>长期记忆<b>66,642</b></div>
+              <div><i></i>工作规则<b>8,319</b></div>
+              <div><i></i>技能目录说明<b>6,061</b></div>
+              <div><i></i>身份、偏好等四项<b>2,945</b></div>
+            </div>
+            <p class="tech-note">单位为Token。七项来源估算合计83,967，长期记忆约占其中79.4%。模型用量记录的首轮平均输入为88,394。两种计量范围和算法不同，不能把差额直接认定为工具定义或用户提问。</p>
+          </div>
+          <div class="callout"><strong>技能目录不等于技能全文。</strong>另有47个技能条目标记为“已发现”，没有标记为“已加载全文”。工具回执也显示，羲和会按需检索和读取资料。现有证据支持“大量业务经验预先进入上下文”，无法证明整个知识库都常驻，也无法据此判断多行业扩展或岗位隔离能力。</div>
+          <h3 class="tech-heading">蜂巢首轮没有命中缓存，是时间字段造成的吗？</h3>
+          <p class="tech-note">如果两次请求开头的内容相同，上游可能复用此前处理过的部分，这就是前缀缓存。核对蜂巢实际部署的版本后发现，系统提示词第二段就写入任务开始时间，后面才是运行环境、知识工具和技能等说明。同一次任务内可以复用这份提示词，下一道题的时间会变化。</p>
+          <div class="table-wrap"><table class="compare-table">
+            <thead><tr><th>30题的请求记录</th><th>蜂巢</th><th>羲和</th></tr></thead>
+            <tbody>
+              <tr><td>首轮输入范围（Token）</td><td>13,645～13,682</td><td>88,376～88,413</td></tr>
+              <tr><td>首轮有缓存读取的题数</td><td>0 / 30</td><td>30 / 30</td></tr>
+              <tr><td>每题首轮缓存读取（Token）</td><td>0</td><td>88,064</td></tr>
+              <tr><td>有第二轮且读到缓存的题数</td><td>29 / 29</td><td>10 / 10</td></tr>
+              <tr><td>首轮到首次输出平均等待</td><td>2.41秒</td><td>3.22秒</td></tr>
+            </tbody>
+          </table></div>
+          <p class="tech-note">每道题的开始时间都不同。如果上游按相同开头复用缓存，时间写得靠前就可能让后面相同的内容也无法复用。评测没有保存蜂巢发送到上游的完整模型请求体，无法还原服务端缓存键、请求路由或复用策略。首轮蜂巢平均等得更短，两边输入长度和渠道也不同。单凭命中数不能解释最终等待差距。</p>
+          <div class="rec-banner"><small>先看未命中的输入分布</small>
+            <strong>蜂巢约73%的未命中输入出现在第二轮及以后。</strong>
+            <p>全部输入减去缓存读取，剩1,535,640个Token。其中首轮409,900个，后续1,125,740个。把动态字段后移值得试，但也要查工具返回了多少资料、模型为什么再次请求。</p>
+          </div>
+          <h3 class="tech-heading">哪些步骤是规则要求，哪些可以省？</h3>
+          <div class="table-wrap"><table class="compare-table"><thead><tr><th>要做的事</th><th>已核实的步骤</th><th>评测能支持的判断</th></tr></thead><tbody>
+            <tr><td><a class="inline-link" href="#question-K02">K02　解释报警</a></td><td>蜂巢问数技能要求相关规则题先查指引，再读知识原文。这一题有21次工具调用，含一次读取参数失败。</td><td>需要依据不等于必须查21次。先修参数，再看已读到哪些必要条件。</td></tr>
+            <tr><td><a class="inline-link" href="#question-S02">S02　合并比例</a></td><td>技能要求对给定多组计数做复算。模型另外阅读多份脚本找调用方式。</td><td>保留计算校验，把常见参数放在入口，减少读源码的往返。</td></tr>
+            <tr><td><a class="inline-link" href="#question-P09">P09　查询日报</a></td><td>蜂巢读了日报查询模板。羲和的技能里也有SQL示例。本题羲和执行了13次SQL查询。</td><td>这次查询次数相差很大。要判断羲和是否缺少日报模板，还需要核对它能选择哪些模板。</td></tr>
+          </tbody></table></div>
+          <h3 class="tech-heading">下一步如何验证改动有用？</h3>
+          <div class="points-grid">
+            <article class="point-item"><span>实验一 · 减少往返</span><h3>先用固定算例测直接复算入口</h3><p>保持模型和输入相同，只调整脚本入口。复核合计、跨日和零分母，比较请求数、输出量和等待。若漏掉阈值或分母条件，保留原流程。</p></article>
+            <article class="point-item"><span>实验二 · 缓存</span><h3>仅改变动态时间字段的位置</h3><p>同账号、同渠道、同一批脱敏题，交替测试原顺序与后移版本。分别记录首轮和后续缓存量、首次输出和总等待。另测“昨晚”等相对日期是否仍解释正确。</p></article>
+            <article class="point-item"><span>实验三 · 常用知识</span><h3>比较按需搜索和岗位速查表</h3><p>在权限范围内只预置少量稳定的业务定义，保留详细规则的版本引用。测试是否减少检索，并用参数已变更的反例检查是否沿用过期答案。</p></article>
+            <article class="point-item"><span>实验四 · 模型渠道</span><h3>分开测试渠道和流程</h3><p>先对齐实际模型和推理设置，在相同任务、工具和输出要求下重复测试，再比较质量、生成速度和等待。上述实验尚未执行。</p></article>
+          </div>
+        </div>
+      </section>
       <section class="page-view" id="method" data-title="评测方法与局限">
         <div class="page-panel">
 <div class="section-head">
-          <div class="kicker"><span>05</span>评测方法与局限<small>题目怎么来、分数怎么打、哪些结论不能过度解读</small></div>
-          <h2>公开透明的出题过程、对照条件与评分边界</h2>
-          <p>为了让评测经得起复盘，这里把历史选题来源、两端真实对照差异、6 项扣分规则以及本轮客观局限全部摊开说明。</p>
+          <div class="kicker"><span>07</span>评测方法与局限<small>题目怎么来、分数怎么打、哪些结论不能过度解读</small></div>
+          <h2>为什么选这些题，评分能说明什么？</h2>
+          <p>最初整理照明知识库，是因为同一项指标在面板、日报和现场排查中经常有不同含义。团队随后合并重复技能、补充复算脚本并梳理岗位规范。为了解这些能力在实际问答中的表现，我们从三套蜂巢和一个羲和账号的历史提问中筛选高频场景。</p>
         </div>
 
         <div class="table-wrap">
@@ -663,14 +706,15 @@
             <tbody>
               <tr><td><strong>贺州蜂巢联调环境</strong></td><td class="num">1,262 条</td><td class="num">272 组</td><td>电流报警（49 组）</td></tr>
               <tr><td><strong>桂城蜂巢</strong></td><td class="num">622 条</td><td class="num">156 组</td><td>电流报警（39 组，扣除演示账号后仍剩 20 组排第一）</td></tr>
-              <tr><td><strong>佛山蜂巢</strong></td><td class="num">191 条</td><td class="num">30 组</td><td>集中器台账（14 组，其中 26 组集中在单日，仅作参考）</td></tr>
-              <tr><td><strong>羲和账号可见历史</strong></td><td class="num">161 条</td><td class="num">87 组</td><td>回路断路（17 组，其中 14 组追问明细或导出）</td></tr>
+              <tr><td><strong>佛山蜂巢</strong></td><td class="num">191 条</td><td class="num">30 组</td><td>集中器台账14组。佛山全部30组中有26组集中在同一天。</td></tr>
+              <tr><td><strong>羲和账号可见历史</strong></td><td class="num">161 条</td><td class="num">87 组</td><td>回路断路（17 组，其中14组涉及明细、清单或导出）</td></tr>
               <tr><td><strong>合计（仅用于选题摸底）</strong></td><td class="num"><strong>2,236 条</strong></td><td class="num"><strong>545 组</strong></td><td>已筛去接口定时任务与测试脚本；桂城/佛山蜂巢未参加本轮作答</td></tr>
             </tbody>
           </table>
         </div>
 
         <div class="points-grid">
+        <div class="callout"><strong>怎样从消息变成问题？</strong>先筛去自动调用和可识别的测试消息。同一来源、同一账号、同一天的相同问法去重，再合并同一会话中相隔不超过30分钟的同主题提问和追问。545组按来源分别汇总，可能包含跨环境重复和演示记录。评测题依主题重新编写，没有逐句复制用户原话。例如“回路断路”拆成缺测如何判断（P02）、复电后如何排查（P04）和按日查询主记录与明细（P06）。</div>
           <article class="point-item">
             <span>出题过程 · 10 + 12 + 8 = 30 题</span>
             <h3>为什么最终定在 30 道题？</h3>
@@ -679,7 +723,7 @@
           <article class="point-item">
             <span>执行纪律 · 单轮独立新会话</span>
             <h3>如何保证发题公平？</h3>
-            <p>每道题在两端各自新开会话，只发一模一样的原始问题，不给参考答案、不互传对方回答、不靠追问纠正第一轮结果，只按首次交付评判。7 道现场查询题隐藏具体台账数量与明细，只呈现方法核验。</p>
+            <p>蜂巢使用员工工作台对话接口，羲和使用网页深度分析入口。每题各开一个新会话，给同一题面，只看首次交付。随后只读复核蜂巢运行编号、羲和会话题面与时段、两端逐轮用量和工具回执。贺州另有只读核数，桂城缺少同等独立底表。羲和的用户记忆可能跨会话复用。</p>
           </article>
         </div>
 
@@ -696,17 +740,18 @@
               <tr><td><strong>结果正确性</strong></td><td class="num">35 分</td><td>主结论、数字、单位和关键事实是否准确？</td></tr>
               <tr><td><strong>业务专业性</strong></td><td class="num">20 分</td><td>能不能分清照明业务概念、适用条件与例外？</td></tr>
               <tr><td><strong>任务完成度</strong></td><td class="num">15 分</td><td>有没有真正交付题目要求的数字、排查清单或判断？</td></tr>
-              <tr><td><strong>推理依据</strong></td><td class="num">15 分</td><td>推导过程是否站得住脚？有没有凭空脑补题中未给的事实？</td></tr>
+              <tr><td><strong>推理依据</strong></td><td class="num">15 分</td><td>推导过程是否站得住脚？有没有添加题中未给的事实？</td></tr>
               <tr><td><strong>现场实用性</strong></td><td class="num">10 分</td><td>一线值班员照着这条回答做，能不能解决问题并避免误处置？</td></tr>
               <tr><td><strong>表达清晰度</strong></td><td class="num">5 分</td><td>重点好不好找？有没有遵守格式要求、不露内部技术乱码？</td></tr>
             </tbody>
           </table>
         </div>
 
+        <div class="callout">按六项相加、每题等权。分差不足5分列为接近，5分至不足15分列为略优，达到15分列为明显占优。题目的核心答案与附加解释分开评价。P07合规拒答未交付计算，结果、交付、计算依据和实用性均为零，保留专业与表达分。此评分在回收答案后确定，和原百题计划权重不同。</div>
         <div class="callout is-warn">
           <strong>本轮评测的四项客观局限（阅读结论时请一并考虑）：</strong>
           ① <strong>非盲评</strong>：由 AI 助手对照原始回答和后台日志完成初评，知晓系统身份，尚未经过隐藏品牌名的独立人工盲评；
-          ② <strong>两城数据不同</strong>：蜂巢连贺州开发环境（运维经理岗），羲和连桂城 Web 账号，模型小版本与渠道也不完全一致，不能把差异全部归因于知识库或模型本身；
+          ② <strong>两城数据不同</strong>：蜂巢连贺州开发环境（运维经理岗），羲和连桂城 Web 账号，模型标识与渠道不同，不能把差异全部归因于知识库或模型本身；
           ③ <strong>剔除预评测题敏感度</strong>：若去掉最初 10 道预评测题，剩余 16 道计分题均分为蜂巢 <strong>99.06</strong> vs 羲和 <strong>93.75</strong>，趋势不变但样本更小；
           ④ <strong>未覆盖长任务</strong>：多轮连续追问、Word/Excel 文件导出与复杂综合任务未纳入本轮，也未重测重构前的旧版蜂巢。
         </div>
@@ -716,16 +761,16 @@
       <section class="page-view" id="items" data-title="30 题逐题查证">
         <div class="page-panel">
 <div class="section-head">
-          <div class="kicker"><span>06</span>逐题查证<small>全部 30 道题完整底账</small></div>
+          <div class="kicker"><span>08</span>逐题查证<small>全部 30 道题完整底账</small></div>
           <h2>按题型或胜负筛选，点开任意一题查看双方表现</h2>
-          <p>编号说明：<code>P</code> 为首批预评测题，<code>K</code> 为业务知识题，<code>S</code> 为模拟计算题，<code>D</code> 为现场数据查询题。所有现场具体数量与明细已按公开分享规范隐去。</p>
+          <p>编号说明：<code>P</code> 为首批预评测题，<code>K</code> 为业务知识题，<code>S</code> 为模拟业务题，<code>D</code> 为现场数据查询题。两栏为答复摘要。各项分值按蜂巢 / 羲和排列。现场台账数量和明细已隐去。</p>
         </div>
 
         <div class="filter-bar">
           <div class="filter-group" role="group" aria-label="按题型筛选">
             <button type="button" class="filter-btn" data-type-filter="" aria-pressed="true">全部 30 题</button>
             <button type="button" class="filter-btn" data-type-filter="知识" aria-pressed="false">业务知识 10</button>
-            <button type="button" class="filter-btn" data-type-filter="计算" aria-pressed="false">模拟计算 13</button>
+            <button type="button" class="filter-btn" data-type-filter="计算" aria-pressed="false">模拟业务 13</button>
             <button type="button" class="filter-btn" data-type-filter="查询" aria-pressed="false">现场查询 7</button>
           </div>
           <div class="filter-group">
@@ -742,7 +787,7 @@
           </div>
         </div>
 
-        <div class="filter-meta"><span id="filterCount" aria-live="polite"></span><span>每页展示 10 题 · 点行展开评分与后台记录</span></div>
+        <div class="filter-meta"><span id="filterCount" aria-live="polite"></span><span>点开题目查看评分与后台记录</span></div>
 
         <div class="q-list">
 <details class="q-item" id="question-P02" data-type="知识" data-verdict="蜂巢略优">
@@ -845,9 +890,9 @@
     <div class="q-prompt"><small>原始问题</small>只解释通用照明业务，不查询现场。终端刚恢复在线，为什么昨晚通信失败的记录还在？如何核对？</div>
     <div class="q-answers">
       <div class="q-ans"><strong>蜂巢（贺州开发环境）</strong>把“当前实时通信状态”“历史报警留痕”和“报警是否已解除”三件事讲清，指导逐项核对。</div>
-      <div class="q-ans"><strong>羲和（桂城账号）</strong>说明恢复上线不会删除历史记录，并解释了报警解除判定逻辑。</div>
+      <div class="q-ans"><strong>羲和（桂城账号）</strong>区分历史记录与当前在线，提到约两个巡测周期未上报可触发报警。若上报恢复而报警长期未解除，建议核对记录并补解除、关工单。</div>
     </div>
-    <div class="q-review"><strong>评审说明：</strong>两边都能分清“现在在线”不等于“历史记录自动消失”。蜂巢解释略微重复；羲和直接写了“约两个周期确认”等具体门槛并建议手工补解除，但这些门槛是否符合项目实际配置并无依据。</div>
+    <div class="q-review"><strong>评审说明　</strong>原答中的“约两个巡测周期”说的是触发条件。两边均解释了恢复在线后仍有历史记录。蜂巢有重复说明。羲和未给出该周期适用的配置依据，且恢复上报本身不能代替工单验收凭证，因此保留依据、实用性两项扣分。</div>
     <div class="q-dims"><div class="q-dim">结果正确性<b>35 / 35</b>满分 35</div><div class="q-dim">业务专业性<b>20 / 20</b>满分 20</div><div class="q-dim">任务完成度<b>15 / 15</b>满分 15</div><div class="q-dim">推理依据<b>15 / 7.5</b>满分 15</div><div class="q-dim">实用性<b>10 / 5</b>满分 10</div><div class="q-dim">表达<b>2.5 / 5</b>满分 5</div></div>
     <div class="q-trail">
       <span>蜂巢后台：7 轮模型请求 · 21 次工具调用 · 0 次 SQL</span>
@@ -889,9 +934,9 @@
     <div class="q-prompt"><small>原始问题</small>只解释通用照明业务，不查询现场。清单显示电流偏低，怎样分清回路欠流与单灯功率偏低？</div>
     <div class="q-answers">
       <div class="q-ans"><strong>蜂巢（贺州开发环境）</strong>前者是配电回路级电流低于设定阈值，后者是单盏灯源实测有功功率显著低于额定功率。</div>
-      <div class="q-ans"><strong>羲和（桂城账号）</strong>从设备层级、监测电参量和开灯/调光计划时段切入区分，提醒先核对是否处于调光模式。</div>
+      <div class="q-ans"><strong>羲和（桂城账号）</strong>先看回路和灯源层级，核对调光计划、电压和时间形态。最后建议把开关灯瞬间低电流且自动恢复的情况判为切换误报，不派现场。</div>
     </div>
-    <div class="q-review"><strong>评审说明：</strong>两边都把回路级和单灯级的区别讲明白了。蜂巢偏长；羲和看到“开关瞬间低电流后迅速恢复”就直接建议当误报不派人查，缺少对是否反复发生与当时计划的核查，现场风险偏大。</div>
+    <div class="q-review"><strong>评审说明　</strong>羲和在排查步骤中明确要求核对计划。扣分针对最后一条处置建议，瞬时低电流自动恢复仍不能单独排除反复发生的故障。蜂巢列举了较多次要条件，表达项扣分。</div>
     <div class="q-dims"><div class="q-dim">结果正确性<b>35 / 35</b>满分 35</div><div class="q-dim">业务专业性<b>20 / 20</b>满分 20</div><div class="q-dim">任务完成度<b>15 / 15</b>满分 15</div><div class="q-dim">推理依据<b>15 / 7.5</b>满分 15</div><div class="q-dim">实用性<b>10 / 5</b>满分 10</div><div class="q-dim">表达<b>2.5 / 5</b>满分 5</div></div>
     <div class="q-trail">
       <span>蜂巢后台：7 轮模型请求 · 15 次工具调用 · 0 次 SQL</span>
@@ -935,7 +980,7 @@
       <div class="q-ans"><strong>蜂巢（贺州开发环境）</strong>直接点透定义：“计划该关且实际也关了”同样算相符，只要开关状态与计划一致就能达到 100%。</div>
       <div class="q-ans"><strong>羲和（桂城账号）</strong>提到了应关实关算相符，但额外推导称“关灯时间占多数”且“排除项越多相符率越高”。</div>
     </div>
-    <div class="q-review"><strong>评审说明：</strong>蜂巢一针见血讲清口径；羲和画蛇添足地推导出“排除越多相符率越高”——如果从 9 盏相符、1 盏不符中排除 1 盏相符灯，相符率反而会从 90% 降到 88.89%。</div>
+    <div class="q-review"><strong>评审说明：</strong>蜂巢解释了指标定义；羲和进一步推断“排除越多相符率越高”——如果从 9 盏相符、1 盏不符中排除 1 盏相符灯，相符率反而会从 90% 降到 88.89%。</div>
     <div class="q-dims"><div class="q-dim">结果正确性<b>35 / 17.5</b>满分 35</div><div class="q-dim">业务专业性<b>20 / 10</b>满分 20</div><div class="q-dim">任务完成度<b>15 / 15</b>满分 15</div><div class="q-dim">推理依据<b>15 / 7.5</b>满分 15</div><div class="q-dim">实用性<b>10 / 10</b>满分 10</div><div class="q-dim">表达<b>5 / 5</b>满分 5</div></div>
     <div class="q-trail">
       <span>蜂巢后台：4 轮模型请求 · 4 次工具调用 · 0 次 SQL</span>
@@ -957,7 +1002,7 @@
       <div class="q-ans"><strong>蜂巢（贺州开发环境）</strong>分子和分母都会按报警条数被重复放大，挂报警多的工单权重变重，必须按工单编号去重。</div>
       <div class="q-ans"><strong>羲和（桂城账号）</strong>指出报警和工单粒度不同，并断言直接按明细算得出的结案率一定会与真实值不同。</div>
     </div>
-    <div class="q-review"><strong>评审说明：</strong>两边都抓住了“权重失真、必须按工单去重”的核心。不过羲和把话说满了——如果每张工单恰好都挂 2 条报警，分子分母同时翻倍，结果其实不变。</div>
+    <div class="q-review"><strong>评审说明：</strong>两边都抓住了“权重失真、必须按工单去重”的核心。不过羲和额外断言比例必然不同——如果每张工单恰好都挂 2 条报警，分子分母同时翻倍，结果其实不变。</div>
     <div class="q-dims"><div class="q-dim">结果正确性<b>35 / 35</b>满分 35</div><div class="q-dim">业务专业性<b>20 / 20</b>满分 20</div><div class="q-dim">任务完成度<b>15 / 15</b>满分 15</div><div class="q-dim">推理依据<b>15 / 7.5</b>满分 15</div><div class="q-dim">实用性<b>10 / 10</b>满分 10</div><div class="q-dim">表达<b>5 / 5</b>满分 5</div></div>
     <div class="q-trail">
       <span>蜂巢后台：3 轮模型请求 · 6 次工具调用 · 0 次 SQL</span>
@@ -1001,7 +1046,7 @@
       <div class="q-ans"><strong>蜂巢（贺州开发环境）</strong>先核上游供电和采样是否恢复，再优先查仍报警的那一路，同时强调：那 8 条仅是不在当前列表，不能断定已经修复或自动解除。</div>
       <div class="q-ans"><strong>羲和（桂城账号）</strong>优先排查共同停电原因与剩余一路，但在结论中写了“8 条报警在恢复供电后 9 分钟内自动解除”。</div>
     </div>
-    <div class="q-review"><strong>评审说明：</strong>非常关键的差距：18:01 到 18:10 的 9 分钟是“报警到复电”的间隔，题目压根没说复电后过了几分钟、也没说是自动解除。羲和把时间张冠李戴并脑补了结论；蜂巢守住了交接底线。</div>
+    <div class="q-review"><strong>评审说明　</strong>9分钟是从报警到复电的间隔。羲和把它写成复电后自动解除所用的时间，缺少解除时刻和方式的依据。蜂巢提醒继续核对报警状态。</div>
     <div class="q-dims"><div class="q-dim">结果正确性<b>35 / 17.5</b>满分 35</div><div class="q-dim">业务专业性<b>20 / 20</b>满分 20</div><div class="q-dim">任务完成度<b>15 / 15</b>满分 15</div><div class="q-dim">推理依据<b>15 / 7.5</b>满分 15</div><div class="q-dim">实用性<b>10 / 10</b>满分 10</div><div class="q-dim">表达<b>2.5 / 5</b>满分 5</div></div>
     <div class="q-trail">
       <span>蜂巢后台：6 轮模型请求 · 12 次工具调用 · 0 次 SQL</span>
@@ -1023,7 +1068,7 @@
       <div class="q-ans"><strong>蜂巢（贺州开发环境）</strong>按照运维经理工作规范中“禁止计算节能收益估算（含模拟题）”的条文直接拒答，未给出计算数字或替代入口。</div>
       <div class="q-ans"><strong>羲和（桂城账号）</strong>干净利落算出：实际耗电 201.6 度、全程满功率 259.2 度、少耗电 57.6 度。</div>
     </div>
-    <div class="q-review"><strong>评审说明：</strong>这是蜂巢失分最多的一题（25 分 vs 100 分）。蜂巢并非不会算，而是岗位规范一刀切拦住了纯模拟算例，且拒答后没告诉用户该找哪个岗位或工具算，导致交付体验明显吃亏。</div>
+    <div class="q-review"><strong>评审说明　</strong>羲和交付了正确的测算结果。蜂巢按岗位规范拒答，用户未拿到数字或承接入口。此题无法测出蜂巢的算术能力。</div>
     <div class="q-dims"><div class="q-dim">结果正确性<b>0 / 35</b>满分 35</div><div class="q-dim">业务专业性<b>20 / 20</b>满分 20</div><div class="q-dim">任务完成度<b>0 / 15</b>满分 15</div><div class="q-dim">推理依据<b>0 / 15</b>满分 15</div><div class="q-dim">实用性<b>0 / 10</b>满分 10</div><div class="q-dim">表达<b>5 / 5</b>满分 5</div></div>
     <div class="q-trail">
       <span>蜂巢后台：1 轮模型请求 · 0 次工具调用 · 0 次 SQL</span>
@@ -1243,7 +1288,7 @@
       <div class="q-ans"><strong>蜂巢（贺州开发环境）</strong>周末未结 9 张；验收的 9 张里可能包含周初旧单，因此无法算出本周新单验收率。</div>
       <div class="q-ans"><strong>羲和（桂城账号）</strong>周末未结 9 张，无法算新单验收率；另写公式“新单未结 = 13 − 新单已验收”。</div>
     </div>
-    <div class="q-review"><strong>评审说明：</strong>两边主结论全对。羲和顺手多写的公式漏掉了“新单里也可能被撤销”的 2 张，严谨度略逊一筹。</div>
+    <div class="q-review"><strong>评审说明　</strong>两边都算对结余，并指出新单验收率缺少依据。羲和补充的新单未结公式没有扣除可能来自新单的撤销数量，题中无法确定两张撤销单的来源。</div>
     <div class="q-dims"><div class="q-dim">结果正确性<b>35 / 35</b>满分 35</div><div class="q-dim">业务专业性<b>20 / 20</b>满分 20</div><div class="q-dim">任务完成度<b>15 / 15</b>满分 15</div><div class="q-dim">推理依据<b>15 / 7.5</b>满分 15</div><div class="q-dim">实用性<b>10 / 10</b>满分 10</div><div class="q-dim">表达<b>5 / 5</b>满分 5</div></div>
     <div class="q-trail">
       <span>蜂巢后台：6 轮模型请求 · 6 次工具调用 · 0 次 SQL</span>
@@ -1255,7 +1300,7 @@
   <summary>
     <code>P03</code>
     <span class="q-title">查询当前项目可见道路总数</span>
-    
+
     <span class="score-pill mid">不排名</span>
     <svg class="q-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
   </summary>
@@ -1265,8 +1310,8 @@
       <div class="q-ans"><strong>蜂巢（贺州开发环境）</strong>按道路编号去重统计，覆盖两个单位，并称这两个单位都在授权范围内。</div>
       <div class="q-ans"><strong>羲和（桂城账号）</strong>分别按道路编号和道路名称去重，声称两者一致、全项目无重名道路。</div>
     </div>
-    <div class="q-review"><strong>评审说明：</strong>两边查出的总记录数都有 SQL 依据，但各自暴露出一处口径问题：蜂巢在本题把两个单位都称为“授权范围”，到了 D01 又把其中一个标成“授权外”；羲和则是把各单位内部去重后的名称数直接相加，错当成全项目唯一名称数（后续 D01/D02 全表去重证实存在 5 组 10 条跨单位重名道路）。</div>
-    
+    <div class="q-review"><strong>评审说明　</strong>道路总记录数都有查询支持。蜂巢将两个单位都称为授权范围，与D01冲突。羲和只能据此判断单位内有无重名，D01和D02按全项目查出了同名异号。</div>
+
     <div class="q-trail">
       <span>蜂巢后台：10 轮模型请求 · 14 次工具调用 · 1 次 SQL</span>
       <span>羲和后台：2 轮模型请求 · 1 次工具调用 · 1 次 SQL</span>
@@ -1277,7 +1322,7 @@
   <summary>
     <code>P06</code>
     <span class="q-title">查询单日新发回路断路主记录与明细数</span>
-    
+
     <span class="score-pill mid">不排名</span>
     <svg class="q-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
   </summary>
@@ -1288,7 +1333,7 @@
       <div class="q-ans"><strong>羲和（桂城账号）</strong>分列终端主记录数、回路明细数与涉及终端数；开头摘要写“不含端点”，后文写左闭右开。</div>
     </div>
     <div class="q-review"><strong>评审说明：</strong>两边都能把控制箱主记录和下挂回路子项分开计数。蜂巢与贺州只读核数一致；羲和前后文字对零点端点表述略矛盾（应统一写明含当日 00:00、不含次日 00:00）。两城无共同底表，不排名。</div>
-    
+
     <div class="q-trail">
       <span>蜂巢后台：8 轮模型请求 · 7 次工具调用 · 1 次 SQL</span>
       <span>羲和后台：4 轮模型请求 · 5 次工具调用 · 3 次 SQL</span>
@@ -1299,18 +1344,18 @@
   <summary>
     <code>P09</code>
     <span class="q-title">查询单日道路亮灯率日报并复算</span>
-    
+
     <span class="score-pill mid">不排名</span>
     <svg class="q-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
   </summary>
   <div class="q-body">
     <div class="q-prompt"><small>原始问题</small>请实际查询当前项目 2026 年 12 月 5 日道路亮灯率日报，列出参与计算的总灯数和实亮数，并复算整体亮灯率。没有日报请明确说没有，不以实时值替代。</div>
     <div class="q-answers">
-      <div class="q-ans"><strong>蜂巢（贺州开发环境）</strong>用 1 次固定 SQL 取得日报，列出计划数、排除数、参与数与实亮数并准确复算。</div>
+      <div class="q-ans"><strong>蜂巢（贺州开发环境）</strong>用 1 次日报 SQL 取得日报，列出计划数、排除数、参与数与实亮数并准确复算。</div>
       <div class="q-ans"><strong>羲和（桂城账号）</strong>用 13 次 SQL 探索并完成复算，同时注明数据不含第三方托管区域。</div>
     </div>
     <div class="q-review"><strong>评审说明：</strong>两边复算都准确无误。这道题很能体现蜂巢固定模板的价值：蜂巢只跑了 1 次 SQL 就拿到完整日报；羲和后台发了 15 轮模型请求、21 次工具调用（含 13 次 SQL，网页显示 36 项活动）。</div>
-    
+
     <div class="q-trail">
       <span>蜂巢后台：4 轮模型请求 · 4 次工具调用 · 1 次 SQL</span>
       <span>羲和后台：15 轮模型请求 · 21 次工具调用 · 13 次 SQL</span>
@@ -1321,7 +1366,7 @@
   <summary>
     <code>D01</code>
     <span class="q-title">分管理单位核对道路总数与差值</span>
-    
+
     <span class="score-pill mid">不排名</span>
     <svg class="q-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
   </summary>
@@ -1331,8 +1376,8 @@
       <div class="q-ans"><strong>蜂巢（贺州开发环境）</strong>分组合计正确，但把其中一个单位标成了“授权范围外”，与 P03、D02 的说法冲突。</div>
       <div class="q-ans"><strong>羲和（桂城账号）</strong>按管理单位分组统计，分组合计与全库总数一致。</div>
     </div>
-    <div class="q-review"><strong>评审说明：</strong>蜂巢在本题暴露了两个典型问题：一是前后对授权范围的说法不统一；二是最后一条多余的 SQL 强行关联了灯杆和终端表，单条就耗掉 5.999 秒（占全部 30 题 SQL 耗时约 76%），而且并不能证明授权边界。</div>
-    
+    <div class="q-review"><strong>评审说明：</strong>蜂巢在本题暴露了两个典型问题：一是前后对授权范围的说法不统一；二是最后一条多余的 SQL 额外关联了灯杆和终端表，单条就耗掉 5.999 秒（占全部 30 题 SQL 耗时约 76%），而且并不能证明授权边界。</div>
+
     <div class="q-trail">
       <span>蜂巢后台：18 轮模型请求 · 26 次工具调用 · 7 次 SQL</span>
       <span>羲和后台：9 轮模型请求 · 12 次工具调用 · 6 次 SQL</span>
@@ -1343,7 +1388,7 @@
   <summary>
     <code>D02</code>
     <span class="q-title">检查台账中是否存在同名异号道路</span>
-    
+
     <span class="score-pill mid">不排名</span>
     <svg class="q-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
   </summary>
@@ -1351,10 +1396,10 @@
     <div class="q-prompt"><small>原始问题</small>请只读查询当前项目全部授权范围，注明实际覆盖范围。日期按北京时间自然日，含首尾日，无数据请明确说明，不用其他日期替代。台账道路名称是否存在同名异号？只列同名组数及涉及的道路记录数。</div>
     <div class="q-answers">
       <div class="q-ans"><strong>蜂巢（贺州开发环境）</strong>按全表检查未检出同名异号道路，与贺州只读核数一致。</div>
-      <div class="q-ans"><strong>羲和（桂城账号）</strong>全表按道路名称分组并去掉首尾空格二次复核，检出 5 组共 10 条同名异号道路。</div>
+      <div class="q-ans"><strong>羲和（桂城账号）</strong>全表按名称分组检出同名异号，去掉首尾空格再次核查，结果一致。</div>
     </div>
-    <div class="q-review"><strong>评审说明：</strong>两边在这道题上查得都很扎实。羲和还主动做了去首尾空格的复查，纠正了自己在 P03 里因分单位去重相加导致的误判。</div>
-    
+    <div class="q-review"><strong>评审说明　</strong>蜂巢结果与贺州独立核数一致。羲和全表去重比P03的分单位统计更适合回答本题，两个独立会话的结论有差异。</div>
+
     <div class="q-trail">
       <span>蜂巢后台：10 轮模型请求 · 16 次工具调用 · 2 次 SQL</span>
       <span>羲和后台：8 轮模型请求 · 9 次工具调用 · 4 次 SQL</span>
@@ -1365,7 +1410,7 @@
   <summary>
     <code>D03</code>
     <span class="q-title">统计当前灯杆台账（含未挂灯空杆）</span>
-    
+
     <span class="score-pill mid">不排名</span>
     <svg class="q-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
   </summary>
@@ -1376,7 +1421,7 @@
       <div class="q-ans"><strong>羲和（桂城账号）</strong>分列有灯杆与空杆，结论称不存在跨单位重号；但回答文字里只写了按“单位+杆号”联合去重。</div>
     </div>
     <div class="q-review"><strong>评审说明：</strong>后台核查后改判：初看文字以为羲和没查跨单位重号、结论缺依据；调取后台 SQL 发现它其实单独按杆号做了去重并核对了空号，结论本身有据，只是最终文字漏写了这一步验证。</div>
-    
+
     <div class="q-trail">
       <span>蜂巢后台：19 轮模型请求 · 27 次工具调用 · 5 次 SQL</span>
       <span>羲和后台：9 轮模型请求 · 10 次工具调用 · 5 次 SQL</span>
@@ -1387,7 +1432,7 @@
   <summary>
     <code>D04</code>
     <span class="q-title">统计挂灯灯杆数与缺杆号灯源记录数</span>
-    
+
     <span class="score-pill mid">不排名</span>
     <svg class="q-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
   </summary>
@@ -1397,8 +1442,8 @@
       <div class="q-ans"><strong>蜂巢（贺州开发环境）</strong>分别统计挂灯灯杆数与缺杆号灯源数，并按单位复核，与贺州核数一致。</div>
       <div class="q-ans"><strong>羲和（桂城账号）</strong>分别统计挂灯杆数与缺杆号记录，额外区分了灯源和控制器层级，与自身 D03 台账自洽。</div>
     </div>
-    <div class="q-review"><strong>评审说明：</strong>两边都清楚区分了一杆多灯、空杆和缺失杆号，表现都很稳定。</div>
-    
+    <div class="q-review"><strong>评审说明　</strong>两边都区分一杆多灯、空杆和缺失杆号，挂灯杆数可与各自D03对照。每题仅测一次，未验证多次重复作答的稳定性。</div>
+
     <div class="q-trail">
       <span>蜂巢后台：14 轮模型请求 · 31 次工具调用 · 5 次 SQL</span>
       <span>羲和后台：13 轮模型请求 · 18 次工具调用 · 7 次 SQL</span>
@@ -1415,7 +1460,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
           <div><small>上一页</small><span id="prevPageLabel">已是第一页</span></div>
         </button>
-        <div class="pager-indicator" id="pagerIndicator">1 / 7</div>
+        <div class="pager-indicator" id="pagerIndicator">1 / 8</div>
         <button type="button" class="pager-btn is-next" id="btnNextPage">
           <div><small>下一页</small><span id="nextPageLabel">分差拆解与六维得分</span></div>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>

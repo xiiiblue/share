@@ -51,8 +51,8 @@
       nextLabel.textContent = safeIdx < pages.length - 1 ? pages[safeIdx + 1].dataset.title : '已是最后一页';
     }
 
-    if (updateHash && location.hash !== `#${activeId}` && !location.hash.startsWith('#question-')) {
-      history.replaceState(null, '', `#${activeId}`);
+    if (updateHash && location.hash !== `#${activeId}`) {
+      history.pushState(null, '', `#${activeId}`);
     }
     closeMobileNav();
     if (scrollTop) {
@@ -64,19 +64,6 @@
     }
   }
 
-  navLinks.forEach((link, i) => {
-    link.addEventListener('click', e => {
-      e.preventDefault();
-      if (allMode) {
-        pages[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
-        showPage(i, { scrollTop: false, updateHash: true });
-      } else {
-        history.replaceState(null, '', `#${pages[i].id}`);
-        showPage(i, { scrollTop: true, updateHash: false });
-      }
-    });
-  });
-
   if (prevBtn) prevBtn.addEventListener('click', () => showPage(currentPageIdx - 1));
   if (nextBtn) nextBtn.addEventListener('click', () => showPage(currentPageIdx + 1));
 
@@ -86,7 +73,19 @@
       document.body.classList.toggle('mode-all', allMode);
       modeToggle.setAttribute('aria-pressed', String(allMode));
       modeToggle.textContent = allMode ? '切回分页阅读' : '整页连读';
-      if (!allMode) showPage(currentPageIdx, { scrollTop: true, updateHash: false });
+      if (allMode) {
+        resetFilters();
+      } else {
+        const current = pages.filter(el => el.getBoundingClientRect().top <= 120).pop();
+        if (current) currentPageIdx = pages.indexOf(current);
+      }
+      const target = document.getElementById(location.hash.slice(1));
+      if (pages[currentPageIdx].contains(target) && target?.matches('details.q-item')) {
+        navigateToHash(location.hash);
+      } else {
+        renderQuestions();
+        showPage(currentPageIdx);
+      }
     });
   }
 
@@ -132,7 +131,7 @@
     const totalPages = Math.max(1, Math.ceil(matchedItems.length / PAGE_SIZE));
     if (qPage > totalPages) qPage = totalPages;
     subPager.replaceChildren();
-    if (totalPages <= 1) return;
+    if (allMode || totalPages <= 1) return;
 
     const addBtn = (label, targetPage, { disabled = false, current = false } = {}) => {
       const b = document.createElement('button');
@@ -142,6 +141,7 @@
       if (current) b.className = 'is-current';
       b.addEventListener('click', () => {
         qPage = targetPage;
+        if (location.hash.startsWith('#question-')) history.replaceState(null, '', '#items');
         renderQuestions();
         document.getElementById('items')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
@@ -161,21 +161,36 @@
     if (qPage > totalPages) qPage = totalPages;
     const start = (qPage - 1) * PAGE_SIZE;
     const end = start + PAGE_SIZE;
-    const visibleSet = new Set(matchedItems.slice(start, end));
+    const visibleSet = new Set(allMode ? matchedItems : matchedItems.slice(start, end));
 
     for (const item of items) {
       item.hidden = !visibleSet.has(item);
     }
     if (countEl) {
-      if (total === 0) {
+      if (allMode && total) {
+        countEl.textContent = '连读模式 · 共显示 ' + total + ' 题';
+      } else if (total === 0) {
         countEl.textContent = '当前筛选条件下暂无匹配题目';
       } else {
         const shownTo = Math.min(end, total);
         countEl.textContent = `共匹配 ${total} 题，当前显示第 ${start + 1}–${shownTo} 题（第 ${qPage}/${totalPages} 页）`;
       }
     }
-    if (toggleBtn) toggleBtn.textContent = '展开本页全部';
+    syncToggle();
     renderSubPager();
+  }
+
+  function syncToggle() {
+    const visible = items.filter(i => !i.hidden);
+    toggleBtn.disabled = !visible.length;
+    toggleBtn.textContent = (visible.length && visible.every(i => i.open) ? '收起' : '展开') + (allMode ? '全部匹配题' : '本页全部');
+  }
+  items.forEach(item => item.addEventListener('toggle', syncToggle));
+
+  function resetFilters() {
+    if (verdictSel) verdictSel.value = '';
+    typeBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0)));
+    applyFilter({ resetPage: false });
   }
 
   function applyFilter({ resetPage = true } = {}) {
@@ -186,7 +201,12 @@
       (!typeVal || item.dataset.type === typeVal) &&
       (!verdictVal || item.dataset.verdict === verdictVal)
     );
-    if (resetPage) qPage = 1;
+    if (resetPage) {
+      qPage = 1;
+      if (!allMode && location.hash.startsWith('#question-') && pages[currentPageIdx]?.id === 'items') {
+        history.replaceState(null, '', '#items');
+      }
+    }
     renderQuestions();
   }
 
@@ -199,16 +219,18 @@
   if (verdictSel) verdictSel.addEventListener('change', () => applyFilter({ resetPage: true }));
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
-      const open = toggleBtn.textContent === '展开本页全部';
+      const open = items.some(i => !i.hidden && !i.open);
       items.filter(i => !i.hidden).forEach(i => { i.open = open; });
-      toggleBtn.textContent = open ? '收起本页全部' : '展开本页全部';
+      syncToggle();
     });
   }
   applyFilter({ resetPage: true });
 
   // 跨页锚点跳转（既支持 #cases / #actions 等章节页，也支持 #question-P04 直达对应子页并展开）
   function navigateToHash(rawHash, { smooth = true } = {}) {
-    const id = (rawHash || '').replace(/^#/, '');
+    const key = (rawHash || '').replace(/^#/, '');
+    const aliases = new Map(Object.entries({ read:'summary', why:'method', fix:'actions', source:'method', time:'backend', top:'overview' }));
+    const id = aliases.get(key) || key;
     if (!id) {
       showPage(0, { scrollTop: false, updateHash: false });
       return;
@@ -222,9 +244,7 @@
     if (target && target.matches('details.q-item')) {
       const itemsPageIdx = pages.findIndex(p => p.id === 'items');
       if (itemsPageIdx >= 0) showPage(itemsPageIdx, { scrollTop: false, updateHash: false });
-      if (verdictSel) verdictSel.value = '';
-      typeBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0)));
-      applyFilter({ resetPage: false });
+      resetFilters();
       const pos = matchedItems.indexOf(target);
       if (pos >= 0) {
         qPage = Math.floor(pos / PAGE_SIZE) + 1;
@@ -237,17 +257,31 @@
 
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const href = a.getAttribute('href');
     if (!href || href === '#') return;
     e.preventDefault();
-    history.replaceState(null, '', href);
+    if (location.hash !== href) history.pushState(null, '', href);
     navigateToHash(href, { smooth: true });
   });
 
   window.addEventListener('hashchange', () => navigateToHash(location.hash, { smooth: true }));
   navigateToHash(location.hash, { smooth: false });
 
+  const speed = document.getElementById('tps');
+  // 每对数是该题扣除生成时间后的毫秒数、模型各轮合计输出Token。
+  const samples = [[13115,2513],[23637,2261],[19831,4545],[12396,7541],[17695,5589],[13877,4467],[3676,457],[15510,8247],[9837,2003],[14142,2487],[10601,3869],[12956,1564],[71748,17616],[19369,10035],[15283,3274],[21805,6403],[16980,3653],[11711,3936],[44535,12449],[27956,10562],[23138,3090],[35780,11060],[17168,3488],[12272,1510],[9760,3305],[14463,1849],[9600,1222],[13817,3067],[11403,2836],[14176,4509]];
+  function estimate() {
+    const times = samples.map(([rest, output]) => rest / 1000 + output / speed.value).sort((a,b) => a-b);
+    const mid = times.length / 2;
+    document.getElementById('rate').textContent = speed.value;
+    document.getElementById('waitTime').textContent = ((times[mid-1]+times[mid])/2).toFixed(2) + '秒';
+  }
+  speed.addEventListener('input', estimate);
+  estimate();
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMobileNav();
+  });
   // 打印前临时展开全部 30 题
   let savedPrint = [];
   window.addEventListener('beforeprint', () => {
