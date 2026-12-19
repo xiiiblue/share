@@ -82,7 +82,7 @@
             <div class="exec-thesis-label">Executive Summary · 一分钟看懂结论</div>
             <h2>结论：各有所长，优先保留蜂巢严谨性并补齐交付效率</h2>
             <p><strong>1. 日常值班与故障交接</strong>：优先用蜂巢。面对“停电复电后报警消失”“关灯时段相符率”等容易误判的场景，蜂巢守住了证据底线，不会替现场脑补解除时间。</p>
-            <p><strong>2. 纯模拟计算与日常问答</strong>：两边准确度相当，但羲和一轮直出、回复简洁（中位等待 12.55 秒）；蜂巢因规范拦截了一道模拟节电题且简单题流程偏重（中位等待 51.15 秒），体验上吃了亏。</p>
+            <p><strong>2. 纯模拟计算与日常问答</strong>：两边准确度相当，但羲和靠 8.8 万静态前缀缓存实现 1 轮直出（中位等待 12.55 秒）；蜂巢在简单题上被多步流程和 0% 跨会话首轮缓存拖慢（中位等待 51.15 秒，详见 <a class="inline-link" href="#backend">第 05 页深度拆解 →</a>）。</p>
             <p><strong>3. 现场数据填报</strong>：两边在道路统计范围或跨单位去重上各自暴露过一处口径漏洞，把数字填进正式报表前都必须先核清统计范围。</p>
           </div>
           <div class="exec-metrics">
@@ -457,20 +457,136 @@
 
       <section class="page-view" id="backend" data-title="后台速度与调用实测">
         <div class="page-panel">
-<div class="section-head">
-          <div class="kicker"><span>04</span>后台执行实测<small>为什么羲和更快，蜂巢步子更重？</small></div>
-          <h2>调齐 298 次模型请求与 404 次工具调用，看清速度差距的真相</h2>
-          <p>本次评测未把响应耗时计入质量分，但只读核查双方后台日志后，清楚看到了速度、缓存命中与工具策略的差异。下面这组数据对优化蜂巢极具参考价值。</p>
+        <div class="section-head">
+          <div class="kicker"><span>05</span>后台速度与调用深度拆解<small>为什么慢了 4 倍，工具多了近 4 倍？</small></div>
+          <h2>调齐 298 次模型请求与 404 次工具调用，看清速度差距的真正病根</h2>
+          <p>客户端中位等待 <strong>51.15 秒 vs 12.55 秒</strong>（约 4 倍）、工具调用 <strong>321 次 vs 83 次</strong>（约 3.9 倍），很多人第一直觉以为是“工具执行太慢”。但把 30 题后台网关账单精确拆开后，真相恰恰相反。</p>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3>30 题累计耗时拆账：蜂巢多出的 1,307 秒到底花在哪？（2,081.4s vs 774.4s）</h3>
+            <div class="chart-legend">
+              <span><i class="hive" aria-hidden="true"></i>蜂巢累计</span>
+              <span><i class="xihe" aria-hidden="true"></i>羲和累计</span>
+            </div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label"><strong>Token 生成耗时</strong><small>占总差距 85.1%</small></div>
+            <div class="bar-tracks">
+              <div class="bar-track"><div class="bar-fill hive" style="width:100%"></div></div>
+              <div class="bar-track"><div class="bar-fill xihe" style="width:27.0%"></div></div>
+            </div>
+            <div class="bar-nums">蜂巢 <b>1,523.2s</b><br>羲和 <b>411.5s</b></div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label"><strong>首字等待 TTFT</strong><small>占总差距 10.6%</small></div>
+            <div class="bar-tracks">
+              <div class="bar-track"><div class="bar-fill hive" style="width:27.2%"></div></div>
+              <div class="bar-track"><div class="bar-fill xihe" style="width:18.2%"></div></div>
+            </div>
+            <div class="bar-nums">蜂巢 <b>415.0s</b><br>羲和 <b>276.9s</b></div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label"><strong>工具与编排开销</strong><small>仅占总差距 4.4%</small></div>
+            <div class="bar-tracks">
+              <div class="bar-track"><div class="bar-fill hive" style="width:9.4%"></div></div>
+              <div class="bar-track"><div class="bar-fill xihe" style="width:5.6%"></div></div>
+            </div>
+            <div class="bar-nums">蜂巢 <b>143.3s</b><br>羲和 <b>86.0s</b></div>
+          </div>
+        </div>
+
+        <div class="rec-banner">
+          <small>ROOT CAUSE · 第一个反直觉结论</small>
+          <strong>真正拖慢速度的不是“工具跑得慢”，而是“多一轮工具，就多一轮大模型重新思考吐字”</strong>
+          <p>蜂巢 321 次工具执行加编排轮询全部加起来只占总耗时的 6.9%（143.3 秒）。85.1% 的时间差（+1,111.7 秒）来自大模型生成耗时：蜂巢输出了 14.9 万 Token（羲和的 2.28 倍，多出的主要不是最终正文，而是 210 轮请求里反复生成的中间思考链），叠加蜂巢渠道生成速度慢于羲和（98.1 vs 159.1 Token/s，慢 1.62 倍），两项相乘直接拉开 3.7 倍生成时间。</p>
         </div>
 
         <div class="table-wrap">
           <table class="compare-table">
             <thead>
               <tr>
-                <th>30 道题后台累计指标</th>
+                <th>按题型拆解（30 题）</th>
+                <th class="is-rec">中位等待（蜂巢 vs 羲和）</th>
+                <th>差距倍数</th>
+                <th>模型请求轮数</th>
+                <th>总输出 Token</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>模拟计算（13 题）</strong></td>
+                <td class="is-rec num">40.0s vs 7.6s</td>
+                <td class="num"><span class="score-pill low">慢 5.3 倍</span></td>
+                <td class="num">69 vs 13</td>
+                <td class="num">38,345 vs 9,058（4.2x）</td>
+              </tr>
+              <tr>
+                <td><strong>业务知识（10 题）</strong></td>
+                <td class="is-rec num">55.7s vs 14.4s</td>
+                <td class="num"><span class="score-pill xihe">慢 3.9 倍</span></td>
+                <td class="num">58 vs 15</td>
+                <td class="num">52,519 vs 17,116（3.1x）</td>
+              </tr>
+              <tr>
+                <td><strong>现场真实查询（7 题）</strong></td>
+                <td class="is-rec num">86.5s vs 60.4s</td>
+                <td class="num"><span class="score-pill hive">仅慢 1.4 倍</span></td>
+                <td class="num">83 vs 60</td>
+                <td class="num">58,543 vs 39,290（1.5x）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="case-cols" style="margin-top:20px">
+          <div class="case-col is-xihe">
+            <strong>羲和为什么简单题只要 7～14 秒？</strong>
+            <p>后台数据显示，羲和每道新题首轮都稳定塞入 <strong>88,394 Token</strong>，且 <strong>30/30 次全部命中前缀缓存（88,064 Token，99.6%）</strong>。相当于把整套照明业务知识常驻在静态系统前缀里，知识题和模拟题几乎无需调工具，1 轮直出。</p>
+            <p style="margin-top:8px"><strong>代价：</strong>单行业就占 8.8 万前缀，难扩展到多行业与严岗位隔离；缺少工具护栏容易凭印象多推一步（知识题落后近 10 分）；遇到复杂报表又缺少固化模板——如 <a class="inline-link" href="#question-P09">P09</a> 跑了 13 次 SQL、花了 <strong>108 秒</strong>。</p>
+          </div>
+          <div class="case-col is-hive">
+            <strong>蜂巢为什么简单题要跑 40～55 秒？</strong>
+            <p>一是<strong>强制流程过重</strong>：问基础概念被迫连跑导引脚本 → 搜索 → 读多篇原文（5～8 轮），算简单模拟题被迫读技能说明 → 翻源码 → 跑复算脚本（5～9 轮）；二是<strong>跨会话前缀缓存 0 命中</strong>：蜂巢同会话第 2 轮缓存 29/29 命中，但 30 次新会话首轮 <strong>30/30 为 0</strong>，导致 30 题未命中新输入达 <strong>153.6 万 Token</strong>（是羲和 13.4 万的 11.4 倍）。</p>
+            <p style="margin-top:8px"><strong>优势：</strong>架构适合多行业与严格权限，专业严谨领先 90 分；复杂固定报表反而完胜——<a class="inline-link" href="#question-P09">P09</a> 仅 1 次 SQL、<strong>27 秒</strong>完成，快过羲和 4 倍。</p>
+          </div>
+        </div>
+
+        <div class="points-grid">
+          <article class="point-item">
+            <span>提速抓手 01 · 修跨会话缓存</span>
+            <h3>排查 System Prompt 头部动态字段，打通跨会话前缀缓存</h3>
+            <p>同会话次轮 29/29 命中说明上游通道支持前缀缓存，跨会话首轮 0/30 极可能因前缀靠前混入了时间戳或会话 ID（需查网关请求体最终确认）。把动态信息统一挪到末尾，即可显著减少首轮计算与未命中输入。</p>
+          </article>
+          <article class="point-item">
+            <span>提速抓手 02 · 轻量常驻 + 合并检索</span>
+            <h3>把核心速查精华放入稳定前缀，搜索与读取合并为一步</h3>
+            <p>不必学羲和塞 8.8 万字，只需把最常用的指标公式、设备层级与排查框架（约 3,000～5,000 Token）做成岗位级稳定前缀，同时支持“检索并直接返回前两篇正文”，把 4～6 轮串行翻库压到 0～1 轮。</p>
+          </article>
+          <article class="point-item">
+            <span>提速抓手 03 · 砍掉翻脚本轮次</span>
+            <h3>高频复算直接做成标准工具，简单算术不再连翻源码</h3>
+            <p>把比例合并、跨夜时长、电流死区等高频复算封装成参数清晰的标准工具一步调用，省去模型反复读技能说明、翻 Python 代码找参数格式的 3～5 轮无效往返。</p>
+          </article>
+          <article class="point-item">
+            <span>提速抓手 04 · 慢 SQL 与通道 TPS</span>
+            <h3>删掉 D01 多余慢关联，并对照实测更高 TPS 渠道</h3>
+            <p><a class="inline-link" href="#question-D01">D01</a> 单条多余的灯杆/终端关联 SQL 耗掉 5.999 秒，占全部 30 题 SQL 耗时的 76%；同时评估更高吞吐的模型通道（98 → 160+ Token/s），叠合降轮次后中位耗时有望压到 15～20 秒区间。</p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>30 道题后台累计总账</th>
                 <th class="is-rec">蜂巢（贺州开发环境）</th>
                 <th>羲和（桂城账号）</th>
-                <th>一眼看懂的差异</th>
+                <th>关键备注</th>
               </tr>
             </thead>
             <tbody>
@@ -478,79 +594,50 @@
                 <td><strong>底层模型与渠道</strong></td>
                 <td class="is-rec">deepseek-v4.1-flash（OpenCodeGo）</td>
                 <td>DeepSeek-V4-Flash（自定义入口）</td>
-                <td>模型小版本与上游入口均不完全相同（羲和是否直连官方未证实）。</td>
+                <td>小版本与上游入口均不同（羲和是否直连官方未证实）。</td>
               </tr>
               <tr>
-                <td><strong>模型请求轮数</strong></td>
-                <td class="is-rec num">210 次</td>
-                <td class="num">88 次</td>
-                <td>蜂巢约为羲和的 <strong>2.4 倍</strong>；羲和有 20 题 1 轮直接答完、未调任何工具。</td>
+                <td><strong>模型请求 / 工具调用</strong></td>
+                <td class="is-rec num">210 次 / 321 次</td>
+                <td class="num">88 次 / 83 次</td>
+                <td>蜂巢多出 188 vs 30 次知识查读、111 vs 9 次文件/命令。</td>
               </tr>
               <tr>
-                <td><strong>工具调用总次数</strong></td>
-                <td class="is-rec num">321 次</td>
-                <td class="num">83 次</td>
-                <td>蜂巢约为羲和的 <strong>3.9 倍</strong>，主要花在知识检索（188 次）与读脚本/命令（111 次）。</td>
-              </tr>
-              <tr>
-                <td><strong>其中：SQL 查询次数与耗时</strong></td>
+                <td><strong>SQL 查询次数与耗时</strong></td>
                 <td class="is-rec num">22 次 · 7.856 秒</td>
                 <td class="num">39 次 · 4.280 秒</td>
-                <td>蜂巢 SQL 次数比羲和少近一半，但单条多余关联查询（D01）占了 5.999 秒。</td>
+                <td>蜂巢次数少近一半，但 D01 单条多余关联占 5.999 秒。</td>
               </tr>
               <tr>
-                <td><strong>其中：知识写入调用</strong></td>
+                <td><strong>知识写入工具调用</strong></td>
                 <td class="is-rec num">0 次（严格只读）</td>
                 <td class="num">5 次</td>
-                <td>羲和在正常问答中自动向知识空间写了 5 次，后续 2 题检出早先写入文件名。</td>
+                <td>羲和正常问答期间自动写入 5 次，后续 2 题检出先前文件名，复测需防跨会话记忆污染。</td>
               </tr>
               <tr>
-                <td><strong>输入 Token 与缓存命中率</strong></td>
-                <td class="is-rec num">972.1 万 · 84.20%</td>
-                <td class="num">850.6 万 · 98.42%</td>
-                <td>羲和输入缓存命中高达 98.42%，大幅压缩了首字等待时间。</td>
+                <td><strong>输入 Token / 缓存命中 / 未命中新输入</strong></td>
+                <td class="is-rec num">972.1 万 · 84.20% · 未命中 153.6 万</td>
+                <td class="num">850.6 万 · 98.42% · 未命中 13.4 万</td>
+                <td>蜂巢首轮 0/30 命中缓存（次轮 29/29 命中）；羲和首轮 30/30 命中 88,064 Token。</td>
               </tr>
               <tr>
-                <td><strong>输出 Token 与估算生成速度</strong></td>
+                <td><strong>输出 Token / 估算 TPS</strong></td>
                 <td class="is-rec num">14.9 万 · 98.09 Token/秒</td>
                 <td class="num">6.5 万 · 159.08 Token/秒</td>
-                <td>羲和输出字数不到蜂巢一半，且生成速度明显更快（两端计时口径略有差异）。</td>
+                <td>输出量 2.28 倍 × 速度差 1.62 倍 = 生成耗时差 3.7 倍。</td>
               </tr>
               <tr>
-                <td><strong>客户端等待时间中位数</strong></td>
-                <td class="is-rec num">51.15 秒</td>
-                <td class="num">12.55 秒</td>
-                <td>包含网络、轮询与多轮工具执行；简单题降步数后蜂巢等待时长有很大压缩空间。</td>
+                <td><strong>客户端等待中位数</strong></td>
+                <td class="is-rec num">51.15 秒（均值 69.4 秒）</td>
+                <td class="num">12.55 秒（均值 25.8 秒）</td>
+                <td>耗时未计入质量分，但直接影响一线使用体感。</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="points-grid">
-          <article class="point-item">
-            <span>发现 01 · 简单题太重</span>
-            <h3>13 道模拟题：蜂巢 69 轮请求 vs 羲和 13 轮直出</h3>
-            <p>13 道不需要查库的模拟题里，羲和全部 1 轮模型请求、0 次工具直接答完；蜂巢则累计走了 69 轮请求和 84 次工具调用（比如 S02 合并亮灯率翻了多份脚本）。这是蜂巢平均等待 51 秒的最大原因。</p>
-          </article>
-          <article class="point-item">
-            <span>发现 02 · 复杂报表蜂巢反而更省</span>
-            <h3>P09 道路亮灯率日报：蜂巢 1 次 SQL vs 羲和 13 次 SQL</h3>
-            <p>工具少不等于永远好。查 12 月 5 日亮灯率日报时，蜂巢靠固定模板 1 次 SQL（4 轮请求）就拿到完整结果；羲和在网页上显示跑了 36 项活动，后台对应 15 轮请求、21 次工具调用和 13 次 SQL。</p>
-          </article>
-          <article class="point-item">
-            <span>发现 03 · 一条慢查询拖垮全局</span>
-            <h3>D01 单条多余关联占了蜂巢 76% 的 SQL 时间</h3>
-            <p>蜂巢 30 题全部 SQL 累计耗时 7.856 秒，仅 D01 查道路数量时最后一条强行关联灯杆与终端的 SQL 就花掉 5.999 秒，而且并没有证明授权边界——删掉这条多余查询立竿见影。</p>
-          </article>
-          <article class="point-item">
-            <span>发现 04 · 复测污染提醒</span>
-            <h3>羲和自动写入知识空间 5 次，复测需防跨会话记忆</h3>
-            <p>后台记录显示，羲和在原问答期间自动调用了 5 次知识写入工具并全部返回成功，后续有 2 道题的检索结果里出现了之前写入的文件名。后续再做对比复测时，需要清空或隔离这类持久记忆。</p>
-          </article>
-        </div>
-
         <div class="callout">
-          <strong>数据口径说明：</strong>Token 是大模型处理文本的计量单位；生成速度（TPS）按输出 Token 除以生成秒数估算（蜂巢从请求耗时扣除首字等待，羲和采用后台记录的生成时长，两端计时口径存在细微差异）。此外，缓存读取已包含在输入 Token 总量内，因此不能直接拿输入总量对比 API 费用。
+          <strong>口径与证据边界说明：</strong>Token 是大模型处理文本的计量单位；TPS 按输出 Token 除以生成秒数估算（蜂巢从请求耗时扣除首字等待，羲和取后台记录的生成时长，计时口径略有差异）。缓存读取已包含在输入总量中，费用不可按输入总量直接类比。蜂巢跨会话首轮缓存 0 命中的直接诱因系由“首轮 0/30 vs 次轮 29/29”日志反推，具体为系统提示词前缀动态字段还是上游路由策略所致，尚待抓取发往网关的原始请求体进一步坐实。
         </div>
         </div>
       </section>

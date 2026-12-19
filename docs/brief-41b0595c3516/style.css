@@ -341,7 +341,8 @@ body.mode-all .page-pager { display: none; }
 .case-col { padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
 .case-col.is-hive { background: rgba(238, 242, 255, 0.52); border-color: var(--accent-border); }
 .case-col.is-xihe { background: rgba(254, 246, 231, 0.58); border-color: var(--peer-border); }
-.case-col strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 4px; }
+.case-col > strong:first-child { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 6px; }
+.case-col strong { color: var(--ink); font-weight: 640; }
 .case-takeaway {
   margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line-strong);
   font-size: 13.5px; color: var(--ink-2);
