@@ -1,234 +1,323 @@
 (() => {
   'use strict';
-  const id = key => document.getElementById(key);
-  const all = selector => [...document.querySelectorAll(selector)];
-  const chapters = all('.page-view');
-  const links = all('.sidenav-link');
-  const menu = id('btnMenu');
-  const contents = id('sidenav');
-  const mode = id('btnModeToggle');
-  const questions = all('details.q-item');
-  const types = all('[data-type-filter]');
-  const verdict = id('verdictFilter');
-  const expand = id('btnToggleAll');
-  const pageSize = 10;
-  let current = 0, continuous = false, printing = false;
-  let page = 1, matches = questions;
 
-  function openMenu(open) {
-    contents.classList.toggle('is-open', open);
-    menu.setAttribute('aria-expanded', String(open));
+  const pages = [...document.querySelectorAll('.page-view')];
+  const navLinks = [...document.querySelectorAll('.sidenav-link')];
+  const topProgress = document.getElementById('topProgress');
+  const prevBtn = document.getElementById('btnPrevPage');
+  const nextBtn = document.getElementById('btnNextPage');
+  const prevLabel = document.getElementById('prevPageLabel');
+  const nextLabel = document.getElementById('nextPageLabel');
+  const pagerIndicator = document.getElementById('pagerIndicator');
+  const modeToggle = document.getElementById('btnModeToggle');
+  const printBtn = document.getElementById('btnPrint');
+  const menuBtn = document.getElementById('btnMenu');
+  const sidenav = document.getElementById('sidenav');
+
+  let currentPageIdx = 0;
+  let allMode = false;
+
+  function closeMobileNav() {
+    if (sidenav) sidenav.classList.remove('is-open');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
   }
-  menu.addEventListener('click', () => openMenu(!contents.classList.contains('is-open')));
-  document.addEventListener('click', event => {
-    if (!contents.contains(event.target) && !menu.contains(event.target)) openMenu(false);
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && contents.classList.contains('is-open')) {
-      openMenu(false);
-      menu.focus();
+
+  function showPage(idx, { scrollTop = true, updateHash = true } = {}) {
+    const safeIdx = Math.max(0, Math.min(pages.length - 1, idx));
+    currentPageIdx = safeIdx;
+    const activePage = pages[safeIdx];
+    const activeId = activePage.id;
+
+    pages.forEach((p, i) => p.classList.toggle('is-active', i === safeIdx));
+    navLinks.forEach((link, i) => {
+      const on = i === safeIdx;
+      link.classList.toggle('is-active', on);
+      if (on) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+
+    if (topProgress) {
+      topProgress.innerHTML = `第 <strong>${safeIdx + 1}</strong> / ${pages.length} 页 · ${activePage.dataset.title || ''}`;
     }
-  });
+    if (pagerIndicator) {
+      pagerIndicator.textContent = `${safeIdx + 1} / ${pages.length}`;
+    }
+    if (prevBtn && prevLabel) {
+      prevBtn.disabled = safeIdx === 0;
+      prevLabel.textContent = safeIdx > 0 ? pages[safeIdx - 1].dataset.title : '已是第一页';
+    }
+    if (nextBtn && nextLabel) {
+      nextBtn.disabled = safeIdx === pages.length - 1;
+      nextLabel.textContent = safeIdx < pages.length - 1 ? pages[safeIdx + 1].dataset.title : '已是最后一页';
+    }
 
-  function buttonText() {
-    const shown = questions.filter(q => !q.hidden);
-    expand.disabled = !shown.length;
-    expand.textContent = (shown.length && shown.every(q => q.open) ? '收起' : '展开') + (continuous ? '全部匹配题' : '本页全部');
+    if (updateHash && location.hash !== `#${activeId}`) {
+      history.pushState(null, '', `#${activeId}`);
+    }
+    closeMobileNav();
+    if (scrollTop) {
+      if (allMode) {
+        activePage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
   }
-  questions.forEach(q => q.addEventListener('toggle', buttonText));
-  expand.addEventListener('click', () => {
-    const open = questions.some(q => !q.hidden && !q.open);
-    questions.filter(q => !q.hidden).forEach(q => { q.open = open; });
-    buttonText();
-  });
-  function updateList() {
-    const start = continuous ? 0 : (page - 1) * pageSize;
-    const end = continuous ? matches.length : Math.min(start + pageSize, matches.length);
-    const shown = new Set(matches.slice(start, end));
-    questions.forEach(q => { q.hidden = !shown.has(q); });
-    id('noHits').hidden = matches.length !== 0;
-    id('filterCount').textContent = '共' + matches.length + '题' +
-      (matches.length && !continuous ? ' · 第' + (start + 1) + '至' + end + '题' : '');
-    buttonText();
-    const amount = Math.ceil(matches.length / pageSize);
-    const pager = id('subPager');
-    pager.replaceChildren();
-    if (amount < 2 || continuous) return;
-    function link(title, n, active = false) {
+
+  if (prevBtn) prevBtn.addEventListener('click', () => showPage(currentPageIdx - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => showPage(currentPageIdx + 1));
+
+  if (modeToggle) {
+    modeToggle.addEventListener('click', () => {
+      allMode = !allMode;
+      document.body.classList.toggle('mode-all', allMode);
+      modeToggle.setAttribute('aria-pressed', String(allMode));
+      modeToggle.textContent = allMode ? '切回分页阅读' : '整页连读';
+      if (allMode) {
+        resetFilters();
+      } else {
+        const current = pages.filter(el => el.getBoundingClientRect().top <= 120).pop();
+        if (current) currentPageIdx = pages.indexOf(current);
+      }
+      const target = document.getElementById(location.hash.slice(1));
+      if (pages[currentPageIdx].contains(target) && target?.matches('details.q-item')) {
+        navigateToHash(location.hash);
+      } else {
+        renderQuestions();
+        showPage(currentPageIdx);
+      }
+    });
+  }
+
+  if (menuBtn && sidenav) {
+    menuBtn.addEventListener('click', () => {
+      const open = !sidenav.classList.contains('is-open');
+      sidenav.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', e => {
+      if (!sidenav.contains(e.target) && !menuBtn.contains(e.target)) closeMobileNav();
+    });
+  }
+
+  if (printBtn) {
+    printBtn.addEventListener('click', () => window.print());
+  }
+
+  // 30 题逐题筛选 + 每页 10 题子分页
+  const PAGE_SIZE = 10;
+  const items = [...document.querySelectorAll('details.q-item')];
+  const typeBtns = [...document.querySelectorAll('[data-type-filter]')];
+  const verdictSel = document.getElementById('verdictFilter');
+  const toggleBtn = document.getElementById('btnToggleAll');
+  const countEl = document.getElementById('filterCount');
+  const subPager = document.getElementById('subPager');
+
+  let matchedItems = [...items];
+  let qPage = 1;
+
+  function renderSubPager() {
+    if (!subPager) return;
+    const totalPages = Math.max(1, Math.ceil(matchedItems.length / PAGE_SIZE));
+    if (qPage > totalPages) qPage = totalPages;
+    subPager.replaceChildren();
+    if (allMode || totalPages <= 1) return;
+
+    const addBtn = (label, targetPage, { disabled = false, current = false } = {}) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.textContent = title;
-      b.disabled = n < 1 || n > amount;
-      if (active) {
-        b.setAttribute('aria-current','page');
-        b.className = 'is-current';
-      }
+      b.textContent = label;
+      b.disabled = disabled;
+      if (current) b.className = 'is-current';
       b.addEventListener('click', () => {
-        page = n;
-        resetItemHash();
-        updateList();
-        id('filters').scrollIntoView({block:'start'});
+        qPage = targetPage;
+        if (location.hash.startsWith('#question-')) history.replaceState(null, '', '#items');
+        renderQuestions();
+        document.getElementById('filterBar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
-      pager.append(b);
-    }
-    link('上一页',page-1);
-    for (let n=1; n<=amount; n++) link(n+'',n,n===page);
-    link('下一页',page+1);
-  }
-  function resetItemHash() {
-    if (location.hash.startsWith('#question-')) history.replaceState(null, '', '#items');
-  }
-  function filter(type, clear = false) {
-    if (clear) verdict.value = '';
-    types.forEach(btn => btn.setAttribute('aria-pressed',String(btn.dataset.typeFilter === type)));
-    matches = questions.filter(q => (!type || q.dataset.type === type) &&
-      (!verdict.value || q.dataset.verdict === verdict.value || q.dataset.flag.includes(verdict.value)));
-    page = 1;
-    updateList();
-  }
-  types.forEach(b => b.addEventListener('click', () => {
-    resetItemHash();
-    filter(b.dataset.typeFilter);
-  }));
-  verdict.addEventListener('change', () => {
-    resetItemHash();
-    filter(types.find(t => t.getAttribute('aria-pressed') === 'true').dataset.typeFilter);
-  });
-  id('clear').addEventListener('click', () => filter('', true));
+      subPager.append(b);
+    };
 
-  function checkWidths() {
-    all('.table-wrap').forEach(node => {
-      if (!node.clientWidth) return;
-      const wide = node.scrollWidth > node.clientWidth + 1;
-      node.classList.toggle('scroll-table',wide);
-      node.tabIndex = wide ? 0 : -1;
-    });
-  }
-  all('details.extra').forEach(d => d.addEventListener('toggle',checkWidths));
-  window.addEventListener('resize', checkWidths);
-
-  function show(n) {
-    current = n;
-    chapters.forEach((el,i) => el.classList.toggle('is-active', i===n));
-    links.forEach((el,i) => {
-      el.classList.toggle('is-active', i===n);
-      if (i === n) el.setAttribute('aria-current','page');
-      else el.removeAttribute('aria-current');
-    });
-    const link = links[n];
-    if (link.offsetTop < contents.scrollTop) contents.scrollTop = Math.max(0, link.offsetTop - 12);
-    if (link.offsetTop + link.offsetHeight > contents.scrollTop + contents.clientHeight)
-      contents.scrollTop = link.offsetTop + link.offsetHeight - contents.clientHeight + 12;
-    id('topProgress').innerHTML = '第 <strong>'+(n+1)+'</strong> / '+chapters.length+' 页 · '+chapters[n].dataset.title;
-    id('pagerIndicator').textContent = (n+1)+' / '+chapters.length;
-    id('btnPrevPage').disabled = n===0;
-    id('btnNextPage').disabled = n===chapters.length-1;
-    id('prevPageLabel').textContent = chapters[n-1]?.dataset.title || '已是第一页';
-    id('nextPageLabel').textContent = chapters[n+1]?.dataset.title || '已是最后一页';
-    checkWidths();
-  }
-  function go(hash, push = true, focus = true) {
-    let target = id(hash.replace(/^#/,'')) || chapters[0];
-    const chapter = target.closest('.page-view') || chapters[0];
-    if (push && location.hash !== hash) history.pushState(null,'',hash);
-    if (target.matches('details.q-item')) {
-      filter('',true);
-      page = 1 + Math.floor(questions.indexOf(target) / pageSize);
-      updateList();
+    addBtn('上一页', qPage - 1, { disabled: qPage === 1 });
+    for (let p = 1; p <= totalPages; p++) {
+      addBtn(`第 ${p} 页`, p, { current: p === qPage });
     }
-    if (target.matches('details')) target.open = true;
-    openMenu(false);
-    show(chapters.indexOf(chapter));
-    if (focus) {
-      const heading = target.querySelector('summary,h1,h2,h3');
-      if (heading) {
-        if (!heading.matches('summary')) heading.tabIndex = -1;
-        heading.focus({preventScroll:true});
+    addBtn('下一页', qPage + 1, { disabled: qPage === totalPages });
+  }
+
+  function renderQuestions() {
+    const total = matchedItems.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (qPage > totalPages) qPage = totalPages;
+    const start = (qPage - 1) * PAGE_SIZE;
+    const end = start + PAGE_SIZE;
+    const visibleSet = new Set(allMode ? matchedItems : matchedItems.slice(start, end));
+
+    for (const item of items) {
+      item.hidden = !visibleSet.has(item);
+    }
+    if (countEl) {
+      if (allMode && total) {
+        countEl.textContent = `连读模式 · 共显示 ${total} 题`;
+      } else if (total === 0) {
+        countEl.textContent = '当前筛选条件下暂无匹配题目';
+      } else {
+        const shownTo = Math.min(end, total);
+        countEl.textContent = `共匹配 ${total} 题，当前显示第 ${start + 1}–${shownTo} 题（第 ${qPage}/${totalPages} 页）`;
       }
     }
-    if (chapter === target && !continuous) window.scrollTo(0,0);
-    else target.scrollIntoView({block:'start'});
+    syncToggle();
+    renderSubPager();
   }
+
+  function syncToggle() {
+    if (!toggleBtn) return;
+    const visible = items.filter(i => !i.hidden);
+    toggleBtn.disabled = !visible.length;
+    toggleBtn.textContent = (visible.length && visible.every(i => i.open) ? '收起' : '展开') + (allMode ? '全部匹配题' : '本页全部');
+  }
+  items.forEach(item => item.addEventListener('toggle', syncToggle));
+
+  function resetFilters() {
+    if (verdictSel) verdictSel.value = '';
+    typeBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0)));
+    applyFilter({ resetPage: false });
+  }
+
+  function applyFilter({ resetPage = true } = {}) {
+    const activeBtn = typeBtns.find(b => b.getAttribute('aria-pressed') === 'true');
+    const typeVal = activeBtn ? activeBtn.dataset.typeFilter : '';
+    const verdictVal = verdictSel ? verdictSel.value : '';
+    matchedItems = items.filter(item =>
+      (!typeVal || item.dataset.type === typeVal) &&
+      (!verdictVal || item.dataset.verdict === verdictVal || (item.dataset.flag || '').includes(verdictVal))
+    );
+    if (resetPage) {
+      qPage = 1;
+      if (!allMode && location.hash.startsWith('#question-') && pages[currentPageIdx]?.id === 'items') {
+        history.replaceState(null, '', '#items');
+      }
+    }
+    renderQuestions();
+  }
+
+  typeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      typeBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      applyFilter({ resetPage: true });
+    });
+  });
+  if (verdictSel) verdictSel.addEventListener('change', () => applyFilter({ resetPage: true }));
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const open = items.some(i => !i.hidden && !i.open);
+      items.filter(i => !i.hidden).forEach(i => { i.open = open; });
+      syncToggle();
+    });
+  }
+  applyFilter({ resetPage: true });
+
+  // 跨页锚点跳转（兼容原12章旧锚点别名 + #question-XX 直达对应子页并展开）
+  function navigateToHash(rawHash, { smooth = true } = {}) {
+    const key = (rawHash || '').replace(/^#/, '');
+    const aliases = new Map(Object.entries({
+      start: 'results',
+      cost: 'speed',
+      detours: 'changes',
+      check: 'roles',
+      records: 'items',
+      top: 'overview'
+    }));
+    const id = aliases.get(key) || key;
+    if (!id) {
+      showPage(0, { scrollTop: false, updateHash: false });
+      return;
+    }
+    const pageIdx = pages.findIndex(p => p.id === id);
+    if (pageIdx >= 0) {
+      showPage(pageIdx, { scrollTop: smooth, updateHash: false });
+      return;
+    }
+    const target = document.getElementById(id);
+    if (target && target.matches('details.q-item')) {
+      const itemsPageIdx = pages.findIndex(p => p.id === 'items');
+      if (itemsPageIdx >= 0) showPage(itemsPageIdx, { scrollTop: false, updateHash: false });
+      resetFilters();
+      const pos = matchedItems.indexOf(target);
+      if (pos >= 0) {
+        qPage = Math.floor(pos / PAGE_SIZE) + 1;
+        renderQuestions();
+      }
+      target.open = true;
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' }));
+      return;
+    }
+    if (target) {
+      const owner = target.closest('.page-view');
+      if (owner) showPage(pages.indexOf(owner), { scrollTop: false, updateHash: false });
+      if (target.matches('details')) target.open = true;
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' }));
+    }
+  }
+
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const href = a.getAttribute('href');
+    if (!href || href === '#') return;
     e.preventDefault();
-    go(a.hash);
+    if (location.hash !== href) history.pushState(null, '', href);
+    navigateToHash(href, { smooth: true });
   });
-  id('btnPrevPage').addEventListener('click',() => go('#'+chapters[current-1].id));
-  id('btnNextPage').addEventListener('click',() => go('#'+chapters[current+1].id));
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  window.addEventListener('hashchange', () => go(location.hash,false));
-  function readingChapter() {
-    // 以正文上方的阅读位置判断章节，顶栏和章节间距会随屏宽变化。
-    const line = Math.min(210, Math.max(145, innerHeight * 0.23));
-    return Math.max(0, chapters.findLastIndex(p => p.getBoundingClientRect().top <= line));
-  }
-  mode.addEventListener('click', () => {
-    // 滚动后立即切换时，目录可能要到下一帧才更新。
-    const here = continuous ? readingChapter() : current;
-    const anchor = id(location.hash.slice(1));
-    const question = anchor?.matches('details.q-item[open]') && chapters[here].contains(anchor) ? anchor : null;
-    continuous = !continuous;
-    document.body.classList.toggle('mode-all', continuous);
-    mode.textContent = continuous ? '分页阅读' : '整页连读';
-    mode.setAttribute('aria-pressed', String(continuous));
-    filter('',true);
-    go('#' + (question || chapters[here]).id);
-  });
-  let checkScroll;
-  window.addEventListener('scroll', () => {
-    if (!continuous || printing || checkScroll) return;
-    checkScroll = requestAnimationFrame(() => {
-      checkScroll = null;
-      if (!continuous || printing) return;
-      const active = readingChapter();
-      if (active !== current) {
-        show(active);
-        history.replaceState(null, '', '#'+chapters[active].id);
-      }
-    });
-  }, {passive:true});
 
-  // 各行来自匿名计量表，记录已扣除可测生成时间后的毫秒数及对应的输出量。
-  const pairs = JSON.parse(id('time-data').textContent);
-  const rate = id('tps');
-  function estimate() {
-    const speed = Number(rate.value);
-    id('rate').textContent = String(speed);
-    all('[data-speed]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.speed === rate.value)));
-    const tracks = all('[data-time]');
-    const results = tracks.map(el => {
-      const times = pairs[el.dataset.time].map(([ms,tokens]) => ms/1000 + tokens/speed).sort((a,b) => a-b);
-      const mid = times.length / 2;
-      return (times[mid-1] + times[mid])/2;
-    });
-    const scale = Math.ceil(Math.max(...results)/5)*5;
-    tracks.forEach((el,i) => {
-      el.querySelector('b').style.width = results[i] / scale * 100 + '%';
-      el.querySelector('strong').textContent = results[i].toFixed(2) + '秒';
-    });
+  window.addEventListener('hashchange', () => navigateToHash(location.hash, { smooth: true }));
+  navigateToHash(location.hash, { smooth: false });
+
+  // 交互式同速等待估算器（扣除可测生成时间后的毫秒数 + 输出Token）
+  const timeDataEl = document.getElementById('time-data');
+  const tpsInput = document.getElementById('tps');
+  const rateOut = document.getElementById('rate');
+  const speedBtns = [...document.querySelectorAll('[data-speed]')];
+  const speedTracks = [...document.querySelectorAll('[data-time]')];
+
+  if (timeDataEl && tpsInput && speedTracks.length) {
+    const pairs = JSON.parse(timeDataEl.textContent);
+    const updateTps = () => {
+      const speed = Number(tpsInput.value);
+      if (rateOut) rateOut.textContent = String(speed);
+      speedBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.speed === String(speed))));
+      const medians = speedTracks.map(el => {
+        const list = (pairs[el.dataset.time] || []).map(([ms, tokens]) => ms / 1000 + tokens / speed).sort((a, b) => a - b);
+        const mid = list.length / 2;
+        return (list[mid - 1] + list[mid]) / 2;
+      });
+      const scale = Math.ceil(Math.max(...medians) / 5) * 5;
+      speedTracks.forEach((el, idx) => {
+        const bar = el.querySelector('b');
+        const val = el.querySelector('strong');
+        if (bar) bar.style.width = `${(medians[idx] / scale * 100).toFixed(2)}%`;
+        if (val) val.textContent = `${medians[idx].toFixed(2)} 秒`;
+      });
+    };
+    tpsInput.addEventListener('input', updateTps);
+    speedBtns.forEach(b => b.addEventListener('click', () => {
+      tpsInput.value = b.dataset.speed;
+      updateTps();
+    }));
+    updateTps();
   }
-  rate.addEventListener('input', estimate);
-  all('[data-speed]').forEach(b => b.addEventListener('click', () => {
-    rate.value = b.dataset.speed;
-    estimate();
-  }));
-  let before;
+
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMobileNav();
+  });
+
+  // 打印前临时展开全部折叠项与 30 题
+  let savedPrint = [];
   window.addEventListener('beforeprint', () => {
-    if (printing) return;
-    printing = true;
-    before = all('details').map(el => [el,el.hidden,el.open]);
-    before.forEach(([el]) => { el.hidden = false; el.open = true; });
+    savedPrint = [...document.querySelectorAll('details')].map(el => [el, el.hidden, el.open]);
+    savedPrint.forEach(([el]) => { el.hidden = false; el.open = true; });
   });
   window.addEventListener('afterprint', () => {
-    if (!printing) return;
-    before.forEach(([el,hidden,open]) => { el.hidden = hidden; el.open = open; });
-    printing = false;
-    checkWidths();
+    savedPrint.forEach(([el, hidden, open]) => { el.hidden = hidden; el.open = open; });
   });
-  id('btnPrint').addEventListener('click', () => window.print());
-  filter('',true);
-  estimate();
-  go(location.hash,false,false);
 })();
