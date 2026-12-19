@@ -514,6 +514,28 @@ body.mode-all .page-pager { display: none; }
 .slim-card .slim-nums em { font-style: normal; color: var(--accent); }
 .slim-card p { font-size: 12.5px; color: var(--sub); margin-top: 6px; line-height: 1.55; }
 
+/* 持续进化四步闭环条 */
+.flow-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.flow-step {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.flow-step .flow-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 8px;
+  background: var(--accent-soft); color: var(--accent);
+  font: 700 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.flow-step h4 { font-size: 14.5px; color: var(--ink); margin-top: 4px; }
+.flow-step p { font-size: 12.8px; color: var(--sub); line-height: 1.66; }
+
+@media (max-width: 1060px) {
+  .flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .flow-grid { grid-template-columns: 1fr; }
+}
+
 /* 折叠面板（实验记录 / 补充核验） */
 details.extra-box {
   margin-top: 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
