@@ -5,6 +5,7 @@
   const { chap, parts, partDesc } = window.book;
   const { sk, pa, rules, roles, repos, topics, examples } = window.inventory;
   const diag = window.diagrams || {};
+  const survey = window.surveyData || { groups: [], questions: [] };
   const title = '蜂巢照明业务体系梳理与重构';
 
   const pad2 = (n) => String(n).padStart(2, '0');
@@ -184,6 +185,435 @@
     );
   }
 
+  // ==================== 20 项业务口径在线确认表（本地草稿 + 筛选 + 复制/导出） ====================
+  const SURVEY_KEY = 'hive_lighting_survey_v1';
+  const surveyFilter = { group: 'all', onlyPending: false };
+
+  function todayISO() {
+    const d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function nowClock() {
+    const d = new Date();
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+
+  function defaultSurveyState() {
+    return {
+      meta: { responder: '', dept: '', city: '贺州照明', date: todayISO() },
+      answers: {}
+    };
+  }
+
+  function loadSurveyState() {
+    const base = defaultSurveyState();
+    try {
+      const raw = localStorage.getItem(SURVEY_KEY);
+      if (!raw) return base;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        if (parsed.meta && typeof parsed.meta === 'object') {
+          base.meta = Object.assign(base.meta, parsed.meta);
+        }
+        if (parsed.answers && typeof parsed.answers === 'object') {
+          base.answers = parsed.answers;
+        }
+      }
+    } catch (_) {
+      // 忽略隐私模式或禁用本地存储时的异常
+    }
+    return base;
+  }
+
+  function saveSurveyState(state) {
+    try {
+      localStorage.setItem(SURVEY_KEY, JSON.stringify(state));
+    } catch (_) {
+      // 忽略本地存储写入异常
+    }
+  }
+
+  function setSurveyToast(msg, kind = '') {
+    const el = $('#svToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'sv-toast' + (kind ? ' is-' + kind : '');
+  }
+
+  function buildSurveyForm() {
+    if (!survey.questions.length) return '';
+    const total = survey.questions.length;
+    const shortPill = (g) => g.short || g.name;
+    const metaFields = [
+      ['responder', '填写人姓名', 'text', '如：张工'],
+      ['dept', '部门 / 岗位', 'text', '如：照明运营 / 一线运维'],
+      ['city', '适用项目 / 城市', 'text', '如：贺州照明'],
+      ['date', '确认日期', 'date', '']
+    ];
+
+    return (
+      '<section class="survey-app" id="surveyApp" aria-label="照明业务口径在线确认表">' +
+      '<div class="sv-panel">' +
+      '<div class="sv-meta">' +
+      mapJoin(
+        metaFields,
+        ([key, label, type, ph]) =>
+          '<label><span>' +
+          escapeText(label) +
+          '</span><input type="' +
+          type +
+          '" data-sv-meta="' +
+          key +
+          '"' +
+          (ph ? ' placeholder="' + escapeText(ph) + '"' : '') +
+          '></label>'
+      ) +
+      '</div>' +
+      '<div class="sv-progress-row">' +
+      '<div class="sv-progress-info"><span>确认进度：<strong id="svDone">0</strong> / ' +
+      total +
+      ' 题（<span id="svPct">0%</span>）</span><span class="sv-toast" id="svToast">勾选与备注会自动暂存在本机浏览器，刷新页面不丢失</span></div>' +
+      '<div class="sv-track"><i id="svFill" style="width:0%"></i></div>' +
+      '</div>' +
+      '<div class="sv-actions">' +
+      '<button type="button" class="sv-btn sv-btn-primary" data-sv-act="copy">一键复制结果（发群）</button>' +
+      '<button type="button" class="sv-btn" data-sv-act="md">导出 Markdown (.md)</button>' +
+      '<button type="button" class="sv-btn" data-sv-act="csv">导出 Excel 表格 (.csv)</button>' +
+      '<label class="sv-chk"><input type="checkbox" id="svOnlyAnswered"> 导出仅含已填题</label>' +
+      '<button type="button" class="sv-btn sv-btn-danger" data-sv-act="reset">清空草稿</button>' +
+      '</div>' +
+      '<div class="sv-filters">' +
+      '<div class="sv-pills">' +
+      '<button type="button" class="sv-pill active" data-sv-group="all">全部 <em data-sv-pcount="all">0/' +
+      total +
+      '</em></button>' +
+      mapJoin(survey.groups, (g) => {
+        const cnt = survey.questions.filter((q) => q.group === g.id).length;
+        return (
+          '<button type="button" class="sv-pill" data-sv-group="' +
+          escapeText(g.id) +
+          '">' +
+          escapeText(shortPill(g)) +
+          ' <em data-sv-pcount="' +
+          escapeText(g.id) +
+          '">0/' +
+          cnt +
+          '</em></button>'
+        );
+      }) +
+      '</div>' +
+      '<label class="sv-chk"><input type="checkbox" id="svOnlyPending"> 只看未确认</label>' +
+      '</div>' +
+      '</div>' +
+      '<div class="sv-empty-tip" id="svEmptyTip" hidden>当前筛选条件下没有待确认题目，可切换回“全部”或导出填写结果。</div>' +
+      mapJoin(survey.groups, (g) => {
+        const qs = survey.questions.filter((q) => q.group === g.id);
+        return (
+          '<section class="sv-group" data-gid="' +
+          escapeText(g.id) +
+          '">' +
+          '<div class="sv-group-head">' +
+          '<div><h3>' +
+          escapeText(g.name) +
+          '</h3><span class="sv-owner">' +
+          escapeText(g.owner) +
+          '</span></div>' +
+          '<span class="sv-gcount" data-sv-gcount="' +
+          escapeText(g.id) +
+          '">已确认 0 / ' +
+          qs.length +
+          '</span>' +
+          '</div>' +
+          mapJoin(qs, (q) => {
+            return (
+              '<article class="sv-card" data-qid="' +
+              escapeText(q.id) +
+              '" data-gid="' +
+              escapeText(q.group) +
+              '">' +
+              '<div class="sv-card-top">' +
+              '<span class="sv-qid">Q' +
+              escapeText(q.id) +
+              '</span>' +
+              '<span class="sv-badge" data-sv-badge="' +
+              escapeText(q.id) +
+              '">待确认</span>' +
+              '<button type="button" class="sv-clear-one" data-sv-clear="' +
+              escapeText(q.id) +
+              '" hidden>清除本题选择</button>' +
+              '</div>' +
+              '<h4 class="sv-title">' +
+              escapeText(q.title) +
+              '</h4>' +
+              '<div class="sv-ctx">' +
+              '<div class="sv-ctx-box"><span>目前查到的情况</span><p>' +
+              escapeText(q.current) +
+              '</p></div>' +
+              '<div class="sv-ctx-box"><span>不确认可能带来的偏差</span><p>' +
+              escapeText(q.impact) +
+              '</p></div>' +
+              '</div>' +
+              '<div class="sv-opts" role="radiogroup" aria-label="问题 ' +
+              escapeText(q.id) +
+              ' 选项">' +
+              mapJoin(q.options, (opt) => {
+                return (
+                  '<label class="sv-opt">' +
+                  '<input type="radio" name="sv_q_' +
+                  escapeText(q.id) +
+                  '" data-sv-q="' +
+                  escapeText(q.id) +
+                  '" value="' +
+                  escapeText(opt) +
+                  '">' +
+                  '<span>' +
+                  escapeText(opt) +
+                  '</span>' +
+                  '</label>'
+                );
+              }) +
+              '</div>' +
+              '<div class="sv-note-wrap">' +
+              '<label class="sv-note-label" for="sv_note_' +
+              escapeText(q.id) +
+              '">补充说明 / 适用城市差异 / 生效日期（选填）</label>' +
+              '<textarea id="sv_note_' +
+              escapeText(q.id) +
+              '" class="sv-note" data-sv-note="' +
+              escapeText(q.id) +
+              '" rows="2" placeholder="' +
+              escapeText(q.notePlaceholder) +
+              '"></textarea>' +
+              '<div class="sv-evidence"><b>可附参考材料：</b>' +
+              escapeText(q.evidence) +
+              '</div>' +
+              '</div>' +
+              '</article>'
+            );
+          }) +
+          '</section>'
+        );
+      }) +
+      '</section>'
+    );
+  }
+
+  function applySurveyFilter(root = document) {
+    const app = $('#surveyApp', root);
+    if (!app) return;
+    arr('.sv-pill', app).forEach((btn) => btn.classList.toggle('active', btn.dataset.svGroup === surveyFilter.group));
+    const pendingChk = $('#svOnlyPending', app);
+    if (pendingChk) pendingChk.checked = surveyFilter.onlyPending;
+
+    let visibleCards = 0;
+    arr('.sv-group', app).forEach((grp) => {
+      const gOk = surveyFilter.group === 'all' || grp.dataset.gid === surveyFilter.group;
+      let grpVisible = 0;
+      arr('.sv-card', grp).forEach((card) => {
+        const isDone = card.classList.contains('is-done');
+        const show = gOk && (!surveyFilter.onlyPending || !isDone);
+        card.hidden = !show;
+        if (show) grpVisible++;
+      });
+      grp.hidden = grpVisible === 0;
+      visibleCards += grpVisible;
+    });
+    const emptyTip = $('#svEmptyTip', app);
+    if (emptyTip) emptyTip.hidden = visibleCards > 0;
+  }
+
+  function hydrateSurveyForm(root = document, isPrint = false) {
+    const app = $('#surveyApp', root);
+    if (!app) return;
+    const state = loadSurveyState();
+
+    // 还原顶部元信息
+    arr('[data-sv-meta]', app).forEach((inp) => {
+      const k = inp.dataset.svMeta;
+      const val = state.meta[k] ?? '';
+      inp.value = val;
+      if (isPrint) inp.setAttribute('value', val);
+    });
+
+    // 还原 20 道题选择与备注
+    let doneTotal = 0;
+    const groupDone = {};
+    survey.groups.forEach((g) => (groupDone[g.id] = 0));
+
+    survey.questions.forEach((q) => {
+      const ans = state.answers[q.id] || {};
+      const choice = ans.choice || '';
+      const note = ans.note || '';
+      const hasChoice = Boolean(choice);
+      const hasNote = Boolean(note.trim());
+
+      if (hasChoice) {
+        doneTotal++;
+        groupDone[q.group] = (groupDone[q.group] || 0) + 1;
+      }
+
+      const card = $('.sv-card[data-qid="' + q.id + '"]', app);
+      if (!card) return;
+      card.classList.toggle('is-done', hasChoice);
+      card.classList.toggle('has-note', !hasChoice && hasNote);
+
+      arr('input[data-sv-q="' + q.id + '"]', card).forEach((radio) => {
+        const matched = radio.value === choice;
+        radio.checked = matched;
+        if (isPrint) {
+          if (matched) radio.setAttribute('checked', 'checked');
+          else radio.removeAttribute('checked');
+        }
+        const optLabel = radio.closest('.sv-opt');
+        if (optLabel) optLabel.classList.toggle('is-selected', matched);
+      });
+
+      const noteEl = $('textarea[data-sv-note="' + q.id + '"]', card);
+      if (noteEl) {
+        noteEl.value = note;
+        if (isPrint) noteEl.textContent = note;
+      }
+
+      const badge = $('[data-sv-badge="' + q.id + '"]', card);
+      if (badge) {
+        badge.textContent = hasChoice ? '已确认' : hasNote ? '待选口径（已填备注）' : '待确认';
+      }
+
+      const clearBtn = $('[data-sv-clear="' + q.id + '"]', card);
+      if (clearBtn) clearBtn.hidden = !hasChoice;
+    });
+
+    const total = survey.questions.length;
+    const pct = total ? Math.round((doneTotal / total) * 100) : 0;
+    const doneEl = $('#svDone', app);
+    const pctEl = $('#svPct', app);
+    const fillEl = $('#svFill', app);
+    if (doneEl) doneEl.textContent = String(doneTotal);
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (fillEl) fillEl.style.width = pct + '%';
+
+    const allPillCount = $('[data-sv-pcount="all"]', app);
+    if (allPillCount) allPillCount.textContent = doneTotal + '/' + total;
+
+    survey.groups.forEach((g) => {
+      const cnt = survey.questions.filter((q) => q.group === g.id).length;
+      const d = groupDone[g.id] || 0;
+      const pCount = $('[data-sv-pcount="' + g.id + '"]', app);
+      if (pCount) pCount.textContent = d + '/' + cnt;
+      const gCount = $('[data-sv-gcount="' + g.id + '"]', app);
+      if (gCount) gCount.textContent = '已确认 ' + d + ' / ' + cnt;
+    });
+
+    if (!isPrint) applySurveyFilter(root);
+  }
+
+  function getExportQuestions(state, onlyAnswered) {
+    return survey.questions.filter((q) => {
+      if (!onlyAnswered) return true;
+      const ans = state.answers[q.id] || {};
+      return Boolean(ans.choice || (ans.note && ans.note.trim()));
+    });
+  }
+
+  function buildSurveyMarkdown(state, onlyAnswered) {
+    const list = getExportQuestions(state, onlyAnswered);
+    const doneCount = survey.questions.filter((q) => Boolean(state.answers[q.id]?.choice)).length;
+    const m = state.meta;
+    const lines = [
+      '# 照明业务口径确认结果（20 题）',
+      '',
+      '- 填写人：' + (m.responder?.trim() || '（未填）'),
+      '- 部门 / 岗位：' + (m.dept?.trim() || '（未填）'),
+      '- 适用项目 / 城市：' + (m.city?.trim() || '（未填）'),
+      '- 确认日期：' + (m.date || todayISO()),
+      '- 已确认进度：' + doneCount + ' / ' + survey.questions.length + ' 题' + (onlyAnswered ? '（本次仅导出已填题）' : ''),
+      ''
+    ];
+    survey.groups.forEach((g) => {
+      const gqs = list.filter((q) => q.group === g.id);
+      if (!gqs.length) return;
+      lines.push('## ' + g.name + '（' + g.owner + '）', '');
+      gqs.forEach((q) => {
+        const ans = state.answers[q.id] || {};
+        lines.push('### Q' + q.id + '. ' + q.title);
+        lines.push('- 确认口径：' + (ans.choice || '（未选择）'));
+        if (ans.note && ans.note.trim()) {
+          lines.push('- 补充说明：' + ans.note.trim().replace(/\n+/g, '；'));
+        }
+        lines.push('');
+      });
+    });
+    return lines.join('\n').trim() + '\n';
+  }
+
+  function csvCell(v) {
+    const s = String(v ?? '').replace(/\r\n/g, '\n');
+    return '"' + s.replaceAll('"', '""') + '"';
+  }
+
+  function buildSurveyCsv(state, onlyAnswered) {
+    const list = getExportQuestions(state, onlyAnswered);
+    const groupMap = Object.fromEntries(survey.groups.map((g) => [g.id, g]));
+    const m = state.meta;
+    const header = ['题号', '所属模块', '建议认领角色', '确认问题', '已选口径', '补充说明', '填写人', '部门岗位', '适用项目', '确认日期'];
+    const rows = [header.map(csvCell).join(',')];
+    list.forEach((q) => {
+      const g = groupMap[q.group] || { name: '', owner: '' };
+      const ans = state.answers[q.id] || {};
+      rows.push(
+        [
+          'Q' + q.id,
+          g.name,
+          g.owner.replace(/^建议认领：/, ''),
+          q.title,
+          ans.choice || '未选择',
+          (ans.note || '').trim(),
+          (m.responder || '').trim(),
+          (m.dept || '').trim(),
+          (m.city || '').trim(),
+          m.date || todayISO()
+        ]
+          .map(csvCell)
+          .join(',')
+      );
+    });
+    return '\uFEFF' + rows.join('\r\n') + '\r\n';
+  }
+
+  function downloadText(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function copyTextSafe(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch (_) {
+        // 部分内置浏览器（如企微 WebView）会拒绝 Clipboard API，自动降级到选中复制
+      }
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    if (!ok) throw new Error('copy_failed');
+  }
+
   const special = {
     // 原生 SVG 图表
     archPanorama: () => diag.archPanorama || '',
@@ -197,6 +627,7 @@
 
     comparisons: buildComparisons,
     matrix: buildMatrix,
+    surveyForm: buildSurveyForm,
 
     metrics: () =>
       '<div class="metrics">' +
@@ -503,7 +934,7 @@
     '<aside class="callout insight"><div class="callout-title">这份手册的定位与复用价值</div><p>本文档既是贺州照明业务体系的交接资料与日常研发速查手册，也是一次针对传统行业系统的 <strong>FDE（前线部署工程，深入业务一线打通产品与行业落地）</strong> 工程化实践复盘。整个梳理、重构、环境治理与多轮评测过程累计消耗约 <strong>20 亿 Token</strong>（含研发主会话、侧边清理会话与平台评测，以高频上下文缓存为主）；文中如实保留了方案取舍、测试踩坑与能力边界，可供后续照明新城市接入及智慧建筑等其他业务线直接参考，避免重复投入摸索成本。</p></aside>' +
     h2('按你的角色，5 分钟直达最关心的内容') +
     '<div class="persona-grid">' +
-    '<div class="persona-card"><h3>管理层与业务负责人</h3><p>快速了解为什么要做、工作范围如何演进、重构前后变化、实测效果、当前缺口与下一步需协调事项。</p><div class="persona-links"><a href="#s02">演进脉络</a><a href="#s15">前后效果对比</a><a href="#s16">90 题验收</a><a href="#s17">缺口与面板隐患</a><a href="#s20">3 项待拍板</a></div></div>' +
+    '<div class="persona-card"><h3>管理层与业务负责人</h3><p>快速了解为什么要做、工作范围如何演进、重构前后变化、实测效果、当前缺口，以及 20 项待业务方在线确认口径。</p><div class="persona-links"><a href="#s02">演进脉络</a><a href="#s15">前后效果对比</a><a href="#s16">90 题验收</a><a href="#s17">缺口与面板隐患</a><a href="#s20-sec4">20 题在线确认表</a></div></div>' +
     '<div class="persona-card"><h3>业务系统研发人员</h3><p>10 分钟入门照明业务与设备层级，查看知识库三种用法，开发新 Skill、面板或取数前先查现有能力与数据库字典。</p><div class="persona-links"><a href="#s03">照明业务入门</a><a href="#s05">知识库三种用法</a><a href="#s04">543 对象字典</a><a href="#s11">15 项 Skill 清单</a><a href="#s14">10 条工作规范</a></div></div>' +
     '<div class="persona-card"><h3>蜂巢平台研发与运维</h3><p>掌握 51.8 治理细节、原生网关架构、内存直传机制、四大业务仓库、双机同步与空库恢复。</p><div class="persona-links"><a href="#s10">内存直传改进</a><a href="#s12">51.8 环境架构</a><a href="#s18">四大业务仓库</a><a href="#s22">命令与排错</a></div></div>' +
     '<div class="persona-card"><h3>一线试用与演示同事</h3><p>了解知识库三种使用入口，通过 51.8 快捷登录页 1 分钟切换六个岗位，照着 48 个实测问法直接上手体验。</p><div class="persona-links"><a href="#s05">知识库三种用法</a><a href="#s13">六岗一键登录</a><a href="#s15">48 个实测问法</a><a href="#s17">边界与遗留缺口</a><a href="#s21">系统入口总表</a></div></div>' +
@@ -672,8 +1103,11 @@
         '<hr>' +
         link('15 项 Skill 目录 ↗', '#s11') +
         link('六岗能力矩阵 ↗', '#s14') +
+        link('20 题在线确认表 ↗', '#s20-sec4') +
         link('常用系统地址 ↗', '#s21') +
         link('故障排错手册 ↗', '#s22');
+
+      if ($('#surveyApp')) hydrateSurveyForm(document, false);
 
       if (observer) observer.disconnect();
       observer = new IntersectionObserver(
@@ -719,14 +1153,114 @@
       const vals = [100, 20, 76];
       arr('input', box).forEach((inp, i) => (inp.value = vals[i]));
       $('output', box).textContent = '参与分母 80 盏　→　76 ÷ 80 = 95%';
+      return;
+    }
+
+    // 在线确认表：模块筛选切换
+    const pill = e.target.closest('[data-sv-group]');
+    if (pill) {
+      surveyFilter.group = pill.dataset.svGroup;
+      applySurveyFilter(document);
+      return;
+    }
+
+    // 在线确认表：清除单题已选
+    const clearOne = e.target.closest('[data-sv-clear]');
+    if (clearOne) {
+      const qid = clearOne.dataset.svClear;
+      const state = loadSurveyState();
+      if (state.answers[qid]) {
+        delete state.answers[qid].choice;
+        if (!state.answers[qid].note) delete state.answers[qid];
+        saveSurveyState(state);
+      }
+      hydrateSurveyForm(document, false);
+      setSurveyToast('已清除 Q' + qid + ' 的选项 · ' + nowClock());
+      return;
+    }
+
+    // 在线确认表：复制 / 导出 / 清空草稿
+    const actBtn = e.target.closest('[data-sv-act]');
+    if (actBtn) {
+      const act = actBtn.dataset.svAct;
+      const state = loadSurveyState();
+      const onlyAnswered = Boolean($('#svOnlyAnswered')?.checked);
+      const list = getExportQuestions(state, onlyAnswered);
+      const stamp = (state.meta.date || todayISO()).replaceAll('-', '');
+      const who = (state.meta.responder || '').trim().replace(/[\\/:*?"<>|\s]+/g, '');
+      const suffix = (who ? '-' + who : '') + '-' + stamp;
+
+      if (act === 'reset') {
+        if (!window.confirm('确认清空本机已填写的全部 20 题草稿与姓名信息吗？此操作无法撤销。')) return;
+        try {
+          localStorage.removeItem(SURVEY_KEY);
+        } catch (_) {}
+        surveyFilter.group = 'all';
+        surveyFilter.onlyPending = false;
+        hydrateSurveyForm(document, false);
+        setSurveyToast('已清空本地草稿', 'warn');
+        return;
+      }
+
+      if (onlyAnswered && !list.length) {
+        setSurveyToast('当前尚未填写任何题目，请先勾选至少一题（或取消勾选“导出仅含已填题”）', 'warn');
+        return;
+      }
+
+      if (act === 'copy') {
+        const md = buildSurveyMarkdown(state, onlyAnswered);
+        copyTextSafe(md)
+          .then(() => {
+            const doneCnt = survey.questions.filter((q) => Boolean(state.answers[q.id]?.choice)).length;
+            setSurveyToast('已复制 ' + list.length + ' 题结果（其中已确认 ' + doneCnt + ' 题），可直接粘贴到企微/微信群', 'ok');
+          })
+          .catch(() => {
+            setSurveyToast('浏览器限制剪贴板访问，请改点右侧“导出 Markdown”按钮', 'warn');
+          });
+      } else if (act === 'md') {
+        const md = buildSurveyMarkdown(state, onlyAnswered);
+        downloadText('照明业务口径确认结果' + suffix + '.md', md, 'text/markdown;charset=utf-8');
+        setSurveyToast('已导出 Markdown 文件（共 ' + list.length + ' 题）', 'ok');
+      } else if (act === 'csv') {
+        const csv = buildSurveyCsv(state, onlyAnswered);
+        downloadText('照明业务口径确认结果' + suffix + '.csv', csv, 'text/csv;charset=utf-8');
+        setSurveyToast('已导出 Excel 表格文件 .csv（共 ' + list.length + ' 题）', 'ok');
+      }
     }
   });
 
   $('.mobile').addEventListener('click', () => document.body.classList.toggle('open'));
   $('#mask').addEventListener('click', closeRail);
 
-  // 亮灯率试算与列表即时筛选
+  // 亮灯率试算、在线确认表草稿保存与列表即时筛选
   document.addEventListener('input', (e) => {
+    if (e.target.matches('[data-sv-meta]')) {
+      const state = loadSurveyState();
+      state.meta[e.target.dataset.svMeta] = e.target.value;
+      saveSurveyState(state);
+      setSurveyToast('填写信息已自动暂存 · ' + nowClock());
+      return;
+    }
+
+    if (e.target.matches('[data-sv-note]')) {
+      const qid = e.target.dataset.svNote;
+      const state = loadSurveyState();
+      state.answers[qid] = state.answers[qid] || {};
+      state.answers[qid].note = e.target.value;
+      if (!state.answers[qid].choice && !state.answers[qid].note) delete state.answers[qid];
+      saveSurveyState(state);
+      const card = e.target.closest('.sv-card');
+      const hasChoice = Boolean(state.answers[qid]?.choice);
+      const hasNote = Boolean(e.target.value.trim());
+      if (card) {
+        card.classList.toggle('has-note', !hasChoice && hasNote);
+        const badge = $('[data-sv-badge="' + qid + '"]', card);
+        if (badge && !hasChoice) badge.textContent = hasNote ? '待选口径（已填备注）' : '待确认';
+      }
+      setSurveyToast('Q' + qid + ' 备注已自动暂存 · ' + nowClock());
+      return;
+    }
+
     const calcBox = e.target.closest('.calc');
     if (calcBox) {
       const [plan, excl, lit] = arr('input', calcBox).map((v) => v.valueAsNumber);
@@ -775,6 +1309,24 @@
     }
   });
 
+  // 在线确认表：单选与筛选复选框变更
+  document.addEventListener('change', (e) => {
+    if (e.target.matches('input[data-sv-q]')) {
+      const qid = e.target.dataset.svQ;
+      const state = loadSurveyState();
+      state.answers[qid] = state.answers[qid] || {};
+      state.answers[qid].choice = e.target.value;
+      saveSurveyState(state);
+      hydrateSurveyForm(document, false);
+      setSurveyToast('Q' + qid + ' 已确认并自动暂存 · ' + nowClock(), 'ok');
+      return;
+    }
+    if (e.target.matches('#svOnlyPending')) {
+      surveyFilter.onlyPending = e.target.checked;
+      applySurveyFilter(document);
+    }
+  });
+
   // 全文搜索（⌘K / Ctrl+K）
   const dlg = $('#searchDialog');
   const searchInput = $('#searchInput');
@@ -794,6 +1346,7 @@
           ['s14', '10 条工作规范全文与六岗能力矩阵'],
           ['s15', '五大高频场景“重构前后”对比与 48 个实测问法'],
           ['s18', '四大业务资产仓库分工与跨仓流转'],
+          ['s20-sec4', '20 项照明业务口径在线确认表（支持在线勾选与导出）'],
           ['s21', '常用系统访问地址与故障排错手册']
         ],
         ([id, desc]) => '<a href="' + urlOf(id) + '"><strong>' + escapeText(desc) + '</strong><span>推荐快捷直达</span></a>'
@@ -860,6 +1413,7 @@
     }
     paper.innerHTML = allPages ? pages.map((p) => p.html).join('') : ($('#content article')?.outerHTML || '');
     arr('#paper details').forEach((d) => (d.open = true));
+    if ($('#paper #surveyApp')) hydrateSurveyForm(paper, true);
     window.print();
   }
   $('#one').addEventListener('click', () => doPrint(false));
