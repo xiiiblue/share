@@ -16,32 +16,49 @@
   <header class="topbar">
     <div class="top-inner">
       <a class="brand" href="#overview" aria-label="返回封面">
-        <img src="assets/hive-logo.png" width="26" height="26" alt="">
+        <img src="assets/hive-logo.png" width="25" height="25" alt="">
         <span>HiveOS</span>
         <span class="brand-sep" aria-hidden="true"></span>
         <span class="brand-sub">蜂巢与羲和对比评测</span>
       </a>
-      <nav class="top-nav" aria-label="页面导航">
-        <a href="#overview" class="is-active">核心结论</a>
-        <a href="#summary">分差拆解</a>
-        <a href="#cases">典型案例</a>
-        <a href="#actions">改进清单</a>
-        <a href="#backend">后台实测</a>
-        <a href="#method">评测方法</a>
-        <a href="#items">30 题查证</a>
-      </nav>
+      <div class="top-progress" id="topProgress" aria-live="polite">第 <strong>1</strong> / 7 页 · 核心结论与概览</div>
       <div class="top-actions">
-        <a class="btn-top-cta" href="#items">查 30 题明细</a>
+        <button class="btn-top-ghost btn-menu-toggle" type="button" id="btnMenu" aria-controls="sidenav" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>目录</span>
+        </button>
+        <button class="btn-top-ghost" type="button" id="btnModeToggle" aria-pressed="false">整页连读</button>
         <button class="btn-top-ghost" type="button" id="btnPrint">打印 / PDF</button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- 封面概览 -->
-    <section class="overview" id="overview">
-      <div class="container">
-        <div class="hero-inner">
+  <div class="shell">
+    <aside class="sidenav" id="sidenav" aria-label="报告章节导航">
+      <div class="sidenav-head">
+        <span>报告目录 · 共 7 页</span>
+        <span>30 题实测</span>
+      </div>
+      <nav class="sidenav-list">
+        <a class="sidenav-link is-active" href="#overview" aria-current="page"><span class="sidenav-idx">01</span><span>核心结论与概览</span></a>
+        <a class="sidenav-link" href="#summary"><span class="sidenav-idx">02</span><span>分差拆解与六维得分</span></a>
+        <a class="sidenav-link" href="#cases"><span class="sidenav-idx">03</span><span>五个典型案例</span></a>
+        <a class="sidenav-link" href="#actions"><span class="sidenav-idx">04</span><span>蜂巢五项改进清单</span></a>
+        <a class="sidenav-link" href="#backend"><span class="sidenav-idx">05</span><span>后台速度与调用实测</span></a>
+        <a class="sidenav-link" href="#method"><span class="sidenav-idx">06</span><span>评测方法与局限</span></a>
+        <a class="sidenav-link" href="#items"><span class="sidenav-idx">07</span><span>30 题逐题查证</span></a>
+      </nav>
+      <div class="sidenav-meta">
+        <div><strong>综合均分（23 题）</strong></div>
+        <div>蜂巢 95.65 · 羲和 93.15</div>
+        <div>结果正确性同为 770 / 805</div>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <section class="page-view is-active" id="overview" data-title="核心结论与概览">
+<div class="hero-card">
+<div class="hero-inner">
           <div class="hero-eyebrow">
             <i aria-hidden="true"></i>
             <span>照明业务问答对比评测 · AI 初评</span>
@@ -59,8 +76,8 @@
             <a class="btn-hero-secondary" href="#actions">直接看蜂巢先改哪 5 件事</a>
           </div>
         </div>
-
-        <div class="exec-strip">
+</div>
+<div class="exec-strip">
           <div class="exec-thesis">
             <div class="exec-thesis-label">Executive Summary · 一分钟看懂结论</div>
             <h2>结论：各有所长，优先保留蜂巢严谨性并补齐交付效率</h2>
@@ -92,13 +109,11 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 01 综合结论与分差拆解 -->
-    <section class="section surface-alt" id="summary">
-      <div class="container">
-        <div class="section-head">
+      <section class="page-view" id="summary" data-title="分差拆解与六维得分">
+        <div class="page-panel">
+<div class="section-head">
           <div class="kicker"><span>01</span>分差拆解<small>2.5 分的差距到底差在哪</small></div>
           <h2>算术没拉开差距，分差全在“专业严谨”和“交付干脆”</h2>
           <p>30 道题按评测性质分成三类：10 道业务知识题和 13 道模拟业务题输入完全一致，统一按 100 分制计分；其余 7 道现场查询题因分别连着贺州与桂城两套独立数据，只核查查询口径与逻辑自洽，不参与总分排名。</p>
@@ -212,13 +227,12 @@
           <strong>蜂巢靠“专业严谨”多赚 90 分，却因“拒答与冗长”倒贴回去 32.5 分</strong>
           <p>把六项得分合并看非常清晰：两边在“结果正确性”上同为 770 分（蜂巢仅在 P07 拒答丢 35 分；羲和在 P04 和 K14 各因无依据推断丢 17.5 分）。蜂巢在业务专业性（+30）与推理依据（+60）合计领先 90 分，但在任务完成度（−15）和表达（−17.5）丢了 32.5 分，净胜 57.5 分，均摊到 23 题正好是 2.5 分。需如实说明：本轮属于 AI 非盲评初评、每题仅测一次，不能仅凭此分直接做全面替代决策。</p>
         </div>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <!-- 02 五个最能看出高下的典型案例 -->
-    <section class="section" id="cases">
-      <div class="container">
-        <div class="section-head">
+      <section class="page-view" id="cases" data-title="五个典型案例">
+        <div class="page-panel">
+<div class="section-head">
           <div class="kicker"><span>02</span>典型案例<small>五个直接影响一线工作的真实差异</small></div>
           <h2>分数只是抽象数字，看这五道题立刻明白差距在哪</h2>
           <p>挑出最贴近值班交接、报表复核和台账统计的 5 个场景，对比两套系统到底答了什么、错在哪一步、后台又查到了什么。</p>
@@ -337,13 +351,12 @@
             <div class="case-takeaway"><strong>方法启示：</strong>评判 AI 产品不能只看表面文案，把“压根没查”和“查了但没写出来”分开，才能做出公平、可指导研发的诊断。</div>
           </article>
         </div>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <!-- 03 蜂巢改进清单 -->
-    <section class="section surface-alt" id="actions">
-      <div class="container">
-        <div class="section-head">
+      <section class="page-view" id="actions" data-title="蜂巢五项改进清单">
+        <div class="page-panel">
+<div class="section-head">
           <div class="kicker"><span>03</span>改进清单<small>蜂巢下一轮最该先修的五件事</small></div>
           <h2>先堵住会让人填错报表的洞，再把简单问题变快、变直白</h2>
           <p>以下 5 项建议直接对应本轮暴露的具体题号，按风险从高到低排列（目前仅为研发改进方案，尚未改动线上配置）。</p>
@@ -439,13 +452,12 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <!-- 04 后台实测分析 -->
-    <section class="section" id="backend">
-      <div class="container">
-        <div class="section-head">
+      <section class="page-view" id="backend" data-title="后台速度与调用实测">
+        <div class="page-panel">
+<div class="section-head">
           <div class="kicker"><span>04</span>后台执行实测<small>为什么羲和更快，蜂巢步子更重？</small></div>
           <h2>调齐 298 次模型请求与 404 次工具调用，看清速度差距的真相</h2>
           <p>本次评测未把响应耗时计入质量分，但只读核查双方后台日志后，清楚看到了速度、缓存命中与工具策略的差异。下面这组数据对优化蜂巢极具参考价值。</p>
@@ -540,13 +552,12 @@
         <div class="callout">
           <strong>数据口径说明：</strong>Token 是大模型处理文本的计量单位；生成速度（TPS）按输出 Token 除以生成秒数估算（蜂巢从请求耗时扣除首字等待，羲和采用后台记录的生成时长，两端计时口径存在细微差异）。此外，缓存读取已包含在输入 Token 总量内，因此不能直接拿输入总量对比 API 费用。
         </div>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <!-- 05 评测背景、选题来源与评分方法 -->
-    <section class="section surface-alt" id="method">
-      <div class="container">
-        <div class="section-head">
+      <section class="page-view" id="method" data-title="评测方法与局限">
+        <div class="page-panel">
+<div class="section-head">
           <div class="kicker"><span>05</span>评测方法与局限<small>题目怎么来、分数怎么打、哪些结论不能过度解读</small></div>
           <h2>公开透明的出题过程、对照条件与评分边界</h2>
           <p>为了让评测经得起复盘，这里把历史选题来源、两端真实对照差异、6 项扣分规则以及本轮客观局限全部摊开说明。</p>
@@ -612,13 +623,12 @@
           ③ <strong>剔除预评测题敏感度</strong>：若去掉最初 10 道预评测题，剩余 16 道计分题均分为蜂巢 <strong>99.06</strong> vs 羲和 <strong>93.75</strong>，趋势不变但样本更小；
           ④ <strong>未覆盖长任务</strong>：多轮连续追问、Word/Excel 文件导出与复杂综合任务未纳入本轮，也未重测重构前的旧版蜂巢。
         </div>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <!-- 06 30 题逐题查证 -->
-    <section class="section" id="items">
-      <div class="container">
-        <div class="section-head">
+      <section class="page-view" id="items" data-title="30 题逐题查证">
+        <div class="page-panel">
+<div class="section-head">
           <div class="kicker"><span>06</span>逐题查证<small>全部 30 道题完整底账</small></div>
           <h2>按题型或胜负筛选，点开任意一题查看双方表现</h2>
           <p>编号说明：<code>P</code> 为首批预评测题，<code>K</code> 为业务知识题，<code>S</code> 为模拟计算题，<code>D</code> 为现场数据查询题。所有现场具体数量与明细已按公开分享规范隐去。</p>
@@ -645,7 +655,7 @@
           </div>
         </div>
 
-        <div class="filter-count" id="filterCount" aria-live="polite"></div>
+        <div class="filter-meta"><span id="filterCount" aria-live="polite"></span><span>每页展示 10 题 · 点行展开评分与后台记录</span></div>
 
         <div class="q-list">
 <details class="q-item" id="question-P02" data-type="知识" data-verdict="蜂巢略优">
@@ -1309,12 +1319,26 @@
   </div>
 </details>
         </div>
-      </div>
-    </section>
-  </main>
+<nav class="sub-pager" id="subPager" aria-label="题目分页"></nav>
+        </div>
+      </section>
 
-  <footer class="site-foot">
-    <div class="container">HiveOS 照明业务问答对比评测 · 2026 年 12 月 19 日 · 内部专题沟通材料 · <a class="inline-link" href="#overview">返回顶部</a></div>
-  </footer>
+      <nav class="page-pager" aria-label="章节翻页">
+        <button type="button" class="pager-btn" id="btnPrevPage" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <div><small>上一页</small><span id="prevPageLabel">已是第一页</span></div>
+        </button>
+        <div class="pager-indicator" id="pagerIndicator">1 / 7</div>
+        <button type="button" class="pager-btn is-next" id="btnNextPage">
+          <div><small>下一页</small><span id="nextPageLabel">分差拆解与六维得分</span></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </nav>
+
+      <footer class="site-foot">
+        HiveOS 照明业务问答对比评测 · 2026 年 12 月 19 日 · 内部专题沟通材料
+      </footer>
+    </main>
+  </div>
 </body>
 </html>
