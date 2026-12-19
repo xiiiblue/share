@@ -500,12 +500,13 @@
     special.metrics() +
     h2('执行摘要：本次梳理与重构完成了哪些工作') +
     '<p class="lead">最初的出发点是给蜂巢研发整理一份可查的照明业务手册。随着梳理深入，以贺州照明为样板，依次完成了<strong>三套知识库（683 篇）→ 15 项启用企业 Skill 与复算脚本 → 51.8 六岗开发环境与快捷登录 → 企微群 QueenBee 答疑 → 四个 Git 业务仓库</strong>的整理与衔接，并完成了 90 题收尾实测与空库恢复演练，具备内部继续试用、日常维护和跨项目参考的基础。</p>' +
+    '<aside class="callout insight"><div class="callout-title">这份手册的定位与复用价值</div><p>本文档既是贺州照明业务体系的交接资料与日常研发速查手册，也是一次针对传统行业系统的 <strong>FDE（前线部署工程，深入业务一线打通产品与行业落地）</strong> 工程化实践复盘。文中如实保留了方案取舍、测试踩坑与能力边界，可供后续照明新城市接入及智慧建筑等其他业务线直接参考。</p></aside>' +
     h2('按你的角色，5 分钟直达最关心的内容') +
     '<div class="persona-grid">' +
     '<div class="persona-card"><h3>管理层与业务负责人</h3><p>快速了解为什么要做、工作范围如何演进、重构前后变化、实测效果与下一步最需要拍板的三件事。</p><div class="persona-links"><a href="#s02">演进脉络</a><a href="#s15">前后效果对比</a><a href="#s16">90 题验收</a><a href="#s20">3 项待拍板</a></div></div>' +
-    '<div class="persona-card"><h3>业务系统研发人员</h3><p>10 分钟入门照明业务与设备层级，开发新 Skill、面板或取数前先查现有能力与数据库字典，避免踩坑。</p><div class="persona-links"><a href="#s03">照明业务入门</a><a href="#s04">543 对象字典</a><a href="#s11">15 项 Skill 清单</a><a href="#s14">10 条工作规范</a></div></div>' +
+    '<div class="persona-card"><h3>业务系统研发人员</h3><p>10 分钟入门照明业务与设备层级，查看知识库三种用法，开发新 Skill、面板或取数前先查现有能力与数据库字典。</p><div class="persona-links"><a href="#s03">照明业务入门</a><a href="#s05">知识库三种用法</a><a href="#s04">543 对象字典</a><a href="#s11">15 项 Skill 清单</a><a href="#s14">10 条工作规范</a></div></div>' +
     '<div class="persona-card"><h3>蜂巢平台研发与运维</h3><p>掌握 51.8 治理细节、原生网关架构、内存直传机制、四大业务仓库、双机同步与空库恢复。</p><div class="persona-links"><a href="#s10">内存直传改进</a><a href="#s12">51.8 环境架构</a><a href="#s18">四大业务仓库</a><a href="#s22">命令与排错</a></div></div>' +
-    '<div class="persona-card"><h3>一线试用与演示同事</h3><p>通过 51.8 快捷登录页 1 分钟切换六个岗位，照着 48 个实测问法直接上手体验工作台与企微群答疑。</p><div class="persona-links"><a href="#s13">六岗一键登录</a><a href="#s15">48 个实测问法</a><a href="#s17">AI 能力边界</a><a href="#s21">系统入口总表</a></div></div>' +
+    '<div class="persona-card"><h3>一线试用与演示同事</h3><p>了解知识库三种使用入口，通过 51.8 快捷登录页 1 分钟切换六个岗位，照着 48 个实测问法直接上手体验。</p><div class="persona-links"><a href="#s05">知识库三种用法</a><a href="#s13">六岗一键登录</a><a href="#s15">48 个实测问法</a><a href="#s17">AI 能力边界</a><a href="#s21">系统入口总表</a></div></div>' +
     '</div>' +
     h2('全链路业务体系全景图') +
     renderWidget('archPanorama') +
@@ -787,7 +788,7 @@
       hitsEl.innerHTML = mapJoin(
         [
           ['s01', '从一个分母说起：亮灯率口径与跨部门断点'],
-          ['s04', '数据库字典重建：543 个对象逐一精准定位'],
+          ['s05', '知识库怎么用：内网知识站、蜂巢工作台与企微群三种入口'],
           ['s10', '内存直传突破：告别大模型手抄明细出错'],
           ['s11', '15 项启用企业 Skill 完整复用目录'],
           ['s14', '10 条工作规范全文与六岗能力矩阵'],
