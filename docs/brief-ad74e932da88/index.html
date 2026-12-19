@@ -58,9 +58,12 @@
       <section class="page-view is-active" id="overview" aria-labelledby="title-overview" data-title="先看结论">
 <div class="hero-card">
         <div class="hero-eyebrow"><i aria-hidden="true"></i>照明问答 · 第二轮评测与优化复盘<time datetime="2026-12-20">2026年12月20日</time></div>
-        <h1 id="title-overview" tabindex="-1">蜂巢与羲和的第二轮评测<br><em>提速之后，为什么做减法？</em></h1>
-        <p class="hero-lead">一份周报写着“本周有68台终端发生故障”。值班员能把这句话发出去吗？两套系统都看出了数字里的问题。<strong>真正拉开差距的，是它们接下来建议值班员怎么写。</strong></p>
-        <div class="hero-actions"><a class="btn-hero-primary" href="#start">从第一轮说起 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="btn-hero-secondary" href="#cases">看这份周报</a><a class="btn-hero-secondary" href="#detours">看走过的弯路</a></div>
+        <h1 id="title-overview" tabindex="-1">蜂巢同题复测，<em>等待时间缩短54%至63%</em></h1>
+<p class="score-lead">同样的30道照明题，蜂巢用两种对话引擎各跑一遍。优化后，<strong>总Token用量减少54%至56%，每千题估算费用降低约八成。</strong></p>
+<div class="run-stats"><div class="run-row"><strong>Hive Pi</strong><dl><div><dt>等待中位数</dt><dd><b>少等13.66秒</b><small>21.66 → 8.00秒</small></dd></div><div><dt>30题总Token</dt><dd><b>节省223.37万</b><small>399.99 → 176.63万</small></dd></div><div><dt>每千题估算费用</dt><dd><b>降低79.0%</b><small>37.92 → 7.97元</small></dd></div></dl></div><div class="run-row"><strong>OpenCode</strong><dl><div><dt>等待中位数</dt><dd><b>少等11.82秒</b><small>21.96 → 10.14秒</small></dd></div><div><dt>30题总Token</dt><dd><b>节省216.59万</b><small>402.43 → 185.84万</small></dd></div><div><dt>每千题估算费用</dt><dd><b>降低79.9%</b><small>37.31 → 7.51元</small></dd></div></dl></div></div>
+<p class="run-note">箭头左边是各引擎优化前的实测，右边是用第44版问数模板重做同一套题的结果。等待时间算到答完，Token包含输入和输出。费用按同一套单价估算。百分比取整，实际等待也受模型生成速度影响。</p>
+<p class="run-vs"><strong>蜂巢和羲和谁答得更好？</strong>在双方第一次做这30道新题时，蜂巢答对28题，羲和答对27题。等到完整答复的中位时间分别为22.28秒和33.18秒。此后只重测蜂巢，第45版只做了工作台抽查。</p>
+<div class="hero-actions"><a class="btn-hero-primary" href="#speed">看同速估算 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="btn-hero-secondary" href="#cost">看费用怎么算</a><a class="btn-hero-secondary" href="#detours">看走过的弯路</a></div>
       </div><div class="exec-strip"><div class="exec-thesis"><div class="exec-thesis-label">这次评测给出的建议</div><h2>交班和审表，可以先让蜂巢起草</h2>
 <p><strong>比答案，双方只差1题。</strong>再看解释和建议，蜂巢有21题占优，较少把猜测写成原因。羲和在两道时长题上说得更清楚。</p>
 <p><strong>后来只重测蜂巢。</strong>我们用蜂巢的两种对话引擎反复做同一套题，边测边改。减少重复查找和解释后，即使假设双方生成文字一样快，蜂巢多数题也能早些答完。</p>
