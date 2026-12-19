@@ -58,11 +58,23 @@
       <section class="page-view is-active" id="overview" aria-labelledby="title-overview" data-title="先看结论">
 <div class="hero-card">
         <div class="hero-eyebrow"><i aria-hidden="true"></i>照明问答 · 第二轮评测与优化复盘<time datetime="2026-12-20">2026年12月20日</time></div>
-        <h1 id="title-overview" tabindex="-1">蜂巢同题复测，<em>等待时间缩短54%至63%</em></h1>
-<p class="score-lead">同样的30道照明题，蜂巢用两种对话引擎各跑一遍。优化后，<strong>总Token用量减少54%至56%，每千题估算费用降低约八成。</strong></p>
-<div class="run-stats"><div class="run-row"><strong>Hive Pi</strong><dl><div><dt>等待中位数</dt><dd><b>少等13.66秒</b><small>21.66 → 8.00秒</small></dd></div><div><dt>30题总Token</dt><dd><b>节省223.37万</b><small>399.99 → 176.63万</small></dd></div><div><dt>每千题估算费用</dt><dd><b>降低79.0%</b><small>37.92 → 7.97元</small></dd></div></dl></div><div class="run-row"><strong>OpenCode</strong><dl><div><dt>等待中位数</dt><dd><b>少等11.82秒</b><small>21.96 → 10.14秒</small></dd></div><div><dt>30题总Token</dt><dd><b>节省216.59万</b><small>402.43 → 185.84万</small></dd></div><div><dt>每千题估算费用</dt><dd><b>降低79.9%</b><small>37.31 → 7.51元</small></dd></div></dl></div></div>
+        <h1 id="title-overview" tabindex="-1">蜂巢追上羲和了吗？</h1>
+<p class="race-lead"><strong>等待时间已经反超，缓存命中率还差约1个百分点。</strong>按相同的模型生成速度估算，优化后的蜂巢比羲和少等43%至50%。虽然命中率仍略低，蜂巢处理的文字更少，估算费用也低了约六成。</p>
+<p class="race-history">第一轮，等到完整答复的中位时间是蜂巢<strong>51.15秒</strong>、羲和<strong>12.55秒</strong>。蜂巢要等约4倍的时间，输入缓存命中率也落后14.22个百分点（84.20%对98.42%）。</p>
+<table class="race"><caption>第二轮同一套30题，蜂巢优化前后与羲和对照</caption>
+<thead><tr><th scope="col">比较项</th><th scope="col">羲和<br>首测</th><th scope="col">蜂巢<br>首测</th><th scope="col">蜂巢复测<br>Hive Pi</th><th scope="col">蜂巢复测<br>OpenCode</th></tr></thead>
+<tbody>
+<tr><th scope="row">实际等待</th><td>33.18秒</td><td>22.28秒</td><td>8.00秒</td><td>10.14秒</td></tr>
+<tr><th scope="row">同速估算</th><td>32.56秒</td><td>47.25秒</td><td>16.20秒</td><td>18.50秒</td></tr>
+<tr><th scope="row">缓存命中率</th><td>98.08%</td><td>85.12%</td><td>97.07%</td><td>96.98%</td></tr>
+<tr><th scope="row">总Token</th><td>832.87万</td><td>364.08万</td><td>176.63万</td><td>185.84万</td></tr>
+<tr><th scope="row">每千题估价</th><td>19.59元</td><td>35.49元</td><td>7.97元</td><td>7.51元</td></tr>
+</tbody></table>
+<p class="race-note">两轮题目不同。第二轮双方首次作答，蜂巢答对28题，羲和答对27题。之后只有蜂巢用第44版问数模板重做原题，羲和沿用首测记录。第45版只做了工作台抽查。</p>
+<p class="race-note">等待时间均取中位数。把生成速度统一折算为每秒90个Token，蜂巢首测比羲和多等14.69秒，优化后少等14.06至16.36秒。总Token含输入与输出，费用按同一套假设单价计算。</p>
+<details class="run-detail"><summary>蜂巢自身提速54%至63%，两种引擎各省了多少？</summary><div class="run-stats"><div class="run-row"><strong>Hive Pi</strong><dl><div><dt>等待中位数</dt><dd><b>少等13.66秒</b><small>21.66 → 8.00秒</small></dd></div><div><dt>30题总Token</dt><dd><b>节省223.37万</b><small>399.99 → 176.63万</small></dd></div><div><dt>每千题估算费用</dt><dd><b>降低79.0%</b><small>37.92 → 7.97元</small></dd></div></dl></div><div class="run-row"><strong>OpenCode</strong><dl><div><dt>等待中位数</dt><dd><b>少等11.82秒</b><small>21.96 → 10.14秒</small></dd></div><div><dt>30题总Token</dt><dd><b>节省216.59万</b><small>402.43 → 185.84万</small></dd></div><div><dt>每千题估算费用</dt><dd><b>降低79.9%</b><small>37.31 → 7.51元</small></dd></div></dl></div></div>
 <p class="run-note">箭头左边是各引擎优化前的实测，右边是用第44版问数模板重做同一套题的结果。等待时间算到答完，Token包含输入和输出。费用按同一套单价估算。百分比取整，实际等待也受模型生成速度影响。</p>
-<p class="run-vs"><strong>蜂巢和羲和谁答得更好？</strong>在双方第一次做这30道新题时，蜂巢答对28题，羲和答对27题。等到完整答复的中位时间分别为22.28秒和33.18秒。此后只重测蜂巢，第45版只做了工作台抽查。</p>
+</details>
 <div class="hero-actions"><a class="btn-hero-primary" href="#speed">看同速估算 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="btn-hero-secondary" href="#cost">看费用怎么算</a><a class="btn-hero-secondary" href="#detours">看走过的弯路</a></div>
       </div><div class="exec-strip"><div class="exec-thesis"><div class="exec-thesis-label">这次评测给出的建议</div><h2>交班和审表，可以先让蜂巢起草</h2>
 <p><strong>比答案，双方只差1题。</strong>再看解释和建议，蜂巢有21题占优，较少把猜测写成原因。羲和在两道时长题上说得更清楚。</p>
