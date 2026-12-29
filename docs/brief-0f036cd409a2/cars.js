@@ -1,6 +1,8 @@
 import {group,scene,pi,box,cyl,ball,bake,clear,shadow,clamp,iron,cream} from './world.js';
+import * as T from './vendor/three.module.min.js';
+import {hurt} from './citizens.js?v=2';
 export const cars=[];
-const dark=0x202c35,glass=0x264958,chrome=0xd8d9cd;
+const dark=0x202c35,glass=new T.MeshBasicMaterial({color:0x346481,transparent:true,opacity:.28,depthWrite:false}),chrome=0xd8d9cd;
 function create(x,z,angle,color,style=0){
  const root=group(scene),car=group(root),wheels=[];
  const long=style===1,back=long?1.46:.88,roof=long?1.56:1.44;
@@ -10,6 +12,20 @@ function create(x,z,angle,color,style=0){
  box(car,glass,0,1.18,(back-.78)/2,1.69,.55,back+.78);
  box(car,glass,0,1.2,-.962,1.64,.67,.11).rotation.x=.625;
  box(car,glass,0,1.21,back+.118,1.64,.61,.13).rotation.x=-.446;
+ const id=cars.length,occupied=id>=11||id%3===1;
+ const driver=occupied?{id,name:['洛伦','佩德罗','赛琳','里卡多'][id%4],seat:group(root,-.424,0,-.33)}:null;
+ if(driver){
+  const seat=driver.seat,skin=id%2?0xffbd89:0xdc9661;
+  box(seat,id%2?0xf1bc48:0x5ab49c,0,1.02,0,.49,.25,.27);
+  ball(seat,skin,0,1.23,0,.34,.36,.34);
+  ball(seat,0x3e2623,0,1.34,.026,.38,.19,.37);
+  for(let k of [-1,1]){
+   ball(seat,0x211f2a,.067*k,1.24,-.15,.04);
+   ball(seat,skin,.173*k,1.055,-.266,.115)
+  }
+  bake(seat,false)
+ }
+ for(let k of [-1,1])box(car,dark,.42*k,1.1,.03,.56,.4,.17);
  box(car,style===2?cream:color,0,roof,(back-.77)/2,1.69,.115,back+.89);
  if(long)box(car,color,0,1.46,.29,1.66,.18,2.31);
  for(let s of [-1,1]){
@@ -47,7 +63,7 @@ function create(x,z,angle,color,style=0){
  box(car,cream,0,.807,-2.094,.112,.103,.028);
  shadow(root,0,0,3.6,6.65,.022);
  bake(car,false);
- const v={root,wheels,color,x,z,angle,speed:0,style,route:null};
+ const v={driver,vx:0,vz:0,root,wheels,color,x,z,angle,speed:0,style,route:null};
  update(v,0);cars.push(v);return v
 }
 function update(v,dt){
@@ -74,26 +90,85 @@ export function garage(){
  }
 }
 const road=(x,z)=>Math.abs(x)<57.9&&Math.abs(z)<35.9&&
- ([-54,-18,18,54].some(a=>Math.abs(x-a)<3.65)||[-32,0,32].some(a=>Math.abs(z-a)<3.65));
+ ([-54,-18,18,54].some(a=>Math.abs(x-a)<5.85)||[-32,0,32].some(a=>Math.abs(z-a)<5.85));
 export function inCar(x,z,v,margin=0){
  let dx=x-v.x,dz=z-v.z,co=Math.cos(v.angle),si=Math.sin(v.angle);
  return Math.abs(dx*co+dz*si)<1.01+margin&&Math.abs(dz*co-dx*si)<2.11+margin
 }
-export function drive(v,throttle,steer,brake,dt,people){
+function move(v,x,z){
+ const si=Math.sin(v.angle),co=Math.cos(v.angle);
+ for(const d of [-1.08,0,1.08]){
+  const a=x+si*d,b=z-co*d;
+  if(!road(a,b)||!clear(a,b,.96))return false
+ }
+ v.x=x;v.z=z;return true
+}
+export function drive(v,throttle,steer,brake,dt){
  const old=v.angle;
- v.speed+=throttle*dt*6.1;
- v.speed=clamp(v.speed,-5,14);
+ v.speed=clamp(v.speed+throttle*dt*6.1,-5,14);
  v.speed=Math.sign(v.speed)*Math.max(0,Math.abs(v.speed)-dt*(brake?17:throttle?.7:3));
  v.angle+=steer*dt*clamp(v.speed*.31,-1.44,1.44);
- let si=Math.sin(v.angle),co=Math.cos(v.angle),x=v.x+si*v.speed*dt,z=v.z-co*v.speed*dt;
- for(let d of [-1.08,0,1.08]){
-  const a=x+si*d,b=z-co*d;
-  if(!road(a,b)||!clear(a,b,.93)||cars.some(o=>o!==v&&inCar(a,b,o,.89))||
-     people.some(p=>Math.hypot(p.root.position.x-a,p.root.position.z-b)<1.26)){
-   v.speed=0;v.angle=old;return
+ if(!move(v,v.x+Math.sin(v.angle)*v.speed*dt,v.z-Math.cos(v.angle)*v.speed*dt)){
+  v.speed*=-.16;v.angle=old
+ }
+}
+// 用车体的四条分离轴找最小穿透方向，分开两车，并按接近速度交换法向冲量。
+function contact(a,b){
+ const dx=b.x-a.x,dz=b.z-a.z;
+ if(dx*dx+dz*dz>22)return;
+ const axes=v=>[[Math.cos(v.angle),Math.sin(v.angle)],[Math.sin(v.angle),-Math.cos(v.angle)]];
+ const A=axes(a),B=axes(b);
+ let depth=Infinity,nx,nz;
+ for(const [x,z] of [...A,...B]){
+  const radius=([r,f])=>.96*Math.abs(x*r[0]+z*r[1])+2.09*Math.abs(x*f[0]+z*f[1]);
+  const dot=dx*x+dz*z,overlap=radius(A)+radius(B)-Math.abs(dot);
+  if(overlap<=0)return;
+  if(overlap<depth){depth=overlap;nx=dot<0?-x:x;nz=dot<0?-z:z}
+ }
+ const project=v=>nx*Math.sin(v.angle)-nz*Math.cos(v.angle);
+ const normal=v=>project(v)*v.speed+nx*v.vx+nz*v.vz;
+ const impact=normal(a)-normal(b);
+ const separate=(v,d)=>move(v,v.x+d*nx,v.z+d*nz);
+ const shifted=separate(b,depth*.5);
+ if(!separate(a,shifted?-depth*.5:-depth))separate(b,depth*.5);
+ if(impact<=0)return;
+ function impulse(v,f){
+  if(v.route&&impact>1)v.route=null;
+  const along=f*project(v);
+  v.speed+=along;
+  v.vx+=nx*f-along*Math.sin(v.angle);
+  v.vz+=nz*f+along*Math.cos(v.angle)
+ }
+ impulse(a,-.64*impact);impulse(b,.64*impact);
+ return impact
+}
+export function collisions(dt,active,people,notify){
+ for(const v of cars){
+  if(!v.route){
+   // 未驾驶的车受撞后继续滑行，逐渐停下。
+   const roll=v===active?0:v.speed;
+   if(roll||v.vx||v.vz){
+    if(!move(v,v.x+(v.vx+roll*Math.sin(v.angle))*dt,v.z+(v.vz-roll*Math.cos(v.angle))*dt)){
+     v.vx=v.vz=0;if(roll)v.speed=0
+    }
+    const drag=n=>Math.sign(n)*Math.max(0,Math.abs(n)-dt*4.8);
+    v.vx=drag(v.vx);v.vz=drag(v.vz);
+    if(roll)v.speed=drag(roll)
+   }
+  }
+  const speed=Math.hypot(v.speed,v.vx,v.vz);
+  if(!v.route&&speed>.35)for(const p of people){
+   const {x,z}=p.root.position;
+   if(p.down||p.fall||!inCar(x,z,v,.24))continue;
+   hurt(p,Math.ceil(speed*14),true);v.speed*=.83;
+   if(v===active)notify(p.hp?'行人倒地':'行人身亡',speed)
   }
  }
- v.x=x;v.z=z;update(v,dt)
+ for(let i=0;i<cars.length;i++)for(let j=0;j<i;j++){
+  const a=cars[i],b=cars[j],impact=contact(a,b);
+  if(impact>1.25&&(a===active||b===active))notify('车辆碰撞',impact)
+ }
+ for(const v of cars)update(v,dt)
 }
 export function traffic(dt,player,people){
  for(const v of cars){
@@ -106,10 +181,10 @@ export function traffic(dt,player,people){
    const nx=px-v.x,nz=pz-v.z;
    return Math.abs(nx*dz-nz*dx)<1.5&&nx*dx+nz*dz>0&&nx*dx+nz*dz<4.7
   };
-  if(hazard(player.x,player.z)||people.some(p=>hazard(p.root.position.x,p.root.position.z))||
+  if(hazard(player.x,player.z)||people.some(p=>!p.down&&hazard(p.root.position.x,p.root.position.z))||
     cars.some(o=>o!==v&&inCar(v.x+dx*3,v.z+dz*3,o,.79))){v.speed=0;continue}
   v.angle+=Math.atan2(Math.sin(a-v.angle),Math.cos(a-v.angle))*Math.min(1,dt*5);
-  v.speed=4.75;v.x+=dx*step;v.z+=dz*step;update(v,dt)
+  v.speed=4.75;v.x+=dx*step;v.z+=dz*step
  }
 }
 // 座舱在独立场景绘制，不受建筑近平面和太阳阴影影响。

@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>晴湾漫游 · Solana</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div id="view"></div>
@@ -15,16 +15,18 @@
  <section id="place">
   <div class="time"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><b id="clock">09:10</b><i></i>SOLANA</div>
   <h1 id="street">市集街</h1>
+  <div id="stats"><i></i><b id="health">100</b><span id="money">80</span><span id="boost"></span></div>
  </section>
  <button id="mini" aria-label="打开城市地图"><canvas width="360" height="360"></canvas></button>
  <div class="tools">
   <button id="openMap" aria-label="地图"><svg viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg></button>
   <button id="pause" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></svg></button>
  </div>
- <div id="reticle"></div><div id="waypoint"></div>
+ <div id="damage"></div><div id="reticle"></div><div id="waypoint"></div>
  <div id="stick"><i></i></div>
  <div id="actions">
   <button id="act" class="idle"><strong>E</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3v4l5-4h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM7 9h10m-10 4h6"/></svg><span>交谈</span></button>
+  <button id="fire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg><span>出拳</span></button>
   <button id="run"><svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M5 19l7-7 7 7"/></svg><span>快走</span></button>
  </div>
  <div id="speed"></div>
@@ -32,10 +34,22 @@
 </div>
 <dialog id="menu">
  <div class="overline">S O L A N A　 /　 晴 湾 漫 游</div>
- <h2>休息一下</h2>
+ <header><h2>暂停 · 选择装备</h2><small id="stamps"></small></header>
+ <div id="kit">
+  <button><svg viewBox="0 0 60 40"><path d="M17 33v-5l-4-6V12a4 4 0 0 1 8 0V8a4 4 0 0 1 8 0v1a4 4 0 0 1 8 0v3a4 4 0 0 1 8 0v10l-5 7v4zM21 12v6m8-9v8m8-5v5M14 21h13l5 5m-5-5 4-3h11"/></svg>空手</button>
+  <button><svg viewBox="0 0 60 40"><path d="m7 30 15-10 4 6L11 36zM18 16l12 15M24 20 54 4Q49 20 28 25zM14 30l5-3"/></svg>小刀</button>
+  <button><svg viewBox="0 0 60 40"><path d="M11 9h43v10H29l-2 7h-8l-3 9H6l7-16H9zm2 10h16m-10 7 3-7m1-10V6h-6v3m31 0V6M15 13h5m-6 3h5"/></svg>手枪</button>
+  <button><svg viewBox="0 0 60 40"><path d="M2 17h15v-3h14l4 2h9v6H18l-15 6zM20 22l-3 9h4l3-9m3 0q0 9 6 13l5-4q-5-4-5-9m11-3h14m-14-3h8v-5m-22 5v5m4-2h6"/></svg>AK-47</button>
+ </div>
  <div id="controls"></div>
- <button class="primary" id="resume">继续漫游</button>
- <button class="secondary" id="reset">回到市集起点</button>
+ <footer><button class="secondary" id="reset">回到市集起点</button><button class="primary" id="resume">继续游戏</button></footer>
+</dialog>
+<dialog id="shop">
+ <div class="overline" id="clerk"></div>
+ <header><h2 id="store"></h2><b id="cash"></b></header>
+ <div id="greeting"></div>
+ <div id="items"></div>
+ <button class="secondary" id="leave">下次再来</button>
 </dialog>
 <dialog id="atlas">
  <header><h2>晴湾地图</h2><button id="close" aria-label="关闭">×</button></header>
@@ -44,7 +58,7 @@
 </dialog>
 <div id="loading">正在打开晴湾…</div>
 <script type="module">
- import('./main.js').catch(error=>{
+ import('./main.js?v=2').catch(error=>{
   console.error(error);
   document.querySelector('#loading').textContent='场景加载失败，请用支持 WebGL 的浏览器打开链接并刷新。';
  });

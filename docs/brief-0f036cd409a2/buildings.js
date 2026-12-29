@@ -130,9 +130,17 @@ function building(x,z,s,id){
   for(let k of [-1,1]){
    solid(accent,a+k*1.07,.55,b,.55,.11,.61);
    for(let n of [-1,1])for(let m of [-1,1])box(g,wood,a+k*1.07+n*.22,.25,b+m*.24,.065,.5,.065);
-   cyl(g,cream,a+k*.52,.863,b,.182,.035);cyl(g,0xf4e3c5,a+k*.52,.933,b,.077,.125,.09);
+   const u=a+k*.52;
+   cyl(g,cream,u,.863,b,.21,.035);
+   box(g,accent,a+k*1.33,.87,b,.12,.68,.58);
+   if(id!==4){
+    ball(g,id===15?0x9e4528:0x548691,u,.927,b,.31,.108,.147);
+    if(id===16)cyl(g,0x427585,u+.168,.93,b,.075,.023,.075,3);
+    for(let j=-1;j<=1;j++)ball(g,j?0x78a341:0xf36634,u+.085*j,.918,b+.103,.078);
+    continue
+   }
+   cyl(g,0xf4e3c5,a+k*.52,.933,b,.077,.125,.09);
    cyl(g,0x844328,a+k*.52,.995,b,.077,.014);
-   box(g,accent,a+k*1.33,.87,b,.12,.68,.58)
   }
  };
  const painting=(a,b,y)=>{
@@ -200,7 +208,7 @@ function building(x,z,s,id){
  }
  if(kind==='cafe'){
   solid(oak,-3,.53,.9,1.41,1.04,.65);
-  sign(g,'CAFÉ',-3,.65,1.24,1.34,.58,'#203832')
+  sign(g,id===4?'CAFÉ':'MENU',-3,.65,1.24,1.34,.58,'#203832')
  }
  for(let i of [-1,1]){
   const u=i*4.97;plant(g,u,.02,.74,1.34,kind==='bloom');block(x+u*s,z+.74*s,.5,.5);
