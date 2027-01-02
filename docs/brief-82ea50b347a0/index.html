@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Hello World! · 摘星星</title>
+  <link rel="icon" href="star.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scene.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <strong>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8q4 0 5 5l1 6q0 4-3.5 2L15 16H9l-3.5 3Q2 21 2 17l1-6q1-5 5-5Z"/><path d="M6 11h4m-2-2v4m7-1h.2m2.3-2h.2"/></svg>
+        Pixel Arcade
+      </strong>
+      <button id="sound" aria-label="音效" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg>
+      </button>
+      <button id="expand" aria-label="全屏" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="on" d="M9 4v5H4m11-5v5h5m0 6h-5v5m-6 0v-5H4"/></svg>
+      </button>
+    </header>
+    <section aria-label="Hello World!">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div id="menu">
+        <div class="mascot"><img src="star.svg" alt=""><i></i><i></i><i></i><i></i></div>
+        <h1><canvas id="titleArt" width="80" height="11">Hello World!</canvas></h1>
+        <p id="message" role="status">点亮 5 颗星，看看你有多快！</p>
+        <button id="play"><span>开始游戏</span></button>
+      </div>
+      <div id="hud" hidden>
+        <div><img src="star.svg" alt="已收集"><b id="score">0 / 5</b></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b id="time">0.00 s</b></div>
+      </div>
+      <button id="star" aria-label="点亮星星" hidden><img src="star.svg" alt="" draggable="false"></button>
+    </section>
+  </main>
+</body>
+</html>
