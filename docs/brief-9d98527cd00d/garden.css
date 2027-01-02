@@ -30,19 +30,6 @@ button:focus-visible{outline:3px solid #ffe193;outline-offset:3px}
 .pet{position:absolute;bottom:0;right:0;border:none;padding:0;background:none;filter:drop-shadow(0 12px 6px #0d140c80)}
 .pet:before{content:"";position:absolute;inset:85% 1% 0;background:radial-gradient(ellipse,#15150daa,transparent 69%);z-index:-1}
 .mouth{position:absolute}
-.head,.chin{transform-origin:var(--neck);transition:rotate .2s}
-.chin{transform-origin:var(--jaw)}
-.gape{opacity:0}
-.tongue{transform-origin:49px 47px;animation:flick 3s infinite}
-@keyframes flick{0%,55%,85%,100%{scale:0}66%,78%{scale:1}73%{scale:.6}}
-.reach .head{rotate:4deg}
-.eating .head{animation:nod 1.3s ease}
-.eating .tongue{display:none}
-.eating .chin{animation:bite 1.3s}
-.eating .gape{animation:open 1.3s}
-@keyframes nod{0%,100%{rotate:0deg}30%{rotate:-5deg}49%,72%{rotate:6deg}60%,83%{rotate:-2deg}}
-@keyframes bite{0%,45%,67%,93%{rotate:0deg}30%,58%,78%{rotate:-16deg}}
-@keyframes open{0%,45%,67%,93%,100%{opacity:0}30%,58%,78%{opacity:1}}
 .bubble{display:table;background:#081e1ac9;padding:11px 19px;border-radius:20px;margin:14px auto;font-size:16px}
 .tools{display:flex;gap:10px;justify-content:center}
 .tools button{display:flex;align-items:center;gap:8px;min-height:66px;font-weight:600}
@@ -86,3 +73,38 @@ h1:before,h1:after{width:.7em}
 .trail .pet:disabled{cursor:default}
 .trail .pet .prize:nth-child(3){right:34%;top:-36%}
 .trail .pet .prize:nth-child(4){right:68%}
+.pet{width:100%;aspect-ratio:1;touch-action:manipulation}
+.pet canvas{display:block;width:100%;height:100%}
+.pet:before{inset:78% 9% 1%;background:radial-gradient(ellipse,#201706a6,transparent 68%)}
+#preview{position:relative;width:min(51svh,85vw,530px);margin:-3.5vh auto 0;cursor:grab}
+.choose #world:after{background:linear-gradient(#051913cf,transparent 38%,#123b2812 64%,#091e1bee)}
+.choose p{margin-bottom:0}
+.choose h1{font-size:clamp(32px,6vh,56px)}
+.choose .grid{grid-template-columns:repeat(12,1fr);gap:10px}
+.choose .card{font-size:15px;padding:4px 3px 8px;border-radius:11px}
+.portrait{display:block;width:100%;aspect-ratio:1;background:url(zodiac.webp) no-repeat;background-size:400% 300%}
+.choose .primary{margin-top:20px}
+#world.storm{filter:brightness(.64) saturate(.63) hue-rotate(52deg)}
+#world.dawn{filter:saturate(1.25)}
+#world.autumn{filter:hue-rotate(-32deg) saturate(1.3)}
+#world i{position:absolute;width:2px;height:48px;background:linear-gradient(transparent,#fff9);animation:rain .79s linear infinite}
+@keyframes rain{from{transform:translate(8vw,-10vh) rotate(9deg)}to{transform:translate(-8vw,105vh) rotate(9deg)}}
+@media(max-width:850px){
+.choose .grid{grid-template-columns:repeat(6,1fr);gap:8px}
+.choose .card{font-size:13px}
+#preview{width:min(38svh,85vw);margin-top:0}
+.choose p{font-size:14px}
+}
+.choose h1{white-space:nowrap;font-size:clamp(30px,min(10vw,6vh),56px)}
+#film{display:block;margin:16px auto 0;border-radius:24px;font-size:14px;padding:7px 17px}
+small{margin-top:9px}
+.movie .stage{width:min(94vw,80vh);margin:auto}
+.movie #world:after{background:linear-gradient(#0016166b,transparent 35%,transparent 75%,#00161694)}
+.movie #world{transition:filter 1s}
+.movie .pet{cursor:default}
+.movie .pet:hover{transform:none;filter:drop-shadow(0 12px 6px #0d140c80)}
+.movie progress{position:absolute;bottom:5%;left:20%;width:60%;height:4px;accent-color:#f7ca70}
+#world.snow{filter:saturate(.23) hue-rotate(85deg) brightness(.75)}
+#world.snow i,#world.autumn i{width:7px;height:7px;background:white;animation:fall 5s linear infinite;border-radius:100%}
+#world.autumn i{background:#ffb33a;width:13px;border-radius:90% 0;animation-duration:7s}
+@keyframes fall{from{transform:translate(4vw,-10vh)}to{transform:translate(-8vw,105vh) rotate(520deg)}}
