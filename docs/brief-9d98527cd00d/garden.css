@@ -180,3 +180,8 @@ main,.atlas button,.atlas{min-width:0}
 .atlas{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:800px){.atlas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:365px){.atlas strong{font-size:16px}.games{gap:3px}.games button{font-size:13px;padding-inline:6px}.extra button,.extra #film{font-size:13px;padding:9px 7px}}
+
+/* 正面小院只用于领养、家中互动和院内玩具。 */
+.home #world,.choose #world,.play #world.scene0{background-image:url(court.webp)}
+.home #world:after{background:linear-gradient(#132724cb,#11252282 25%,transparent 41%,transparent 56%,#112822e8 92%)}
+.pet:before{transform:scale(calc(1 - var(--lift,0)*.48));opacity:calc(1 - var(--lift,0)*.67)}

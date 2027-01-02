@@ -4,9 +4,28 @@ const key='zodiac-courtyard:v1'
 const places=['生肖小院','桃花谷','月牙湖','珊瑚湾','极光雪原','金枫岭','云上天宫']
 const paw='<span aria-hidden="true">✦</span>'
 const sound=document.querySelector('#sound')
-const music=new Audio('audio/garden.mp3')
-music.loop=true
-music.volume=.48
+const courtyard=new Audio('audio/court.mp3')
+const travel=new Audio('audio/garden.mp3')
+let music=courtyard
+for(const track of [courtyard,travel]){
+  track.loop=true
+  track.volume=.45
+}
+function scoreFor(place){
+  const next=place?travel:courtyard
+  if(next===music)return
+  music.pause()
+  music=next
+  if(started&&!document.hidden)resume()
+}
+const jumps={soar:new Audio('audio/soar.mp3'),land:new Audio('audio/land.mp3')}
+function jumpSound(id){
+  if(!enabled||!started||document.hidden)return
+  const clip=jumps[id]
+  clip.currentTime=0
+  clip.volume=.38
+  clip.play().catch(()=>{})
+}
 const effect=new Audio()
 effect.volume=.32
 let enabled=true,started=false
@@ -33,9 +52,10 @@ sound.onclick=()=>{
   enabled=!enabled
   toggle()
   if(enabled)resume()
-  else {music.pause();effect.pause()}
+  else {music.pause();effect.pause();Object.values(jumps).forEach(c=>c.pause())}
 }
 function garden(place=0){
+  scoreFor(place)
   world.style.backgroundPosition=''
   world.innerHTML=''
   world.className='scene'+place
@@ -63,7 +83,7 @@ function choose(){
   const adopt=document.querySelector('#adopt')
   function select(i){
     selected=i
-    main.querySelector("#preview").innerHTML=portrait(i,showAge)
+    life.mount(main.querySelector('#preview'),i,showAge,'preview')
     main.querySelectorAll('#ages button').forEach((b,j)=>{
       b.setAttribute('aria-pressed',j===showAge)
       b.onclick=()=>{showAge=j;select(i)}
@@ -107,7 +127,7 @@ function home(message='', mode='rest'){
   const mouth=main.querySelector('.mouth')
   const bubble=main.querySelector('.bubble')
   let busy=false
-  main.querySelector('#switch').onclick=()=>{if(!busy){life.act('leap');play('bell')}}
+  main.querySelector('#switch').onclick=()=>{if(!busy){life.act('leap')}}
   main.querySelector('#toys').onclick=()=>{if(!busy)activities(0,'ball')}
   main.querySelector('#ride').onclick=()=>{if(!busy)activities(1+p.trips%6,'ride')}
   main.querySelector("#film").onclick=()=>{if(!busy)movie()}
@@ -216,6 +236,7 @@ if(data.active===null)choose()
 else home()
 // 小剧场只读取已选生肖，不触碰养成记录。镜头时间在后台暂停。
 function movie(){
+  scoreFor(1)
   const cuts=[
     [3.8,0,'enter','spring'],
     [3.5,0,'shelter','storm'],

@@ -1,6 +1,9 @@
 // 每一帧都选用当前生肖、当前年龄的原画。动作只切换姿势，不拉伸原画。
 const life=(()=>{
   const assets={
+    front0:'front0.webp',
+    front1:'front1.webp',
+    front2:'front2.webp',
     child:'child.webp',
     youth:'youth.webp',
     guardian:'guardian.webp',
@@ -17,6 +20,9 @@ const life=(()=>{
   }
   // 动作图各行的分隔位置略有不同，坐标单位为格宽的百分之一。
   const cuts={
+    front0:[[],[],[],[99,198.5]],
+    front1:[[],[],[],[98,198]],
+    front2:[[],[],[],[99,198.5]],
     leap0:[[100,198,300],[100,199,300],[97,200,300],[98,198]],
     leap1:[[100,200,300],[100,199,303],[100,200,300],[97,194]],
     leap2:[[100,200,300],[100,199,300],[99,199,299],[98,199]],
@@ -30,10 +36,10 @@ const life=(()=>{
   }
   const sheets=new Map()
   const rest=['child','youth','guardian']
-  const mouth=[
-    [[.27,.43],[.34,.43],[.34,.46],[.24,.44],[.21,.34],[.27,.4],[.26,.43],[.25,.43],[.29,.46],[.22,.39],[.35,.46],[.26,.43]],
-    [[.3,.4],[.32,.41],[.27,.4],[.24,.37],[.21,.33],[.25,.4],[.28,.41],[.24,.41],[.22,.37],[.19,.37],[.26,.4],[.25,.4]],
-    [[.23,.34],[.31,.34],[.25,.33],[.23,.31],[.2,.31],[.25,.33],[.26,.32],[.25,.37],[.22,.34],[.18,.31],[.28,.34],[.23,.37]]
+  const muzzleY=[
+    [.5,.44,.47,.51,.43,.4,.45,.43,.46,.42,.41,.42],
+    [.45,.42,.43,.47,.38,.34,.36,.34,.4,.38,.38,.42],
+    [.37,.36,.39,.38,.31,.3,.36,.32,.34,.33,.33,.4]
   ]
   function get(name){
     if(!sheets.has(name)){
@@ -44,7 +50,7 @@ const life=(()=>{
     return sheets.get(name)
   }
   function warm(age){
-    for(const id of [rest[age],'low'+age,'run'+age,'leap'+age])get(id)
+    for(const id of ['front'+age,rest[age],'low'+age,'run'+age,'leap'+age])get(id)
     if(age===2)get('ride2')
   }
   const canvas=document.createElement('canvas')
@@ -83,32 +89,44 @@ const life=(()=>{
     if(drive?.prep)face=drive.prep
     if(!drive&&!chase)face=-1
     if(riding)face=-1
-    if(prevJump>0&&!jump)land=t
+    const rising=jump>prevJump
+    if(!prevJump&&jump>0)jumpSound('soar')
+    if(prevJump>0&&!jump){
+      land=t
+      jumpSound('land')
+    }
     prevJump=jump
-    let pose=rest[age]
+    const front=!movie&&!drive&&!chase
+    const idle=front?'front'+age:rest[age]
+    let pose=idle
     if(riding)pose='ride2'
-    else if(jump>.01)pose='leap'+age
-    else if(demo||drive?.prep||t-land<.18||sick||mode==='sleep'||(pat&&anim<.83)||host.classList.contains('reach'))pose='low'+age
-    else if(food&&anim<1.22)pose=(anim<.24?'run':'low')+age
+    else if(jump>0)pose=(jump<(rising ? .28 : .38)?'run':'leap')+age
+    else if(demo||drive?.prep||t-land<.18||sick||mode==='sleep'||(pat&&anim<.83))pose='low'+age
+    else if(food&&anim>.58&&anim<1.12)pose='low'+age
     else if(moving)pose=(stride<.78?'run':'leap')+age
     else if(mode==='gift'&&t<1.9)pose=(t<1.1?'run':'low')+age
     else if(mode==='grow'&&t<.83)pose=(t<.28?'low':'leap')+age
     const img=get(pose)
     const source=img.naturalWidth?img:get(rest[age])
     if(!source.naturalWidth)return
-    if(!drive&&!movie&&anim>5&&action!=='bite'&&!host.classList.contains('reach')&&!sick&&canvas.dataset.pose===rest[age])return
+    if(!drive&&!movie&&anim>5&&action!=='bite'&&!host.classList.contains('reach')&&!sick&&canvas.dataset.pose===idle)return
     const size=riding ? .89 : drive ? .79 : movie||chase ? .59 : demo ? .89 : .99
     const h=jump*(movie ? .18 : drive ? .29 : .137)
+    host.style.setProperty('--lift',jump)
     canvas.style.translate='0 '+(-100*h)+'%'
     canvas.dataset.pose=source===img?pose:rest[age]
     if(moving&&!jump)dy-=(riding?.027:.038)*arc(stride)
     if(pat)dy-=.038*arc(anim/1.24)
     if(food)dy+=.022*Math.abs(Math.sin(anim*10))
+    if(front&&!demo&&!sick&&!chase&&t-land<.48)dy-=.028*arc((t-land-.18)/.3)
     if(sick)dx+=.005*Math.sin(t*32)
     if(mode==='grow')dy-=movie ? .12*arc((t-.27)/.6) : .035*arc((t-.27)/.6)
     const x=.5+dx,y=(drive||movie ? .91 : .99)+dy
     ctx.setTransform(560,0,0,560,0,0)
     ctx.clearRect(0,0,1,1)
+    if(jump>0)wind(x,y,jump,rising)
+    if(t-land<.55)scatter(x,y,t-land)
+    if(pat||food)affection(x,anim,food)
     ctx.save()
     ctx.translate(x,y)
     ctx.scale(-face,1)
@@ -152,9 +170,77 @@ const life=(()=>{
     }
     const point=host.querySelector('.mouth')
     if(point){
-      const [mx,my]=mouth[age][n]
+      const [mx,my]=front?[.5,muzzleY[age][n]]:[.26,.42]
       point.style.left=(x+(mx-.5)*size)*100+'%'
       point.style.top=(y+(my-1)*size)*100+'%'
+    }
+  }
+  // 两道风轨在起跳时展开，下落时从身后收拢。
+  function wind(x,y,height,rising){
+    ctx.save()
+    ctx.globalAlpha=Math.sqrt(height)
+    ctx.lineCap='round'
+    for(const side of [-1,1]){
+      for(let j=0;j<3;j++){
+        const reach=side*(.29+.048*j)
+        const start=y-.04-.08*j
+        const length=.24+height*.43
+        ctx.beginPath()
+        ctx.moveTo(x+reach*.4,start)
+        ctx.quadraticCurveTo(x+reach*1.53,start-.22,x+reach*.84,start-length)
+        const tint=ctx.createLinearGradient(x,start,x,start-length)
+        tint.addColorStop(0,'#ffdc6200')
+        tint.addColorStop(rising ? .68 : .32,j===1?'#fff5c9':'#80fff5b0')
+        tint.addColorStop(1,'#fffad300')
+        ctx.strokeStyle=tint
+        ctx.lineWidth=j===1 ? .009 : .005
+        ctx.stroke()
+        const phase=(t*1.8+j/3)%1
+        const f=rising?phase:1-phase
+        sparkle(x+reach*(.4+2.26*f-1.82*f*f),start-.44*f*(1-f)-length*f*f,.022*Math.sin(pi*f),'#fffbd1')
+      }
+    }
+    ctx.restore()
+  }
+  function scatter(x,y,elapsed){
+    const f=elapsed/.55
+    ctx.save()
+    ctx.globalAlpha=1-f*f
+    ctx.strokeStyle='#ffedab'
+    ctx.lineWidth=.012*(1-f)
+    ctx.beginPath()
+    ctx.ellipse(x,y-.06,.12+.37*Math.sqrt(f),.016+.046*f,0,0,pi*2)
+    ctx.stroke()
+    for(let i=0;i<24;i++){
+      const a=i*2.4
+      const radius=.09+f*(.25+.14*Math.sin(5*a))
+      const px=x+Math.cos(a)*radius
+      const py=y-.065+.045*Math.sin(a)-arc(f)*(.18+.13*Math.sin(3*a))
+      ctx.fillStyle=['#ff88a9','#ffde83','#fff3dd'][i%3]
+      ctx.beginPath()
+      ctx.ellipse(px,py,.017,.004+.005*Math.abs(Math.cos(a+f*8)),a+f*6,0,pi*2)
+      ctx.fill()
+    }
+    ctx.restore()
+  }
+  function affection(x,elapsed,eating){
+    for(let i=0;i<5;i++){
+      const f=clamp((elapsed-i*.09-.12)/.76)
+      if(!f||f===1)continue
+      ctx.save()
+      ctx.translate(x+(i%2?1:-1)*(.28+.09*Math.sin(i+f*3)),.44-.36*f)
+      const size=Math.sin(f*pi)*.035
+      ctx.scale(size,size)
+      if(eating)sparkle(0,0,1,'#ffdb60')
+      else{
+        ctx.fillStyle='#ff7894'
+        ctx.beginPath()
+        ctx.moveTo(0,1)
+        ctx.bezierCurveTo(-2,-.5,-.6,-1.4,0,-.5)
+        ctx.bezierCurveTo(.6,-1.4,2,-.5,0,1)
+        ctx.fill()
+      }
+      ctx.restore()
     }
   }
   function sparkle(x,y,r,color){
