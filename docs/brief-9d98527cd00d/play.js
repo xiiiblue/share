@@ -40,6 +40,7 @@ function activities(location,game){
   ${ready?'<button id="atlas">地图</button>':''}</nav>`
   const field=main.querySelector('#field'), actor=field.querySelector('.runner'), toy=field.querySelector('#toy')
   const ride=game==='ride',wand=game==='wand',find=game==='find',disc=game==='disc'
+  if(wand)field.prepend(toy)
   life.mount(actor,selected,age,'play')
   const state={speed:0,jump:0,tilt:0,facing:0,ride}
   life.drive(state)
@@ -62,7 +63,10 @@ function activities(location,game){
     if(ended)return
     if(ride){aim=u;return}
     if(find||(!wand&&phase))return
-    tx=u;ty=wand?v:clamp(v,.48,.87)
+    if(wand&&cooldown)return
+    const reach=actor.offsetWidth/field.clientHeight
+    tx=u
+    ty=wand ? clamp(v,.16,.89-reach*.82) : clamp(v,disc ? Math.max(.48,reach*1.06) : .48,.87)
     sx=x;sy=y;elapsed=0;phase=1
   }
   field.onpointerdown=e=>{
@@ -182,10 +186,27 @@ function activities(location,game){
       if(horizontal||vertical)launch(clamp(tx+horizontal*dt,.1,.9),clamp(ty+vertical*dt,.17,.82))
       put(toy,tx,ty+sinus(time)*.032)
       cooldown=Math.max(0,cooldown-dt)
-      state.jump=1.12*Math.sin(Math.PI*clamp(cooldown/.54,0,1))
-      if(!phase)state.speed=0
-      if(phase&&approach(tx,clamp(ty+.21,.46,.87),dt,.76)&&!cooldown){
-        cooldown=.54;phase=0;win()
+      // 用角色实际宽度算出吻端与羽毛的距离，窄屏也能完整看到腾空。
+      const dir=tx>=.5?1:-1
+      const reach=actor.offsetWidth
+      const u=tx-dir*.405*reach/field.clientWidth
+      const v=clamp(ty+.82*reach/field.clientHeight,1.05*reach/field.clientHeight,.89)
+      if(phase===1&&!cooldown&&approach(u,v,dt,.76)){
+        cooldown=1.1
+        phase=0
+        state.speed=0
+        state.prep=dir
+        state.facing=dir
+      }
+      if(cooldown<.94)state.prep=0
+      const f=clamp((.94-cooldown)/.84,0,1)
+      state.jump=4*f*(1-f)
+      if(cooldown&&f>=.5&&phase===0){
+        phase=2
+        win()
+      }
+      if(!cooldown&&phase===2){
+        phase=0
         tx=x>.5?.19:.81;ty=.29+Math.random()*.3
       }
     }else if(phase===1){
@@ -194,12 +215,12 @@ function activities(location,game){
       put(toy,sx+(tx-sx)*f,sy+(ty-sy)*f-arc-(disc?.22:.06))
       toy.style.rotate=(f*620)+'deg'
       if(f>.1)approach(tx,ty,dt,1.35)
-      state.jump=disc&&f>.71?Math.sin((f-.71)*8)*.9:0
+      state.jump=disc&&f>.58?Math.sin((f-.58)*3.74):0
       if(f===1){phase=2;elapsed=0;play('bite')}
     }else if(phase===2){
       state.jump=Math.max(0,state.jump-dt*2.4)
       put(toy,x,y-.15)
-      if(approach(.5,.81,dt,.82)){phase=0;state.speed=0;win()}
+      if(!state.jump&&approach(.5,.81,dt,.82)){phase=0;state.speed=0;win()}
     }else{
       put(toy,.5,.88);state.facing=-.22
     }

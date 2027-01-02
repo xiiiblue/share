@@ -46,7 +46,7 @@ try{
   const old=JSON.parse(localStorage.getItem(key))
   if(old?.pets)data=old
 }catch{saved=false}
-let selected=data.active??5, place=0, live=false
+let selected=data.active??5, place=0
 const ages=['幼年','成长','成年']
 function save(){
   try{localStorage.setItem(key,JSON.stringify(data))}catch{saved=false}
@@ -74,7 +74,6 @@ function choose(){
   select(selected)
   cards.forEach((b,i)=>b.onclick=()=>{select(i);play('bell')})
   adopt.onclick=()=>{
-    live=false
     data.active=selected
     data.pets[selected]??={food:0,well:false,love:0,trips:0}
     save()
@@ -102,20 +101,13 @@ function home(message='', mode='rest'){
       <button id="pat">摸摸头</button>
       <button id="go" ${ready?'':'disabled'}>去撒欢</button>
     </div>
-    <div class="extra"><button id="toys">玩具箱</button><button id="ride" ${ready?'':'disabled'}>骑乘</button><button id="film">成长小剧场</button><button id="switch">${live?'看立绘':'看动作'}</button></div><small>${saved?'出游 '+p.trips+' 次　 ·　 已自动保存':'当前浏览器未允许保存'}</small>`
+    <div class="extra"><button id="toys">玩具箱</button><button id="ride" ${ready?'':'disabled'}>骑乘</button><button id="film">成长小剧场</button><button id="switch">试跳</button></div><small>${saved?'出游 '+p.trips+' 次　 ·　 已自动保存':'当前浏览器未允许保存'}</small>`
   const pet=main.querySelector('.pet')
-  const showModel=()=>{
-    if(!pet.querySelector('canvas')){
-      pet.querySelector('.portrait')?.remove()
-      life.mount(pet,selected,age,mode)
-    }
-  }
-  if(live)showModel()
-  else pet.insertAdjacentHTML('beforeend',portrait(selected,age))
+  life.mount(pet,selected,age,mode)
   const mouth=main.querySelector('.mouth')
   const bubble=main.querySelector('.bubble')
   let busy=false
-  main.querySelector('#switch').onclick=()=>{if(!busy){live=!live;home()}}
+  main.querySelector('#switch').onclick=()=>{if(!busy){life.act('leap');play('bell')}}
   main.querySelector('#toys').onclick=()=>{if(!busy)activities(0,'ball')}
   main.querySelector('#ride').onclick=()=>{if(!busy)activities(1+p.trips%6,'ride')}
   main.querySelector("#film").onclick=()=>{if(!busy)movie()}
@@ -126,7 +118,6 @@ function home(message='', mode='rest'){
       hand.style.top=e.clientY+'px'
     }
     function create(e){
-      showModel()
       hand=document.createElement('div')
       hand.className='holding'
       hand.innerHTML=food(kind==='feed'?meal:'药露')+'<div class="hand"></div>'
@@ -138,7 +129,6 @@ function home(message='', mode='rest'){
       hand?.remove()
       hand=null
       pet.classList.remove('reach')
-      if(!live){pet.querySelector('canvas')?.remove();pet.insertAdjacentHTML('beforeend',portrait(selected,age))}
       busy=false
     }
     function valid(){
@@ -213,12 +203,6 @@ function home(message='', mode='rest'){
     save()
     play('bell')
     home(p.love===2&&adult?'它认得你啦，跟它出去撒欢吧。':'它轻轻蹭了蹭你的手。')
-    const actor=main.querySelector('.pet')
-    if(!live){
-      actor.querySelector('.portrait').remove()
-      life.mount(actor,selected,age,'pat')
-      setTimeout(()=>{if(actor.isConnected&&!actor.querySelector(".portrait")&&!actor.classList.contains('eating')&&!main.querySelector('.holding')){actor.querySelector('canvas')?.remove();actor.insertAdjacentHTML('beforeend',portrait(selected,age))}},1400)
-    }
     life.act('pat')
     main.querySelector('#pat').focus({preventScroll:true})
   }
