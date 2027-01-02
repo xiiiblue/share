@@ -4,6 +4,6 @@ function food(name){
   const i=['苹果','胡萝卜','鲜肉','鲜鱼','松果','香蕉','玉米','药露'].indexOf(name)
   return `<span class="meal" style="background-position:${i%2?100:200/3}% ${Math.floor(i/2)*100/3}%"></span>`
 }
-function portrait(i){
-  return `<span class="portrait" style="background-position:${i%4*100/3}% ${Math.floor(i/4)*50}%"></span>`
+function portrait(i,age=0){
+  return `<span class="portrait age${age}" style="background-position:${i%4*100/3}% ${Math.floor(i/4)*50}%"></span>`
 }

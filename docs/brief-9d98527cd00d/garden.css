@@ -82,7 +82,7 @@ h1:before,h1:after{width:.7em}
 .choose h1{font-size:clamp(32px,6vh,56px)}
 .choose .grid{grid-template-columns:repeat(12,1fr);gap:10px}
 .choose .card{font-size:15px;padding:4px 3px 8px;border-radius:11px}
-.portrait{display:block;width:100%;aspect-ratio:1;background:url(zodiac.webp) no-repeat;background-size:400% 300%}
+.portrait{display:block;width:100%;aspect-ratio:1;background:no-repeat;background-size:400% 300%}
 .choose .primary{margin-top:20px}
 #world.storm{filter:brightness(.64) saturate(.63) hue-rotate(52deg)}
 #world.dawn{filter:saturate(1.25)}
@@ -108,3 +108,75 @@ small{margin-top:9px}
 #world.snow i,#world.autumn i{width:7px;height:7px;background:white;animation:fall 5s linear infinite;border-radius:100%}
 #world.autumn i{background:#ffb33a;width:13px;border-radius:90% 0;animation-duration:7s}
 @keyframes fall{from{transform:translate(4vw,-10vh)}to{transform:translate(-8vw,105vh) rotate(520deg)}}
+/* 灵兽图鉴 */
+.portrait.age0{background-image:url(child.webp)}
+.portrait.age1{background-image:url(youth.webp)}
+.portrait.age2{background-image:url(guardian.webp)}
+.pet>.portrait{filter:drop-shadow(0 6px 8px #33271466)}
+#preview{width:min(41svh,79vw,430px);margin:12px auto 0;cursor:default}
+#ages,.extra,.games{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+#ages{margin:13px auto 20px;gap:0;background:#112720de;border-radius:30px;width:fit-content;padding:4px;border:1px solid #ddc48a9e}
+#ages button{border:none;padding:7px 25px;border-radius:24px;background:none}
+#ages button[aria-pressed=true],.games button[aria-pressed=true]{background:#ffdc93;color:#3f2d12}
+.extra{margin-top:12px}
+.extra button,.extra #film,.games button{margin:0;font-size:16px;padding:10px 19px;border-radius:25px}
+.extra #toys,.extra #ride:enabled{background:#136155;border-color:#ffdc93}
+.home .stage{width:min(42svh,80vw,480px)}
+.home .stats{margin-bottom:14px}
+.home .bubble{margin:10px auto 16px}
+#world.scene1,.view1,#world.spring{background-image:url(view1.webp);filter:none}
+#world.scene2,.view2{background-image:url(view2.webp);filter:none}
+#world.scene3,.view3,#world.summer{background-image:url(view3.webp)}
+#world.scene4,.view4,#world.snow{background-image:url(view4.webp);filter:none}
+#world.scene5,.view5,#world.autumn{background-image:url(view5.webp);filter:none}
+#world.scene6,.view6,#world.dawn{background-image:url(view6.webp);filter:none}
+#world.storm{background-image:url(view2.webp);filter:brightness(.75) saturate(.68)}
+.explore #world:after{background:#071913ac}
+.atlas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.atlas button{background-size:cover;background-position:center;display:flex;justify-content:end;align-items:start;flex-direction:column;aspect-ratio:1.65;box-shadow:inset 0 -88px 55px -32px #001112ed;text-shadow:0 2px 4px black;border-radius:20px}
+.atlas strong{font: bold 23px serif;letter-spacing:2px}
+.atlas span{margin-top:5px;font-size:14px}
+.play main{display:flex;flex-direction:column;align-items:center;width:100%;padding-top:32px}
+.play #world:after{background:linear-gradient(#0d2426bb,transparent 35%,transparent 65%,#092521c9)}
+.tip{padding:9px 18px;background:#0b241cbd;border-radius:22px;font-size:16px;margin:12px auto 0}
+.tip b{display:inline-block;color:#ffde83;margin-left:8px}
+#field{width:min(100%,1050px);height:clamp(280px,63svh,780px);position:relative;touch-action:none;cursor:crosshair;user-select:none;outline:none;overflow:hidden}
+#field .runner{width:min(38svh,48vw,360px);bottom:auto;right:auto;transform:translate(-50%,-86%);pointer-events:none}
+#field .mounted{width:min(42svh,55vw,425px)}
+#field .runner:before{bottom:4%}
+#toy{position:absolute;translate:-50% -50%;pointer-events:none;filter:drop-shadow(0 6px 4px #281f1644)}
+.ball{width:clamp(36px,6vw,58px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 20%,#fff9,transparent 38%,#45051775),conic-gradient(#e44027 16%,#ffe969 16% 33%,#0dacbe 33% 50%,#e44027 50% 66%,#ffe969 66% 83%,#0dacbe 83%)}
+.disc{width:74px;height:31px;border-radius:50%;background:#2dc2c3;border:6px solid #ffbe37;box-shadow:0 6px #d47425,inset 0 4px #387779}
+.wand{width:25px;height:48px;border-radius:80% 0;background:linear-gradient(125deg,#ffc655,#ed4769 50%,#ffbf2d);rotate:21deg}
+.wand:before{content:"";position:absolute;bottom:83%;left:50%;width:3px;height:80px;background:#fff3ca;box-shadow:0 -75px 0 3px #945434;transform-origin:bottom;transform:rotate(17deg)}
+.wand:after{position:absolute;content:"";inset:0;background:linear-gradient(#00cfd5,#076db1);transform-origin:top;rotate:40deg;border-radius:80% 0}
+.ride{width:clamp(88px,17vw,176px);aspect-ratio:1;border-radius:50%;border:7px solid #ffdf62;box-shadow:0 0 18px #ffad22,0 0 12px #ffde5f inset;outline:2px solid #fff6ce}
+#field.miss .ride{border-color:#f05355}
+#field i{position:absolute;left:50%;top:10%;border-radius:100%;background:#ffe39a;box-shadow:0 0 14px #ffa72a;width:6px;height:10px;animation:run 1.6s infinite ease-in}
+@keyframes run{from{opacity:0}to{transform:translate(var(--lane),61svh) scale(2.3)}}
+.treasure{position:absolute;translate:-50% -50%;padding:7px;width:58px;background:#fff1bc47;border-radius:50%;filter:drop-shadow(0 0 9px #ffec8e)}
+.treasure svg{display:block;width:100%}
+.treasure.marked{outline:3px solid gold}
+.result{position:absolute;top:48%;left:50%;translate:-50% -50%;padding:26px 18px;background:#0e302cf7;border:1px solid #e9c988;border-radius:20px;min-width:min(92vw,400px);box-shadow:0 15px 70px #0005}
+.result strong{font-size:25px}
+.result button{padding:10px 12px}
+@media(max-width:800px){
+  .atlas{grid-template-columns:repeat(2,1fr);gap:10px}
+  .atlas button{aspect-ratio:1.2;padding:12px}
+  .atlas strong{font-size:18px}
+  .extra,.games{gap:5px}
+  .extra button,.extra #film,.games button{padding:10px 9px;font-size:14px}
+  .games button{padding:10px 8px}
+  #preview{width:min(32svh,70vw)}
+  #ages{margin:7px auto 14px}
+  .play main{padding-top:4px}
+  .tip{font-size:14px;letter-spacing:0;padding:8px}
+  #field{height:59svh}
+  .home .stage{width:min(39svh,79vw)}
+}
+body{grid-template-columns:minmax(0,1fr)}
+main,.atlas button,.atlas{min-width:0}
+.atlas button{width:100%}
+.atlas{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:800px){.atlas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:365px){.atlas strong{font-size:16px}.games{gap:3px}.games button{font-size:13px;padding-inline:6px}.extra button,.extra #film{font-size:13px;padding:9px 7px}}

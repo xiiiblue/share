@@ -1,7 +1,7 @@
 const main=document.querySelector('main')
 const world=document.querySelector('#world')
 const key='zodiac-courtyard:v1'
-const places=['生肖小院','桃花谷','月牙湖']
+const places=['生肖小院','桃花谷','月牙湖','珊瑚湾','极光雪原','金枫岭','云上天宫']
 const paw='<span aria-hidden="true">✦</span>'
 const sound=document.querySelector('#sound')
 const music=new Audio('audio/garden.mp3')
@@ -36,6 +36,7 @@ sound.onclick=()=>{
   else {music.pause();effect.pause()}
 }
 function garden(place=0){
+  world.style.backgroundPosition=''
   world.innerHTML=''
   world.className='scene'+place
   document.body.className=place?'trip':data.active===null?'choose':'home'
@@ -45,7 +46,8 @@ try{
   const old=JSON.parse(localStorage.getItem(key))
   if(old?.pets)data=old
 }catch{saved=false}
-let selected=data.active??5, place=0, step=0
+let selected=data.active??5, place=0, live=false
+const ages=['幼年','成长','成年']
 function save(){
   try{localStorage.setItem(key,JSON.stringify(data))}catch{saved=false}
 }
@@ -53,24 +55,30 @@ const nickname=()=> '小'+names[selected][1]
 function choose(){
   place=0
   garden()
-  main.innerHTML='<h1>生肖小院</h1><p>选一只幼兽，陪它慢慢长大</p><div id="preview" class="pet"></div><div class="grid">'+
+  let showAge=0
+  main.innerHTML='<h1>生肖小院</h1><p>选一只灵兽，陪它慢慢长大</p><div id="preview" class="pet"></div><div id="ages">'+ages.map(a=>'<button>'+a+'</button>').join('')+'</div><div class="grid">'+
     names.map((name,i)=>'<button class="card" aria-pressed="'+(i===selected)+'">'+portrait(i)+name+'</button>').join('')+
     '</div><button class="primary" id="adopt"></button>'
   const cards=main.querySelectorAll('.card')
   const adopt=document.querySelector('#adopt')
   function select(i){
     selected=i
-    life.mount(main.querySelector("#preview"),i,0,"preview")
+    main.querySelector("#preview").innerHTML=portrait(i,showAge)
+    main.querySelectorAll('#ages button').forEach((b,j)=>{
+      b.setAttribute('aria-pressed',j===showAge)
+      b.onclick=()=>{showAge=j;select(i)}
+    })
     cards.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
     adopt.innerHTML=paw+(data.pets[i]?'去看':'带')+nickname()+(data.pets[i]?'':'回家')
   }
   select(selected)
   cards.forEach((b,i)=>b.onclick=()=>{select(i);play('bell')})
   adopt.onclick=()=>{
+    live=false
     data.active=selected
     data.pets[selected]??={food:0,well:false,love:0,trips:0}
     save()
-    home('', 'enter')
+    home('', 'rest')
   }
 }
 function home(message='', mode='rest'){
@@ -94,12 +102,22 @@ function home(message='', mode='rest'){
       <button id="pat">摸摸头</button>
       <button id="go" ${ready?'':'disabled'}>去撒欢</button>
     </div>
-    <button id="film">▷ 成长小剧场</button><small>${saved?'出游 '+p.trips+' 次　 ·　 已自动保存':'当前浏览器未允许保存'}</small>`
+    <div class="extra"><button id="toys">玩具箱</button><button id="ride" ${ready?'':'disabled'}>骑乘</button><button id="film">成长小剧场</button><button id="switch">${live?'看立绘':'看动作'}</button></div><small>${saved?'出游 '+p.trips+' 次　 ·　 已自动保存':'当前浏览器未允许保存'}</small>`
   const pet=main.querySelector('.pet')
-  life.mount(pet,selected,age,mode)
+  const showModel=()=>{
+    if(!pet.querySelector('canvas')){
+      pet.querySelector('.portrait')?.remove()
+      life.mount(pet,selected,age,mode)
+    }
+  }
+  if(live)showModel()
+  else pet.insertAdjacentHTML('beforeend',portrait(selected,age))
   const mouth=main.querySelector('.mouth')
   const bubble=main.querySelector('.bubble')
   let busy=false
+  main.querySelector('#switch').onclick=()=>{if(!busy){live=!live;home()}}
+  main.querySelector('#toys').onclick=()=>{if(!busy)activities(0,'ball')}
+  main.querySelector('#ride').onclick=()=>{if(!busy)activities(1+p.trips%6,'ride')}
   main.querySelector("#film").onclick=()=>{if(!busy)movie()}
   function interact(kind,button){
     let pointer=null,hand,start,moved=false
@@ -108,6 +126,7 @@ function home(message='', mode='rest'){
       hand.style.top=e.clientY+'px'
     }
     function create(e){
+      showModel()
       hand=document.createElement('div')
       hand.className='holding'
       hand.innerHTML=food(kind==='feed'?meal:'药露')+'<div class="hand"></div>'
@@ -119,6 +138,7 @@ function home(message='', mode='rest'){
       hand?.remove()
       hand=null
       pet.classList.remove('reach')
+      if(!live){pet.querySelector('canvas')?.remove();pet.insertAdjacentHTML('beforeend',portrait(selected,age))}
       busy=false
     }
     function valid(){
@@ -174,7 +194,7 @@ function home(message='', mode='rest'){
       if(pointer!==e.pointerId)return
       window.removeEventListener('blur',abort)
       pointer=null
-      if(!moved||distance(e)<78)serve()
+      if(!moved||distance(e)<Math.max(83,pet.clientWidth*.31))serve()
       else {cancel();bubble.textContent='靠近它的嘴巴再松手试试。'}
     }
     button.onclick=e=>{
@@ -193,51 +213,20 @@ function home(message='', mode='rest'){
     save()
     play('bell')
     home(p.love===2&&adult?'它认得你啦，跟它出去撒欢吧。':'它轻轻蹭了蹭你的手。')
+    const actor=main.querySelector('.pet')
+    if(!live){
+      actor.querySelector('.portrait').remove()
+      life.mount(actor,selected,age,'pat')
+      setTimeout(()=>{if(actor.isConnected&&!actor.querySelector(".portrait")&&!actor.classList.contains('eating')&&!main.querySelector('.holding')){actor.querySelector('canvas')?.remove();actor.insertAdjacentHTML('beforeend',portrait(selected,age))}},1400)
+    }
     life.act('pat')
     main.querySelector('#pat').focus({preventScroll:true})
   }
   main.querySelector('#go').onclick=()=>{
     if(busy)return
-    place=1+p.trips%2
-    step=0
-    walk()
+    mapScreen()
   }
   main.querySelector('.back').onclick=()=>{if(!busy){data.active=null;save();choose()}}
-}
-const oval=(x,y,a,b,c,s)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" stroke-width="${s}"/>`
-const path=(d,c,s)=>`<path d="${d}" fill="${c}" stroke-width="${s}"/>`
-function walk(){
-  garden(place)
-  const done=step===3
-  play('bell')
-  const flower=Array.from({length:5},(_,i)=>'<g transform="rotate('+i*72+' 20 20)">'+oval(20,11,7,10,'#ff8dac',1.5)+'</g>').join('')+oval(20,20,5,5,'#ffe686')
-  const prize='<svg class="prize" viewBox="0 0 40 40" stroke="#9d5739">'+(place===1?flower:path('M20 1L26 13L39 16L29 25L31 38L20 32L9 38L11 25L1 16L14 13Z','#ffdf58',2))+'</svg>'
-  const thing=place===1?'桃花':'星光'
-  main.innerHTML='<button class="back">‹ 回小院</button><h2>'+places[place]+'</h2><p class="bubble">'+
-    (done?nickname()+'把收集的'+thing+'送给了你！':'跟着'+nickname()+'，点它一起收集'+thing+'　'+step+'/3')+'</p>'+
-    '<div class="trail"><button class="pet" aria-label="跟上它"></button></div>'+
-    (done?'<button class="primary">一起回家</button>':'')
-  const pet=main.querySelector('.pet')
-  life.mount(pet,selected,2,done?'gift':'enter')
-  pet.insertAdjacentHTML('beforeend',prize.repeat(done?3:1))
-  if(step && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const trail=pet.parentElement
-    const dx=[0,-65,50,-17][step]*trail.clientWidth/100
-    const dy=[0,-28,-18,30][step]*trail.clientHeight/100
-    pet.animate([{translate:dx+'px '+dy+'px'},{translate:dx/2+'px '+(dy/2-45)+'px'},{translate:'0 0'}],360)
-  }
-  pet.style.left=[0,65,15,32][step]+'%'
-  pet.style.top=[12,40,58,28][step]+'%'
-  if(!done)pet.onclick=()=>{
-    if(++step===3){data.pets[selected].trips++;save()}
-    walk()
-  }
-  else {
-    pet.disabled=true
-    main.querySelector('.primary').onclick=()=>home()
-  }
-  main.querySelector('.back').onclick=()=>home()
-  ;(done?main.querySelector('.primary'):pet).focus({preventScroll:true})
 }
 if(data.active===null)choose()
 else home()

@@ -16,17 +16,20 @@ const life=(()=>{
   light(-3,6,4,0xffefd2,2)
   light(2,3,-3,0xffdf99,3)
   const gold=0xffb73a,black=0x1c1318,ivory=0xffe7bd,rose=0xde716a
-  const poly=new T.IcosahedronGeometry(1,1)
+  const poly=new T.IcosahedronGeometry(1,2)
   const smooth=new T.SphereGeometry(1,20,14)
   const spike=new T.ConeGeometry(1,1,8)
   const mats=new Map()
+  const ramp=new T.DataTexture(new Uint8Array([55,118,168,218,252]),5,1,T.RedFormat)
+  ramp.needsUpdate=true
+  let motion=null
   function group(p,x=0,y=0,z=0){
     const g=new T.Group()
     p.add(g);g.position.set(x,y,z)
     return g
   }
   function piece(p,c,x,y,z,a,b=a,d=a,geo=poly){
-    if(!mats.has(c))mats.set(c,new T.MeshStandardMaterial({color:c,metalness:c===gold?.48:.08,roughness:c===black?.21:.51}))
+    if(!mats.has(c))mats.set(c,c===gold||c===black?new T.MeshStandardMaterial({color:c,metalness:c===gold?.54:.1,roughness:.28}):new T.MeshToonMaterial({color:c,gradientMap:ramp}))
     const m=new T.Mesh(geo,mats.get(c))
     m.position.set(x,y,z);m.scale.set(a,b,d);p.add(m)
     return m
@@ -39,13 +42,13 @@ const life=(()=>{
   const both=fn=>[-1,1].forEach(fn)
   let rig,clock=0,last=0,host,begin=0,action='',at=0,look=0,route=false
   const body=group(scene)
-  const flower=group(body)
+  const flower=group(scene)
   for(let i=0;i<6;i++){
     const a=i*pi/3
     piece(flower,0xff6b8d,.138*cos(a),.138*sin(a),0,.107,.107,.069)
   }
   piece(flower,gold,0,0,.072,.108)
-  const lantern=group(body)
+  const lantern=group(scene)
   piece(lantern,0xf07b39,0,0,0,.285,.36,.27)
   for(const y of [-.32,.32])piece(lantern,gold,0,y,0,.173,.047,.17)
   lantern.add(new T.PointLight(0xff9339,3.6,3))
@@ -94,15 +97,15 @@ const life=(()=>{
     body.clear()
     const baby=age===0, grown=age===2
     const long=n===4||n===5, dragon=n===4, bird=n===9
-    const fur=[0x82797a,0xa35628,0xed8321,0xfff3da,0xe99523,0x0a8669,0x994125,0xffe9c4,0xc87932,0xb4341b,0xc07830,0xe7877a][n]
-    const coat=new T.Color(fur).lerp(new T.Color(long?0x51deb4:0xffdaa2),[.22,.085,0][age]).getHex()
+    const fur=[0x82797a,0xa35628,0xed8321,0xfff3da,0xe99523,0x118d8f,0x994125,0xffe9c4,0xc87932,0xb4341b,0xc07830,0xe7877a][n]
+    const coat=new T.Color(fur).lerp(new T.Color(n===5?0x74efe4:0xffdaa2),[.36,.135,0][age]).getHex()
     const dark=new T.Color(fur).multiplyScalar(.32).getHex()
     const base=group(body), legs=[],ears=[],eyes=[],tail=[],spine=[]
     const height=[.61,1.16,.98,.72,1,1,1.48,1.02,.86,1,.97,.76][n]*(baby?.79:1)
     const length=[.87,1.26,1.22,.85,1,1,1.21,1,.72,.72,1.06,1.03][n]*(.8+age*.1)
     const back=group(base,0,height)
     const head=group(base)
-    head.scale.setScalar(baby?1.12:1)
+    head.scale.setScalar(baby?1.49:grown?1.04:1.17)
     const jaw=group(head,0,-.13,.17)
     const reach=[.66,.69,.63,.53,.93,.83,.82,.58,.55,.7,.74,.67][n]
     const lip=group(head,0,-.16,reach)
@@ -115,18 +118,30 @@ const life=(()=>{
         spine.push(g)
       }
       surface=skin(base,spine,[coat,dark],age)
-      piece(head,coat,0,0,.08,.52,.285,.55)
-      piece(head,coat,0,-.025,.46,.39,.185,.41)
+      piece(head,coat,0,0,.08,.52,baby?.418:.329,.55)
+      piece(head,ivory,0,-.057,.435,.386,.178,.383)
       piece(jaw,ivory,0,-.029,.22,.392,.09,.425)
       both(s=>{
-        piece(head,dark,.31*s,.162,.375,.15,.05,.241).rotation.z=.28*s
+        if(!baby)piece(head,dark,.31*s,.201,.375,.14,.039,.234).rotation.z=.31*s
+        if(!dragon){
+          for(let i=0;i<(baby?2:4);i++){
+            const fin=group(head,s*.38,.055-i*.057,-.075)
+            fin.rotation.z=-s*(.66+i*.29)
+            fin.rotation.x=-.77
+            const h=(baby?.38:grown?.88:.59)-i*.072
+            horn(fin,gold,0,h*.49,0,.114,h)
+            horn(fin,i%2?ivory:0x2ecbc3,0,h*.44,.041,.104,h*.84)
+          }
+        }
         piece(head,black,.19*s,.024,.789,.036,.026,.031)
         if(dragon){
           horn(head,ivory,s*.35,.41,-.16,.1,.42+.29*age,-s*.36).rotation.x=-.55
           for(let j=0;j<5;j++)horn(head,0xed5323,s*.43,.18-j*.095,-.23,.14,.69,s*.4).rotation.x=-1.9
         }
       })
-      if(grown)piece(head,gold,0,.245,.24,.085,.045,.17)
+      piece(head,gold,0,baby?.327:.242,.391,.117,.116,.085)
+      piece(head,0x129f96,0,baby?.344:.26,.45,.069,.082,.045)
+      if(grown)both(s=>horn(head,gold,.191*s,.393,-.134,.073,.55,-s*.47).rotation.x=-.68)
     }else{
       piece(back,coat,0,0,0,.56,.63,length)
       piece(back,ivory,0,-.19,length*.49,.455,.47,length*.59)
@@ -197,18 +212,38 @@ const life=(()=>{
         })
       }
       piece(jaw,ivory,0,-.077,.18,.242,.113,reach-.32)
+      if(!grown){
+        piece(back,baby?0xc52b35:0x139899,0,neck*.4,length*.8,.523,.136,.52).rotation.x=.36
+        piece(back,gold,0,neck*.4-.225,length*.8+.49,.115)
+      }
       if(grown){
+        both(s=>{
+          for(let i=0;i<4;i++){
+            const blade=group(back,.43*s,.36-i*.09,.51-i*.16)
+            blade.rotation.x=-1.00
+            blade.rotation.z=-s*.48
+            horn(blade,gold,0,.32,0,.151,.8)
+            horn(blade,0x147974,0,.30,.04,.138,.71)
+          }
+          piece(back,gold,.5*s,.205,.38,.098,.19,.2)
+          piece(back,0x009697,.563*s,.22,.4,.067,.135,.14)
+        })
         const collar=piece(back,0x15706a,0,neck*.46,length*.8,.505,.116,.52)
         collar.rotation.x=.4
         piece(back,gold,0,neck*.46-.24,length*.8+.495,.095,.129,.067)
       }
     }
     both(s=>{
-      const eye=group(head,s*(long?.363:.27),long?.06:.091,long?.51:.365)
+      const eye=group(head,s*(long?.31:.25),long?.079:.102,long?.523:.38)
       eye.rotation.y=s*(long?.66:.37)
-      piece(eye,long?gold:black,0,0,0,.093,.087,.069,smooth)
-      if(long)piece(eye,black,0,0,.059,.021,.075,.021)
-      piece(eye,0xffffff,-.022,.033,.069,.019)
+      const r=baby?.133:grown?.095:.11
+      piece(eye,black,0,0,0,r,r*.98,.074,smooth)
+      piece(eye,n===5?0x0da598:0x935224,0,-.008,.039,r*.85,r*.86,.048,smooth)
+      piece(eye,black,0,.01,.068,r*.64,r*.71,.028,smooth)
+      piece(eye,0xffffff,-r*.32,r*.38,.092,r*.246)
+      piece(eye,0xffe2bd,r*.31,-r*.4,.084,r*.12)
+      if(baby)piece(head,0xff9487,s*.362,-.046,long?.399:.312,.071,.027,.043)
+      if(grown)piece(eye,dark,0,.095,.036,.146,.03,.05).rotation.z=s*.32
       eyes.push(eye)
     })
     const tongue=group(head,0,-.14,.76)
@@ -221,7 +256,26 @@ const life=(()=>{
       piece(wing,0xff7826,s*.08,0,-.125,.082,.017,.095)
       return wing
     })
-    rig={surface,n,age,base,head,jaw,eyes,lip,ears,tail,legs,spine,tongue,wings,butterfly,back,height,headY:head.position.y}
+    if(baby){
+      const bud=group(head,.347,long?.287:.36,.172)
+      for(let i=0;i<5;i++)piece(bud,0xffc2d3,.096*cos(i*1.257),.096*sin(i*1.257),0,.078)
+      piece(bud,gold,0,0,.065,.067)
+    }
+    // 骑手与坐鞍一起挂在背部，蛇和龙的鞍座随身体中段移动。
+    const rider=group(base)
+    piece(rider,0x672235,0,0,0,.44,.12,.38)
+    piece(rider,0x106774,0,.33,0,.226,.32,.181)
+    piece(rider,0xffcd96,0,.739,.026,.245,.253,.239)
+    piece(rider,black,0,.82,-.045,.267,.235,.24)
+    piece(rider,black,0,1,-.097,.133,.14,.143)
+    piece(rider,gold,0,.933,-.083,.172,.045,.175)
+    both(s=>{
+      piece(rider,black,s*.094,.714,.242,.023,.032,.024)
+      piece(rider,0x117c86,s*.214,.33,.195,.091,.098,.26).rotation.x=.53
+      piece(rider,0x36232e,s*.337,-.1,.1,.108,.25,.105).rotation.z=s*.48
+    })
+    const scarf=piece(rider,0xde4139,0,.53,-.29,.124,.058,.48)
+    rig={rider,scarf,surface,n,age,base,head,jaw,eyes,lip,ears,tail,legs,spine,tongue,wings,butterfly,back,height,headY:head.position.y}
   }
   function pose(){
     const {n,age,base,head,jaw,eyes,lip,ears,tail,legs,spine,tongue,wings,butterfly,back,height,headY}=rig
@@ -234,7 +288,7 @@ const life=(()=>{
     const arrive=Math.min(1,elapsed/(route?.65:1.65))
     const chase=action==='chase'&&elapsed<4.6
     const sleeping=action==='sleep'
-    const walk=chase?.78:action==='enter'||action==='gift'?1-arrive:0
+    const walk=motion?motion.speed:chase?.78:action==='enter'||action==='gift'?1-arrive:0
     const cinema=document.body.classList.contains('movie')
     lantern.visible=cinema&&['shelter','grow','sleep'].includes(action)
     lantern.position.set(-1.58,Math.max(.47,4-elapsed*2),.77)
@@ -252,9 +306,26 @@ const life=(()=>{
       base.rotation.y=1.15*sin(elapsed*2.1)
       base.position.y+=.28*Math.max(0,sin(elapsed*4.2))**4
     }
+    rig.rider.visible=!!motion?.ride
+    if(motion){
+      base.rotation.y=motion.facing
+      base.position.x=0
+      base.position.y+=motion.jump
+      if(motion.ride){
+        base.rotation.y=pi+motion.facing*.22
+        rig.rider.position.set(0,spine.length?.821:height+.601,spine.length?.67:0)
+        rig.rider.rotation.z=-motion.facing*.11
+        rig.scarf.rotation.y=sin(t*8)*.51
+        base.scale.setScalar(1.08)
+      }
+    }
     if(sleeping)base.scale.y*=.73
     const sway=.12*sin(t*1.75)
     if(spine.length){
+      rig.slide=(rig.slide||0)*.85+(motion?.ride?1:motion?Math.min(.82,motion.speed*.85):0)*.15
+      const glide=rig.slide
+      const slide=.32*sin(6*t)
+      if(motion?.ride)rig.rider.position.set(slide*glide,.76,-.13)
       const neck=1.55+age*.42
       let prev
       spine.forEach((g,j)=>{
@@ -265,6 +336,13 @@ const life=(()=>{
         }else{
           const f=(j-52)/32
           g.position.set(.81*(1-f)+sway*f,.55+f*(neck+.078*sin(t*2)-.32*chew-.31*pat-.48*sick),-.68*sin(f*5.3)+.18*f+sin(f*3)*sway)
+        }
+        if(glide>0){
+          const f=j/84, rise=Math.max(0,(j-50)/34)
+          const bend=.32*sin(t*6+(j-42)*.14)
+          g.position.x+=(bend*(1-rise*.86)-g.position.x)*glide
+          g.position.y+=(.18+Math.min(1,j/38)*.3+rise*1.63-g.position.y)*glide
+          g.position.z+=((f-.5)*4.1-.13-g.position.z)*glide
         }
         if(prev&&n===4)g.lookAt(base.localToWorld(g.position.clone().multiplyScalar(2).sub(prev)))
         prev=g.position
@@ -279,9 +357,9 @@ const life=(()=>{
       head.rotation.y=.16+sway
     }
     head.rotation.z=pat*.38+.04*cos(t*2)+(sick?.04*sin(33*t):0)
-    head.rotation.x=(sleeping?.49:.04)+chew*.33+.31*sick-.34*pat+.18*follow-.26*sin(grow*pi)
+    head.rotation.x=(motion?.tilt||0)+(sleeping?.49:.04)+chew*.33+.31*sick-.34*pat+.18*follow-.26*sin(grow*pi)
     jaw.rotation.x=chew*.46
-    tongue.visible=n===5&&!eat
+    tongue.visible=n===5&&!eat&&age>0
     tongue.scale.z=.01+Math.max(0,sin(t*2.9))**8
     tongue.rotation.x=.26+sin(t*21)*.082
     for(const eye of eyes)eye.scale.y=sleeping?.05:n===5?1:pat>.43?.09:1-.94*Math.max(0,cos(t*1.94))**180
@@ -295,7 +373,7 @@ const life=(()=>{
       link.rotation.x=n===11?.66:[1,7,6].includes(n)?(j===0?-1.12:-.04):n===10?.31:.137
       link.rotation.y=sin(4*t-j*.29)*(.105+pat*.17)
     })
-    butterfly.visible=!sick&&!eat&&!sleeping&&action!=='preview'&&action!=='gift'
+    butterfly.visible=!motion&&!sick&&!eat&&!sleeping&&action!=='preview'&&action!=='gift'
     butterfly.position.set(1.37*cos(t*.92),2.82+.32*sin(t*2.3)-pat*.57,1+sin(t*.92))
     wings.forEach((w,i)=>w.rotation.z=(i?1:-1)*sin(t*22))
     if(chase)butterfly.position.set(-1.48*cos(elapsed*2.1+.8),2.19+.27*sin(t*4),.44)
@@ -315,7 +393,7 @@ const life=(()=>{
   function act(name){action=name;at=clock}
   function tick(now){
     requestAnimationFrame(tick)
-    if(!host?.isConnected||now-last<30)return
+    if(!host?.isConnected||!host.contains(renderer.domElement)||now-last<30)return
     clock+=Math.min((now-last)*.001,.07)
     last=now
     pose()
@@ -326,6 +404,7 @@ const life=(()=>{
   })
   function mount(el,n,age,mode){
     resize.disconnect()
+    motion=null
     host=el
     route=!!el.closest('.trail')
     el.prepend(renderer.domElement)
@@ -338,5 +417,5 @@ const life=(()=>{
     el.onpointerleave=()=>{look=0}
     pose()
   }
-  return {mount,act}
+  return {mount,act,drive(state){motion=state}}
 })()
